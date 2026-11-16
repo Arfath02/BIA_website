@@ -216,10 +216,22 @@ def innovation():
 @app.get("/inside-bia")
 @app.get("/scale")
 @app.get("/capacity")
-@app.get("/quality")
-@app.get("/certifications")
 def inside():
     return render_template("inside.html")
+
+
+@app.get("/quality")
+@app.get("/quality-control")
+@app.get("/testing")
+def quality():
+    return render_template("quality.html")
+
+
+@app.get("/certifications")
+@app.get("/accreditations")
+@app.get("/compliance")
+def certifications():
+    return render_template("certifications.html")
 
 
 @app.get("/ecosystem")
@@ -245,6 +257,12 @@ def responsibility():
 @app.get("/culture")
 def people():
     return render_template("people.html")
+
+@app.get("/careers")
+def careers():
+    from flask import redirect
+    return redirect("/people#careers", code=302)
+
 
 
 @app.get("/stories")

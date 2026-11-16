@@ -387,26 +387,32 @@
   var tabMakerBtn = document.getElementById('tabMakerBtn');
   var matPanelLibrary = document.getElementById('matPanelLibrary');
   var matPanelMaker = document.getElementById('matPanelMaker');
-  var matSwitchToMakerBtn = document.getElementById('matSwitchToMakerBtn');
+  var matSwitchToMakerBtn = document.getElementById('matSwitchToMakerBtn') || document.getElementById('btnSwitchToMaker');
   var matModalDevelopBtn = document.getElementById('matModalDevelopBtn');
 
   function switchMatTab(target, scroll) {
-    if (target === 'maker') {
+    var makerSec = document.getElementById('maker') || document.getElementById('fabrics');
+    if (target === 'maker' || target === 'brief') {
       if (tabMakerBtn) tabMakerBtn.classList.add('active');
       if (tabLibraryBtn) tabLibraryBtn.classList.remove('active');
       if (matPanelMaker) matPanelMaker.classList.add('active');
       if (matPanelLibrary) matPanelLibrary.classList.remove('active');
+
+      if (scroll !== false && makerSec) {
+        var navHeight = 75;
+        var targetY = makerSec.getBoundingClientRect().top + window.pageYOffset - navHeight;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
     } else {
       if (tabLibraryBtn) tabLibraryBtn.classList.add('active');
       if (tabMakerBtn) tabMakerBtn.classList.remove('active');
       if (matPanelLibrary) matPanelLibrary.classList.add('active');
       if (matPanelMaker) matPanelMaker.classList.remove('active');
-    }
-    if (scroll) {
-      var fabricsSec = document.getElementById('fabrics');
-      if (fabricsSec) {
-        var navHeight = 72;
-        var targetY = fabricsSec.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+      var labSec = document.getElementById('lab') || document.getElementById('library');
+      if (scroll !== false && labSec) {
+        var navHeight = 75;
+        var targetY = labSec.getBoundingClientRect().top + window.pageYOffset - navHeight;
         window.scrollTo({ top: targetY, behavior: 'smooth' });
       }
     }

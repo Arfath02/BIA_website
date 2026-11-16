@@ -14,7 +14,7 @@
     display: flex !important;
     gap: clamp(14px, 1.8vw, 26px) !important;
     margin-left: auto !important;
-    margin-right: 24px !important;
+    margin-right: 0 !important;
     align-items: center !important;
     flex-wrap: nowrap !important;
     position: static !important;
@@ -118,7 +118,7 @@
     left: 50% !important;
     transform: translateX(-50%) translateY(-6px) !important;
     min-width: 220px !important;
-    background: #141416 !important;
+    background: #252732 !important;
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
     border-top: 3px solid #C8102E !important;
     border-radius: 0 0 8px 8px !important;
@@ -252,7 +252,7 @@
     max-width: 400px !important;
     height: 100vh !important;
     height: 100dvh !important;
-    background: #0A0A0C !important;
+    background: #1C1D24 !important;
     border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
     box-shadow: -25px 0 70px rgba(0, 0, 0, 0.95) !important;
     flex-direction: column !important;

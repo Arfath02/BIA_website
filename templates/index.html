@@ -11,7 +11,6 @@
   <title>BIA — Brilliance in Apparel | Brilliance, Woven In.</title>
 
   <meta name="description"
-
     content="BIA is a world-class fabric manufacturing facility. From yarn to innovation, from fabric to fashion, from Jordan to the world." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,14 +18,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
   <link
-
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
-
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261112_mobile_nav_v5" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261114_chapters_modal_v19" />
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261112_mobile_nav_v5" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261114_chapters_modal_v19" />
 </head>
 
 <body>
@@ -41,12 +38,22 @@
 
     </a>
 
-    <div class="nav-links">
-      <a href="/story">Our Story</a>
+        <div class="nav-links">
+      <div class="nav-item">
+        <span class="nav-parent">
+          DISCOVER <span class="nav-arrow">&#9662;</span>
+        </span>
+        <div class="nav-dropdown">
+          <a href="/story">Our Story</a>
+          <a href="/story#leadership">Leadership</a>
+          <a href="/quality">Quality</a>
+          <a href="/certifications">Certifications</a>
+        </div>
+      </div>
 
       <div class="nav-item">
         <span class="nav-parent">
-          Mill &amp; Product <span class="nav-arrow">&#9662;</span>
+          CREATE <span class="nav-arrow">&#9662;</span>
         </span>
         <div class="nav-dropdown">
           <a href="/fabrics">Fabric &amp; Technologies</a>
@@ -58,21 +65,33 @@
 
       <div class="nav-item">
         <span class="nav-parent">
-          People &amp; Culture <span class="nav-arrow">&#9662;</span>
+          IMPACT <span class="nav-arrow">&#9662;</span>
         </span>
         <div class="nav-dropdown">
           <a href="/responsibility">Responsibility</a>
           <a href="/people">People</a>
           <a href="/stories">Insights</a>
+          <a href="/people#careers">Careers</a>
         </div>
       </div>
 
-      <a href="/contact">Contact</a>
+      <div class="nav-item">
+        <span class="nav-parent">
+          CONNECT <span class="nav-arrow">&#9662;</span>
+        </span>
+        <div class="nav-dropdown">
+          <a href="/contact">Contact</a>
+          <a href="/contact?pathway=fabric">Request Swatch</a>
+          <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank"
+            rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank"
+            rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
     </div>
 
-    <a href="/contact" class="btn btn-red nav-cta">DEVELOP WITH BIA <span class="arrow">&rarr;</span></a>
 
-  
+
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
@@ -106,7 +125,8 @@
 
           <h1>BRILLIANCE,<br />WOVEN IN.</h1>
 
-          <p class="hero-sub">High-performance circular knits engineered for global activewear, athleisure, and outdoor brands. Sovereign manufacturing in Al Mafraq, Jordan.</p>
+          <p class="hero-sub">High-performance circular knits engineered for global activewear, athleisure, and outdoor
+            brands. Sovereign manufacturing in Al Mafraq, Jordan.</p>
 
           <div class="hero-ctas">
 
@@ -135,7 +155,6 @@
           MARKETS</span></div>
 
       <div class="stat reveal"><span class="stat-n" data-count="1000" data-suffix="+">0</span><span
-
           class="stat-l">PEOPLE POWERING BIA</span></div>
 
       <div class="stat reveal"><span class="stat-n red">→</span><span class="stat-l">A MORE RESPONSIBLE TOMORROW</span>
@@ -164,9 +183,10 @@
 
         <div class="position-body reveal">
 
-          <p>Operating 100+ tonnes of daily circular knitting and automated dyeing capacity in Jordan, BIA delivers technical fabrics with strict quality consistency, zero US import duty, and rapid seasonal turnaround.</p>
+          <p>Operating 100+ tonnes of daily circular knitting and automated dyeing capacity in Jordan, BIA delivers
+            technical fabrics with strict quality consistency, zero US import duty, and rapid seasonal turnaround.</p>
 
-          <a href="/story" class="btn btn-ghost-dark">Our story <span class="arrow">→</span></a>
+          <a href="/story" class="btn btn-ghost" style="color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.25) !important; background: rgba(255, 255, 255, 0.05) !important;">Our story <span class="arrow">→</span></a>
 
         </div>
 
@@ -178,37 +198,24 @@
 
     <section class="section dark film-showcase" id="film">
 
-      <!-- Section Header: Balanced 2-Column Grid -->
+      <div class="film-split-row">
 
-      <div class="film-header-grid reveal">
-
-        <div class="film-header-left">
+        <!-- Left: Typography / Facility Overview -->
+        <div class="film-header-left reveal">
 
           <p class="eyebrow">FACILITY OVERVIEW</p>
 
           <h2 class="film-h">
-
-            FROM FILAMENT<br />TO FINISHED KNIT.
-
+            FROM FILAMENT TO FINISHED KNIT.
           </h2>
 
-        </div>
-
-        <div class="film-header-right">
-
-          <p class="film-header-desc">
-
+          <!-- <p class="film-header-desc" style="margin-top: 20px;">
             A 30-second look into our automated circular knitting, computerized dyeing, and physical testing operations in Jordan.
-
-          </p>
+          </p> -->
 
         </div>
 
-      </div>
-
-      <!-- Split Grid: Video on Left, Chapters & CTAs on Right -->
-
-      <div class="film-grid">
+        <!-- Right: Compact Video Player -->
 
         <!-- Left: Video Player with Custom Controls -->
 
@@ -291,9 +298,7 @@
                 <svg class="icon-muted" viewBox="0 0 24 24" width="16" height="16">
 
                   <path
-
                     d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"
-
                     fill="currentColor" />
 
                 </svg>
@@ -301,9 +306,7 @@
                 <svg class="icon-unmuted" viewBox="0 0 24 24" width="16" height="16" style="display:none;">
 
                   <path
-
                     d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
-
                     fill="currentColor" />
 
                 </svg>
@@ -315,7 +318,6 @@
                 <svg viewBox="0 0 24 24" width="16" height="16">
 
                   <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"
-
                     fill="currentColor" />
 
                 </svg>
@@ -323,120 +325,6 @@
               </button>
 
             </div>
-
-          </div>
-
-        </div>
-
-        <!-- Right: Chapters & Actions -->
-
-        <div class="film-chapters-col reveal">
-
-          <div class="film-chapters" id="filmChapters">
-
-            <div class="chapter-card active" data-start="0" data-end="6" role="button" tabindex="0"
-
-              aria-label="Jump to Chapter 1: The Single Thread">
-
-              <div class="chapter-time">
-
-                <span class="chapter-badge">01</span>
-
-              </div>
-
-              <div class="chapter-body">
-
-                <h4 class="chapter-title">The Single Thread</h4>
-
-                <p class="chapter-text">Where possibility begins. Pure raw yarn selected and prepared for high-speed
-
-                  industrial precision.</p>
-
-              </div>
-
-              <div class="chapter-progress"><span class="chapter-bar"></span></div>
-
-            </div>
-
-            <div class="chapter-card" data-start="6" data-end="12" role="button" tabindex="0"
-
-              aria-label="Jump to Chapter 2: Precision Knitting & Dyeing">
-
-              <div class="chapter-time">
-
-                <span class="chapter-badge">02</span>
-
-              </div>
-
-              <div class="chapter-body">
-
-                <h4 class="chapter-title">Precision Knitting &amp; Dyeing</h4>
-
-                <p class="chapter-text">Advanced circular knitting and low-liquor dyeing technology transforming
-
-                  filament into vibrant, continuous fabric.</p>
-
-              </div>
-
-              <div class="chapter-progress"><span class="chapter-bar"></span></div>
-
-            </div>
-
-            <div class="chapter-card" data-start="12" data-end="20" role="button" tabindex="0"
-
-              aria-label="Jump to Chapter 3: Engineered for Apparel">
-
-              <div class="chapter-time">
-
-                <span class="chapter-badge">03</span>
-
-              </div>
-
-              <div class="chapter-body">
-
-                <h4 class="chapter-title">Engineered for Apparel</h4>
-
-                <p class="chapter-text">Performance fabric taking form into world-class athletic and lifestyle garments
-
-                  for global apparel brands.</p>
-
-              </div>
-
-              <div class="chapter-progress"><span class="chapter-bar"></span></div>
-
-            </div>
-
-            <div class="chapter-card" data-start="20" data-end="30" role="button" tabindex="0"
-
-              aria-label="Jump to Chapter 4: Brilliance, Woven In">
-
-              <div class="chapter-time">
-
-                <span class="chapter-badge">04</span>
-
-              </div>
-
-              <div class="chapter-body">
-
-                <h4 class="chapter-title">Brilliance, Woven In</h4>
-
-                <p class="chapter-text">From Jordan to the world — the emblem of quality, trust, and integrated textile
-
-                  excellence.</p>
-
-              </div>
-
-              <div class="chapter-progress"><span class="chapter-bar"></span></div>
-
-            </div>
-
-          </div>
-
-          <div class="film-actions">
-
-            <a href="#thread" class="btn btn-red">Follow the Red Thread <span class="arrow">→</span></a>
-
-            <a href="/fabrics" class="btn btn-ghost">Develop Fabric <span class="arrow">→</span></a>
 
           </div>
 
@@ -463,7 +351,8 @@
 
           <p style="font-size: 15px; color: var(--steel); margin-top: 12px; line-height: 1.6;">
 
-            Duty-free access to the United States and direct shipping to Europe and the GCC, backed by an integrated apparel manufacturing ecosystem.
+            Duty-free access to the United States and direct shipping to Europe and the GCC, backed by an integrated
+            apparel manufacturing ecosystem.
 
           </p>
 
@@ -495,7 +384,8 @@
 
           <div class="map-svg-container">
 
-            <img src="{{ url_for('static', filename='assets/world-map-luxury-hd.jpg') }}" alt="BIA Global Logistics &amp; Trade Map" class="world-map-bg-img" />
+            <img src="{{ url_for('static', filename='assets/world-map-luxury-hd.jpg') }}"
+              alt="BIA Global Logistics &amp; Trade Map" class="world-map-bg-img" />
 
             <svg class="world-map-svg" viewBox="0 0 1000 562" fill="none" xmlns="http://www.w3.org/2000/svg">
 
@@ -522,8 +412,8 @@
                 <circle r="16" fill="rgba(200, 16, 46, 0.28)" class="pulse-ring"></circle>
                 <circle r="8" fill="#c8102e"></circle>
                 <circle r="3" fill="#ffffff"></circle>
-                <text class="map-label-halo" x="14" y="4" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="11" font-weight="800"
-                  letter-spacing="1">JORDAN (BIA HUB)</text>
+                <text class="map-label-halo" x="14" y="4" fill="#ffffff" font-family="Montserrat, sans-serif"
+                  font-size="11" font-weight="800" letter-spacing="1">JORDAN (BIA HUB)</text>
               </g>
 
               <!-- Market Destination Nodes -->
@@ -531,27 +421,33 @@
               <!-- USA Node -->
               <g class="market-node market-node-usa" transform="translate(245, 205)">
                 <circle r="6" fill="#ffffff" stroke="#c8102e" stroke-width="2.5"></circle>
-                <text class="map-label-halo" x="-15" y="-14" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700">NORTH AMERICA</text>
-                <text class="map-label-halo" x="-15" y="20" fill="#ff4d6d" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="800">0% US-FTA TARIFF</text>
+                <text class="map-label-halo" x="-15" y="-14" fill="#ffffff" font-family="Montserrat, sans-serif"
+                  font-size="10.5" font-weight="700">NORTH AMERICA</text>
+                <text class="map-label-halo" x="-15" y="20" fill="#ff4d6d" font-family="Montserrat, sans-serif"
+                  font-size="9.5" font-weight="800">0% US-FTA TARIFF</text>
               </g>
 
               <!-- Europe Node -->
               <g class="market-node market-node-europe" transform="translate(482, 143)">
                 <circle r="6" fill="#ffffff" stroke="#c8102e" stroke-width="2.5"></circle>
-                <text class="map-label-halo" x="-12" y="-14" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700">EUROPE &amp; UK</text>
-                <text class="map-label-halo" x="-12" y="20" fill="#cbd5e1" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="600">7–10 DAYS TRANSIT</text>
+                <text class="map-label-halo" x="-12" y="-14" fill="#ffffff" font-family="Montserrat, sans-serif"
+                  font-size="10.5" font-weight="700">EUROPE &amp; UK</text>
+                <text class="map-label-halo" x="-12" y="20" fill="#cbd5e1" font-family="Montserrat, sans-serif"
+                  font-size="9.5" font-weight="600">7–10 DAYS TRANSIT</text>
               </g>
 
               <!-- GCC Node -->
               <g class="market-node market-node-middle-east" transform="translate(605, 250)">
                 <circle r="6" fill="#ffffff" stroke="#c8102e" stroke-width="2.5"></circle>
-                <text class="map-label-halo" x="13" y="4" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700">MIDDLE EAST</text>
+                <text class="map-label-halo" x="13" y="4" fill="#ffffff" font-family="Montserrat, sans-serif"
+                  font-size="10.5" font-weight="700">MIDDLE EAST</text>
               </g>
 
               <!-- Asia Node -->
               <g class="market-node market-node-asia" transform="translate(785, 214)">
                 <circle r="6" fill="#ffffff" stroke="#c8102e" stroke-width="2.5"></circle>
-                <text class="map-label-halo" x="13" y="4" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700">ASIA SOURCING</text>
+                <text class="map-label-halo" x="13" y="4" fill="#ffffff" font-family="Montserrat, sans-serif"
+                  font-size="10.5" font-weight="700">ASIA SOURCING</text>
               </g>
 
             </svg>
@@ -602,210 +498,18 @@
 
         </div>
 
-        <!-- ================= SUB-SECTION: PERFORMANCE DATA ================= -->
-
-        <div class="reveal" style="margin-top: 70px; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">
-
-          <p class="eyebrow" style="justify-content: center;">PERFORMANCE DATA</p>
-
-          <h2 style="font-size: clamp(24px, 2.6vw, 36px); margin-top: 10px; line-height: 1.2; color: #ffffff;">
-
-            PROVEN IN PRODUCTION
-
-          </h2>
-
-          <p style="font-size: 15px; color: var(--steel); margin-top: 12px; line-height: 1.6;">
-
-            Selected material engineering briefs delivered at commercial volume.
-
-          </p>
-
-        </div>
-
-        <!-- 3 TECHNICAL CASE STUDIES GRID -->
-
-        <div class="case-studies-grid reveal" style="margin-top: 50px;">
-
-          <!-- Case Study 01 -->
-
-          <div class="case-study-card">
-
-            <div class="case-study-header">
-
-              <span class="case-tag">CASE STUDY 01 · RUNNING &amp; MARATHON</span>
-
-              <span class="case-code">CS-PERF-01</span>
-
-            </div>
-
-            <h3 class="case-title">Ultra-Lightweight Hydrophobic Marathon Jersey</h3>
-
-            <div class="case-step-block">
-
-              <div class="case-step">
-
-                <strong class="case-step-lbl challenge-lbl">CHALLENGE:</strong>
-
-                <p>Sub-135 GSM marathon knit requiring sub-1.2s sweat absorption, zero wet-cling, and 0% US duty qualification.</p>
-
-              </div>
-
-              <div class="case-step">
-
-                <strong class="case-step-lbl solution-lbl">SOLUTION:</strong>
-
-                <p>32-gauge multi-channel micro-polyester with jade-mineral cooling finish and mechanical stretch.</p>
-
-              </div>
-
-              <div class="case-step">
-
-                <strong class="case-step-lbl scale-lbl">SCALE:</strong>
-
-                <p>45 tonnes milled, dyed, and finished with seamless cut-and-sew transition through Classic Fashion lines.</p>
-
-              </div>
-
-              <div class="case-step highlight-result">
-
-                <strong class="case-step-lbl result-lbl">IMPACT:</strong>
-
-                <p><strong>28 days shaved off seasonal lead times</strong> with 100% first-pass AQL 1.5 compliance.</p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Case Study 02 -->
-
-          <div class="case-study-card">
-
-            <div class="case-study-header">
-
-              <span class="case-tag">CASE STUDY 02 · PREMIUM ATHLEISURE</span>
-
-              <span class="case-code">CS-YOGA-02</span>
-
-            </div>
-
-            <h3 class="case-title">Zero-Sheer 36G High-Density Compression Interlock</h3>
-
-            <div class="case-step-block">
-
-              <div class="case-step">
-
-                <strong class="case-step-lbl challenge-lbl">CHALLENGE:</strong>
-
-                <p>Zero elastane grinning and opacity breakdown under deep elongation in activewear leggings.</p>
-
-              </div>
-
-              <div class="case-step">
-
-                <strong class="case-step-lbl solution-lbl">SOLUTION:</strong>
-
-                <p>36-gauge double interlock using micro-denier Nylon 6.6 and dope-dyed black elastane.</p>
-
-              </div>
-
-              <div class="case-step">
-
-                <strong class="case-step-lbl scale-lbl">SCALE:</strong>
-
-                <p>80 tonnes monthly continuous production with spectrophotometer recipe matching (Delta E &lt; 0.5).</p>
-
-              </div>
-
-              <div class="case-step highlight-result">
-
-                <strong class="case-step-lbl result-lbl">IMPACT:</strong>
-
-                <p><strong>Zero pilling after 50 wash cycles</strong> with verified ZDHC Level 3 MRSL compliance.</p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Case Study 03 -->
-
-          <div class="case-study-card">
-
-            <div class="case-study-header">
-
-              <span class="case-tag">CASE STUDY 03 · OUTDOOR &amp; WORKWEAR</span>
-
-              <span class="case-code">CS-TACT-03</span>
-
-            </div>
-
-            <h3 class="case-title">High-Tenacity UPF 50+ DWR Bio-Proof Ottoman</h3>
-
-            <div class="case-step-block">
-
-              <div class="case-step">
-
-                <strong class="case-step-lbl challenge-lbl">CHALLENGE:</strong>
-
-                <p>Heavy-duty abrasion resistance exceeding 60,000 Martindale cycles with PFC-free water repellency.</p>
-
-              </div>
-
-              <div class="case-step">
-
-                <strong class="case-step-lbl solution-lbl">SOLUTION:</strong>
-
-                <p>Structured Ottoman rib combining high-tenacity nylon with bio-based DWR finishing baths.</p>
-
-              </div>
-
-              <div class="case-step">
-
-                <strong class="case-step-lbl scale-lbl">SCALE:</strong>
-
-                <p>60 tonnes deployed across international athletic accounts in North America and Europe.</p>
-
-              </div>
-
-              <div class="case-step highlight-result">
-
-                <strong class="case-step-lbl result-lbl">IMPACT:</strong>
-
-                <p><strong>Exceeded ASTM burst strength specs by 35%</strong> under 100% closed-loop water treatment.</p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
         <!-- Call to Action -->
-
-        <div class="subpage-cta reveal" style="margin-top: 70px; background: linear-gradient(135deg, rgba(12, 12, 14, 0.70) 0%, rgba(16, 14, 16, 0.78) 100%), url('{{ url_for('static', filename='assets/bottom-banner-clean-hd.jpg') }}?v=20261112_mobile_nav_v5">
-
-          <p class="eyebrow" style="color: var(--red); justify-content: center;">DEVELOPMENT &amp; SAMPLING</p>
-
-          <h3 style="font-size: clamp(24px, 2.6vw, 36px);">ENGINEER WITH BIA.</h3>
-
-          <p style="font-size: 15px; max-width: 540px; margin: 12px auto 0;">Submit your technical specifications or request physical fabric swatches from our lab in Jordan.</p>
-
+        <div class="subpage-cta reveal"
+          style="margin-top: 70px; background: linear-gradient(135deg, rgba(12, 12, 14, 0.40) 0%, rgba(16, 14, 16, 0.48) 100%), url('{{ url_for('static', filename='assets/bottom-banner-clean-hd.jpg') }}?20261114_banner_v20') center center/cover no-repeat !important;">
+          <p class="eyebrow" style="color: var(--red); justify-content: center;">READY TO PARTNER?</p>
+          <h3 style="font-size: clamp(24px, 2.6vw, 36px);">DEVELOP YOUR NEXT COLLECTION WITH BIA.</h3>
+          <p style="font-size: 15px; max-width: 620px; margin: 12px auto 0;">Connect with our fabric engineers in Al Mafraq, Jordan to request swatches, schedule facility visits, or formulate custom development briefs.</p>
           <div class="subpage-cta-actions">
-
-            <a href="/contact" class="btn btn-red">Submit Brief <span class="arrow">→</span></a>
-
-            <a href="/fabrics" class="btn btn-ghost">Explore Fabrics <span class="arrow">→</span></a>
-
+            <a href="/contact" class="btn btn-red">Contact Development Team <span class="arrow">→</span></a>
+            <a href="/fabrics" class="btn btn-ghost">Explore Material Library <span class="arrow">→</span></a>
           </div>
-
         </div>
-
       </div>
-
     </section>
 
   </main>
@@ -821,7 +525,6 @@
         <a href="/" aria-label="BIA home">
 
           <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles"
-
             class="footer-logo-img" />
 
         </a>
@@ -829,80 +532,51 @@
         <p>BRILLIANCE, WOVEN IN.</p>
 
       </div>
-
-      <div class="footer-cols">
+            <div class="footer-cols">
 
         <div class="footer-col">
-
           <span>DISCOVER</span>
-
           <a href="/story">Our Story</a>
-
-          <a href="/ecosystem">BIA × Classic</a>
-
-          <a href="/inside">Inside BIA</a>
-
           <a href="/story#leadership">Leadership</a>
-
+          <a href="/quality">Quality</a>
+          <a href="/certifications">Certifications</a>
         </div>
 
         <div class="footer-col">
-
           <span>CREATE</span>
-
-          <a href="/fabrics">Fabric Lab</a>
-
-          <a href="/fabrics#technologies">Technologies</a>
-
-          <a href="/innovation">BIA Next</a>
-
-          <a href="/contact?pathway=fabric">Request Swatch</a>
-
+          <a href="/fabrics">Fabric &amp; Technologies</a>
+          <a href="/innovation">Innovation</a>
+          <a href="/inside">Inside BIA</a>
+          <a href="/ecosystem">BIA &times; Classic</a>
         </div>
 
         <div class="footer-col">
-
           <span>IMPACT</span>
-
           <a href="/responsibility">Responsibility</a>
-
           <a href="/people">People</a>
-
-          <a href="/inside#quality">Quality</a>
-
-          <a href="/inside#certifications">Certifications</a>
-
+          <a href="/stories">Insights</a>
+          <a href="/people#careers">Careers</a>
         </div>
 
         <div class="footer-col">
-
           <span>CONNECT</span>
-
           <a href="/contact">Contact</a>
-
-          <a href="/contact?pathway=careers">Careers</a>
-
+          <a href="/contact?pathway=fabric">Request Swatch</a>
           <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank"
-
             rel="noopener noreferrer">LinkedIn</a>
-
           <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank"
-
             rel="noopener noreferrer">YouTube</a>
-
         </div>
 
       </div>
-
     </div>
-
-    <div class="footer-mid">
+<div class="footer-mid">
 
       <span>Land No. 405, Plot 8 Zubaidi, King Hussein Bin Talal Development Area, Al Mafraq, Jordan</span>
 
       <span>+962 6 402 0000</span>
 
-      <a href="mailto:develop@biatextiles.com">develop@biatextiles.com</a>
+      <a href="mailto:connect@biatextiles.co">connect@biatextiles.co</a>
 
       <a href="https://www.biatextiles.com" target="_blank" rel="noopener noreferrer">www.biatextiles.com</a>
 
@@ -930,7 +604,7 @@
 
   </footer>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261112_mobile_nav_v5"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261114_chapters_modal_v19"></script>
 
 </body>
 

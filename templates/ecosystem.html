@@ -24,9 +24,9 @@
 
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261112_mobile_nav_v5" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261114_chapters_modal_v19" />
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261112_mobile_nav_v5" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261114_chapters_modal_v19" />
 </head>
 
 <body>
@@ -41,36 +41,58 @@
 
     </a>
 
-    <div class="nav-links">
-      <a href="/story">Our Story</a>
-
+        <div class="nav-links">
       <div class="nav-item">
-        <span class="nav-parent active">
-          Mill &amp; Product <span class="nav-arrow">&#9662;</span>
+        <span class="nav-parent">
+          DISCOVER <span class="nav-arrow">&#9662;</span>
         </span>
         <div class="nav-dropdown">
-          <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/inside">Inside BIA</a>
-          <a href="/ecosystem" class="active">BIA &times; Classic</a>
+          <a href="/story">Our Story</a>
+          <a href="/story#leadership">Leadership</a>
+          <a href="/quality">Quality</a>
+          <a href="/certifications">Certifications</a>
         </div>
       </div>
 
       <div class="nav-item">
         <span class="nav-parent">
-          People &amp; Culture <span class="nav-arrow">&#9662;</span>
+          CREATE <span class="nav-arrow">&#9662;</span>
+        </span>
+        <div class="nav-dropdown">
+          <a href="/fabrics">Fabric &amp; Technologies</a>
+          <a href="/innovation">Innovation</a>
+          <a href="/inside">Inside BIA</a>
+          <a href="/ecosystem">BIA &times; Classic</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <span class="nav-parent">
+          IMPACT <span class="nav-arrow">&#9662;</span>
         </span>
         <div class="nav-dropdown">
           <a href="/responsibility">Responsibility</a>
           <a href="/people">People</a>
           <a href="/stories">Insights</a>
+          <a href="/people#careers">Careers</a>
         </div>
       </div>
 
-      <a href="/contact">Contact</a>
+      <div class="nav-item">
+        <span class="nav-parent">
+          CONNECT <span class="nav-arrow">&#9662;</span>
+        </span>
+        <div class="nav-dropdown">
+          <a href="/contact">Contact</a>
+          <a href="/contact?pathway=fabric">Request Swatch</a>
+          <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank"
+            rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank"
+            rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
     </div>
 
-    <a href="/contact" class="btn btn-red nav-cta">DEVELOP WITH BIA <span class="arrow">&rarr;</span></a>
 
   
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -84,7 +106,7 @@
 
   <header class="subpage-hero ecosystem-hero">
 
-    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/hero-ecosystem-women-hd.jpg') }}?v=20261112_mobile_nav_v5"></div>
+    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/hero-ecosystem-women-hd.jpg') }}?v=20261114_chapters_modal_v19"></div>
 
     <div class="subpage-hero-veil"></div>
 
@@ -576,7 +598,7 @@
 
     <!-- ================= SECTION 03: 6 ECOSYSTEM BENEFITS ================= -->
 
-    <section class="section dark" id="benefits" style="background: #070D1E;">
+    <section class="section dark" id="benefits" style="background: #1C1D24;">
 
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
 
@@ -838,7 +860,7 @@
 
     <!-- ================= SECTION 05: COMBINED SCALE & METRICS ================= -->
 
-    <section class="section dark" id="scale" style="background: #070D1E;">
+    <section class="section dark" id="scale" style="background: #1C1D24;">
 
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
 
@@ -906,25 +928,7 @@
 
         </div>
 
-        <!-- Subpage Call to Action Banner -->
-
-        <div class="subpage-cta reveal" style="margin-top: 70px; background: linear-gradient(135deg, rgba(12, 12, 14, 0.70) 0%, rgba(16, 14, 16, 0.78) 100%), url('{{ url_for('static', filename='assets/bottom-banner-clean-hd.jpg') }}?v=20261112_mobile_nav_v5">
-
-          <p class="eyebrow" style="color: var(--red); justify-content: center;">ONE PARTNER. ENDLESS POSSIBILITIES.</p>
-
-          <h3>EXPERIENCE THE POWER OF AN INTEGRATED ECOSYSTEM.</h3>
-
-          <p>Partner with BIA and Classic Fashion to formulate custom fabric developments, compress your product lead times, and optimize your global apparel margins.</p>
-
-          <div class="subpage-cta-actions">
-
-            <a href="/contact" class="btn btn-red">Initiate Development Brief <span class="arrow">→</span></a>
-
-            <a href="/inside" class="btn btn-ghost">Take Inside BIA Virtual Tour <span class="arrow">→</span></a>
-
-          </div>
-
-        </div>
+        
 
       </div>
 
@@ -949,70 +953,45 @@
         <p>BRILLIANCE, WOVEN IN.</p>
 
       </div>
-
-      <div class="footer-cols">
+            <div class="footer-cols">
 
         <div class="footer-col">
-
           <span>DISCOVER</span>
-
           <a href="/story">Our Story</a>
-
-          <a href="/ecosystem">BIA × Classic</a>
-
-          <a href="/inside">Inside BIA</a>
-
           <a href="/story#leadership">Leadership</a>
-
+          <a href="/quality">Quality</a>
+          <a href="/certifications">Certifications</a>
         </div>
 
         <div class="footer-col">
-
           <span>CREATE</span>
-
-          <a href="/fabrics">Fabric Lab</a>
-
-          <a href="/fabrics#technologies">Technologies</a>
-
-          <a href="/innovation">BIA Next</a>
-
-          <a href="/contact?pathway=fabric">Request Swatch</a>
-
+          <a href="/fabrics">Fabric &amp; Technologies</a>
+          <a href="/innovation">Innovation</a>
+          <a href="/inside">Inside BIA</a>
+          <a href="/ecosystem">BIA &times; Classic</a>
         </div>
 
         <div class="footer-col">
-
           <span>IMPACT</span>
-
           <a href="/responsibility">Responsibility</a>
-
           <a href="/people">People</a>
-
-          <a href="/inside#quality">Quality</a>
-
-          <a href="/inside#certifications">Certifications</a>
-
+          <a href="/stories">Insights</a>
+          <a href="/people#careers">Careers</a>
         </div>
 
         <div class="footer-col">
-
           <span>CONNECT</span>
-
           <a href="/contact">Contact</a>
-
-          <a href="/contact?pathway=careers">Careers</a>
-
-          <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-
-          <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank" rel="noopener noreferrer">YouTube</a>
-
+          <a href="/contact?pathway=fabric">Request Swatch</a>
+          <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank"
+            rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank"
+            rel="noopener noreferrer">YouTube</a>
         </div>
 
       </div>
-
     </div>
-
-    <div class="footer-mid">
+<div class="footer-mid">
 
       <span>Land No. 405, Plot 8 Zubaidi, King Hussein Bin Talal Development Area, Al Mafraq, Jordan</span>
 
@@ -1046,7 +1025,7 @@
 
   </footer>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261112_mobile_nav_v5"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261114_chapters_modal_v19"></script>
 
 </body>
 
