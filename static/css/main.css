@@ -18466,7 +18466,7 @@ section.section.light {
   justify-content: flex-start !important;
 }
 
-/* Position fabric flow gracefully into the right two-thirds */
+/* Position fabric flow gracefully into the right two-thirds with enhanced brightness and vibrant color */
 .hero-bg {
   position: absolute !important;
   top: 0 !important;
@@ -18478,16 +18478,18 @@ section.section.light {
   background-position: 70% center !important; /* Shifts the flowing fabric ribbon cleanly to the right */
   background-size: cover !important;
   background-repeat: no-repeat !important;
-  opacity: 0.96 !important;
+  opacity: 1 !important;
+  filter: brightness(1.18) contrast(1.08) saturate(1.15) !important; /* Brightens mountains, sky and rich red fabric */
+  -webkit-filter: brightness(1.18) contrast(1.08) saturate(1.15) !important;
 }
 
-/* Subtle architectural gradient for high legibility on the left while keeping the fabric vibrant */
+/* Feathered, lighter veil that keeps the image bright and glowing while text remains razor sharp */
 .hero-veil {
   position: absolute !important;
   inset: 0 !important;
-  background: linear-gradient(to top, rgba(7, 13, 30, 0.88) 0%, rgba(7, 13, 30, 0.40) 30%, transparent 65%),
-              linear-gradient(to right, rgba(7, 13, 30, 0.82) 0%, rgba(7, 13, 30, 0.55) 32%, rgba(7, 13, 30, 0.15) 55%, transparent 75%),
-              linear-gradient(to bottom, rgba(7, 13, 30, 0.45) 0%, transparent 16%) !important;
+  background: linear-gradient(to top, rgba(7, 13, 30, 0.72) 0%, rgba(7, 13, 30, 0.25) 24%, transparent 55%),
+              linear-gradient(to right, rgba(7, 13, 30, 0.75) 0%, rgba(7, 13, 30, 0.45) 30%, rgba(7, 13, 30, 0.08) 50%, transparent 70%),
+              linear-gradient(to bottom, rgba(7, 13, 30, 0.35) 0%, transparent 14%) !important;
   pointer-events: none !important;
 }
 
