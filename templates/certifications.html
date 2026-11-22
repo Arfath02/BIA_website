@@ -12,7 +12,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261031_navy" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261114_chapters_modal_v19" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261114_chapters_modal_v19" />
 </head>
 
 <body>
@@ -34,9 +35,8 @@
         </span>
         <div class="nav-dropdown">
           <a href="/story">Our Story</a>
-          <a href="/story#leadership">Leadership</a>
           <a href="/quality">Quality</a>
-          <a href="/certifications">Certifications</a>
+          <a href="/certifications" class="active">Certifications</a>
         </div>
       </div>
 
@@ -47,7 +47,6 @@
         <div class="nav-dropdown">
           <a href="/fabrics">Fabric &amp; Technologies</a>
           <a href="/innovation">Innovation</a>
-          <a href="/inside">Inside BIA</a>
           <a href="/ecosystem">BIA &times; Classic</a>
         </div>
       </div>
@@ -59,7 +58,6 @@
         <div class="nav-dropdown">
           <a href="/responsibility">Responsibility</a>
           <a href="/people">People</a>
-          <a href="/stories">Insights</a>
           <a href="/people#careers">Careers</a>
         </div>
       </div>
@@ -83,6 +81,10 @@
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </nav>
+
   <!-- ================= SUBPAGE HERO ================= -->
   <header class="subpage-hero" style="background: radial-gradient(ellipse 90% 70% at 85% 20%, rgba(20, 35, 75, 0.5), transparent 70%), #070D1E;">
     <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/hero-factory-floor-hd.jpg') }}');"></div>
@@ -676,7 +678,6 @@
         <div class="footer-col">
           <span>DISCOVER</span>
           <a href="/story">Our Story</a>
-          <a href="/story#leadership">Leadership</a>
           <a href="/quality">Quality</a>
           <a href="/certifications">Certifications</a>
         </div>
@@ -685,7 +686,6 @@
           <span>CREATE</span>
           <a href="/fabrics">Fabric &amp; Technologies</a>
           <a href="/innovation">Innovation</a>
-          <a href="/inside">Inside BIA</a>
           <a href="/ecosystem">BIA &times; Classic</a>
         </div>
 
@@ -693,7 +693,6 @@
           <span>IMPACT</span>
           <a href="/responsibility">Responsibility</a>
           <a href="/people">People</a>
-          <a href="/stories">Insights</a>
           <a href="/people#careers">Careers</a>
         </div>
 
