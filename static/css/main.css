@@ -21754,8 +21754,8 @@ html, body {
 .exp-5-item {
   text-align: left;
   padding: 16px 16px 18px;
-  background: rgba(15, 23, 42, 0.03);
-  border: 1px solid rgba(15, 23, 42, 0.11);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-top: 2px solid #C8102E;
   border-radius: 10px;
   cursor: pointer;
@@ -21767,21 +21767,21 @@ html, body {
 
 .exp-5-item:hover {
   transform: translateY(-2px);
-  background: rgba(200, 16, 46, 0.04);
-  border-color: rgba(200, 16, 46, 0.45);
+  background: rgba(200, 16, 46, 0.08);
+  border-color: rgba(200, 16, 46, 0.55);
 }
 
 .exp-5-item strong {
   font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 700;
-  color: #0F172A;
+  color: #FFFFFF !important;
 }
 
 .exp-5-item span {
   font-size: 12.5px;
   line-height: 1.5;
-  color: #475569;
+  color: #CBD5E1 !important;
 }
 
 .mill-6-grid {
