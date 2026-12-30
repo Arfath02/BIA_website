@@ -21,10 +21,10 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261228_hero_blue_black_v46" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261230_bia_main_full_v48" />
 
   <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261228_hero_blue_black_v46" />
+    href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261230_bia_main_full_v49" />
 </head>
 
 <body>
@@ -35,7 +35,8 @@
 
     <a class="nav-logo" href="/" aria-label="BIA home">
 
-      <img src="{{ url_for('static', filename='assets/bia_logo.png') }}" alt="BIA Textiles" class="nav-logo-img" />
+      <img src="{{ url_for('static', filename='assets/bia_logo.png') }}" alt="BIA Textiles" class="nav-logo-img nav-logo-light" />
+      <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles" class="nav-logo-img nav-logo-dark" />
 
     </a>
 
@@ -105,7 +106,7 @@
 
           <p class="hero-sub">The first stretch. The final stride. The freedom to move.
             Brilliance is what the world sees. Strength is what makes it possible.
-            At BIA, we develop knitted performance fabrics in Jordan — strengthening what a material can do.
+            At BIA, we develop knitted performance fabrics at the intersection of textile engineering, material innovation and creative collaboration. From Jordan, we work to strengthen what a material can do — and what our partners can achieve with it.
           </p>
 
           {# HIDDEN: HERO CTAS
@@ -128,13 +129,13 @@
 
     <section class="stats" aria-label="The world sees. BIA looks deeper.">
 
-      <div class="stat reveal"><span class="stat-n">01</span><span class="stat-l">MOVEMENT · STRETCH, FIT &amp; RECOVERY</span></div>
+      <a href="/fabrics" class="stat reveal" style="text-decoration:none;"><span class="stat-n">01</span><span class="stat-l"><strong>MOVEMENT</strong> — The world sees freedom. We look at stretch, fit and recovery.</span></a>
 
-      <div class="stat reveal"><span class="stat-n">02</span><span class="stat-l">COMFORT · YARN, CONSTRUCTION &amp; FINISHING</span></div>
+      <a href="/fabrics" class="stat reveal" style="text-decoration:none;"><span class="stat-n">02</span><span class="stat-l"><strong>COMFORT</strong> — The world feels softness. We look at yarn, construction and finishing.</span></a>
 
-      <div class="stat reveal"><span class="stat-n">03</span><span class="stat-l">CONFIDENCE · DECISIONS &amp; TESTING</span></div>
+      <a href="/certifications" class="stat reveal" style="text-decoration:none;"><span class="stat-n">03</span><span class="stat-l"><strong>CONFIDENCE</strong> — The world sees the garment. We look at the decisions and tests behind it.</span></a>
 
-      <div class="stat reveal"><span class="stat-n red">→</span><span class="stat-l">STRENGTH YOU CAN MEASURE</span></div>
+      <a href="/story" class="stat reveal" style="text-decoration:none;"><span class="stat-n red">→</span><span class="stat-l">THE WORLD SEES. BIA LOOKS DEEPER · DISCOVER OUR STORY</span></a>
 
     </section>
 
@@ -160,11 +161,13 @@
               </h2>
 
               <p class="film-header-desc film-tv-only">
-                Behind ease of movement is an intricate structure. Step inside the world where yarn becomes possibility — follow the processes, meet the people, and discover the thinking behind fabric.
+                Behind the ease of movement is an intricate structure. Behind the surface is a series of carefully considered decisions. Behind every material are people who bring knowledge, curiosity and precision to their craft. This is where BIA begins.
               </p>
 
-              <a href="/fabrics" class="btn btn-ghost film-tv-only"
-                style="margin-top: 26px; width: fit-content;">Explore Our Fabrics <span class="arrow">→</span></a>
+              <div class="film-tv-only" style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 26px;">
+                <a href="/story" class="btn btn-red">Discover Our Story <span class="arrow">→</span></a>
+                <a href="/fabrics" class="btn btn-ghost">Explore Our Fabrics <span class="arrow">→</span></a>
+              </div>
 
             </div>
 
@@ -328,16 +331,22 @@
 
             <div class="cap-metrics-row">
               <div class="cap-metric">
-                <span class="cap-eyebrow">What Do You Need Your Fabric To Do?</span>
-                <div class="cap-number" style="font-size: clamp(28px, 3vw, 44px);">MOVE FREELY</div>
-                <div class="cap-unit">Feel Comfortable · Hold Its Form</div>
-                <p class="cap-desc">Every brief begins with an intention — explore knitted material choices tailored for movement, next-to-skin comfort, and lasting form.</p>
+                <span class="cap-eyebrow">Material Discovery · Choose Your Journey</span>
+                <div class="cap-number" style="font-size: clamp(24px, 2.5vw, 36px);">WHAT DO YOU NEED YOUR FABRIC TO DO?</div>
+                <div class="cap-unit">Move Freely · Feel Comfortable · Hold Its Form</div>
+                <p class="cap-desc">Move with the body. Manage moisture. Feel lighter. Hold its form. Every brief begins with an intention — explore the material choices that bring yours to life.</p>
+                <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+                  <a href="/fabrics" class="btn btn-ghost" style="padding:10px 18px; font-size:11px;">Explore All Fabrics →</a>
+                </div>
               </div>
               <div class="cap-metric">
-                <span class="cap-eyebrow">The World Sees. BIA Looks Deeper.</span>
-                <div class="cap-number" style="font-size: clamp(28px, 3vw, 44px);">INSIDE BIA</div>
-                <div class="cap-unit">Precision You Can See</div>
-                <p class="cap-desc">Behind every finished garment are decisions across yarn, construction, finishing, and testing built by dedicated makers in Jordan.</p>
+                <span class="cap-eyebrow">Inside BIA · Strength You Can Measure</span>
+                <div class="cap-number" style="font-size: clamp(24px, 2.5vw, 36px);">PRECISION YOU CAN SEE. PERFORMANCE YOU CAN FEEL.</div>
+                <div class="cap-unit">Follow the Process &amp; Thinking</div>
+                <p class="cap-desc">Step inside the world where yarn becomes possibility. Follow the processes, meet the people and discover the thinking behind fabric.</p>
+                <div style="margin-top: 14px;">
+                  <a href="/innovation#mill-journey" class="btn btn-ghost" style="padding:10px 18px; font-size:11px;">Step Inside BIA →</a>
+                </div>
               </div>
             </div>
 
@@ -357,16 +366,22 @@
             <div class="cap-metrics-row">
               <div class="cap-metric">
                 <span class="cap-eyebrow">BIA × Classic Fashion</span>
-                <div class="cap-number" style="font-size: clamp(28px, 3vw, 44px);">STRENGTH MULTIPLIED</div>
-                <div class="cap-unit">Material + Garment Integration</div>
-                <p class="cap-desc">BIA brings the potential of material development. Classic Fashion brings the expertise of garment manufacturing — connected from the beginning.
-                </p>
+                <div class="cap-number" style="font-size: clamp(24px, 2.5vw, 36px);">STRENGTH MULTIPLIED.</div>
+                <div class="cap-unit">One Connected Perspective</div>
+                <p class="cap-desc">BIA brings the potential of material development. Classic Fashion brings the expertise of garment manufacturing. Together, we connect those perspectives from the beginning.</p>
+                <div style="margin-top: 14px;">
+                  <a href="/innovation#value-chain" class="btn btn-ghost" style="padding:10px 18px; font-size:11px;">Explore the 360° Advantage →</a>
+                </div>
               </div>
               <div class="cap-metric">
                 <span class="cap-eyebrow">People &amp; Responsibility</span>
-                <div class="cap-number" style="font-size: clamp(28px, 3vw, 44px);">THE FABRIC OF US</div>
-                <div class="cap-unit">What We Strengthen Shapes Tomorrow</div>
-                <p class="cap-desc">Brilliance lives not just in what we make, but in how we make it and the people who make it possible.</p>
+                <div class="cap-number" style="font-size: clamp(24px, 2.5vw, 36px);">WHAT WE STRENGTHEN TODAY SHAPES TOMORROW.</div>
+                <div class="cap-unit">The Fabric of Us</div>
+                <p class="cap-desc">Brilliance is not just in what we make, but in how we make it and the people who make it possible.</p>
+                <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+                  <a href="/people" class="btn btn-ghost" style="padding:10px 18px; font-size:11px;">Meet Our People →</a>
+                  <a href="/people#responsibility-pillars" class="btn btn-ghost" style="padding:10px 18px; font-size:11px;">Explore Responsibility →</a>
+                </div>
               </div>
             </div>
 
@@ -487,7 +502,7 @@
 
   </footer>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261228_hero_blue_black_v46"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261230_bia_main_full_v47"></script>
 
 </body>
 

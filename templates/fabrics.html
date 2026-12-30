@@ -21,10 +21,10 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261228_hero_blue_black_v46" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261230_bia_main_full_v47" />
 
   <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261228_hero_blue_black_v46" />
+    href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261230_bia_main_full_v49" />
 </head>
 
 <body>
@@ -35,7 +35,7 @@
 
     <a class="nav-logo" href="/" aria-label="BIA home">
 
-      <img src="{{ url_for('static', filename='assets/bia_logo.png') }}" alt="BIA Textiles" class="nav-logo-img" />
+      <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles" class="nav-logo-img" />
 
     </a>
 
@@ -146,24 +146,53 @@
 
               </h2>
 
-              <p style="font-size: 15px; color: #5b5551; margin-top: 8px; max-width: 680px; line-height: 1.55;">
-                Structure creates the character. Finish shapes the experience. Filter by performance intention, garment application, fibre composition or construction.
+              <p style="font-size: 15px; color: #5b5551; margin-top: 8px; max-width: 760px; line-height: 1.6;">
+                A fabric is a combination of choices. Fibre. Yarn. Construction. Weight. Stretch. Finish. Change one of them and you change the experience of the garment. Structure creates the character; finish shapes the experience.
               </p>
 
             </div>
 
             <!-- View Mode / Top Actions -->
 
-            <div style="display: flex; gap: 12px; align-items: center;">
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
 
               {# HIDDEN: <a href="#maker" class="btn btn-ghost-dark" id="btnSwitchToMaker" onclick="if(window.switchMatTab){window.switchMatTab('maker', true); return false;}">Build Custom Brief ↗</a> #}
 
-              <a href="/contact?topic=development" class="btn btn-red">Request Swatch Pack <span
+              <a href="/contact?topic=fabric" class="btn btn-red">Request Swatches <span
                   class="arrow">→</span></a>
+              <a href="/contact" class="btn btn-ghost-dark">Develop a Custom Fabric →</a>
 
             </div>
 
           </div>
+
+          <!-- 05: START WITH THE EXPERIENCE (5 INTENTIONS FROM BIA MAIN.DOCX) -->
+          <div class="exp-5-grid">
+            <button type="button" class="exp-5-item" onclick="var el=document.querySelector('#dimGroupPerformance [data-filter=\'stretch\']'); if(el) el.click();">
+              <strong>Move freely</strong>
+              <span>For training, yoga and active silhouettes, explore constructions designed around stretch, recovery and freedom of movement.</span>
+            </button>
+            <button type="button" class="exp-5-item" onclick="var el=document.querySelector('#dimGroupPerformance [data-filter=\'wick\']'); if(el) el.click();">
+              <strong>Stay comfortable</strong>
+              <span>Discover options for next-to-skin softness, airflow, moisture management and drying behaviour.</span>
+            </button>
+            <button type="button" class="exp-5-item" onclick="var el=document.querySelector('#dimGroupPerformance [data-filter=\'durable\']'); if(el) el.click();">
+              <strong>Keep its form</strong>
+              <span>Consider dimensional stability, recovery, pilling and durability for repeated wear.</span>
+            </button>
+            <button type="button" class="exp-5-item" onclick="var el=document.querySelector('#dimGroupPerformance [data-filter=\'insulate\']'); if(el) el.click();">
+              <strong>Find warmth and texture</strong>
+              <span>Explore structures and finishes with body, loft or a richer tactile experience.</span>
+            </button>
+            <button type="button" class="exp-5-item" onclick="var el=document.querySelector('#dimGroupPerformance [data-filter=\'recycled-poly\']'); if(el) el.click();">
+              <strong>Consider the material footprint</strong>
+              <span>Explore suitable preferred or recycled fibre options, balanced against the intended performance and available certification.</span>
+            </button>
+          </div>
+
+          <p style="font-size: 13.5px; color: #64748B; margin-top: 16px;">
+            <strong>Make your search more precise:</strong> Filter by application, construction, fibre composition, weight, stretch, finish and certification — or tell us what you need your fabric to do.
+          </p>
 
         </div>
 
@@ -358,9 +387,7 @@
               </div>
 
               <div class="mat-card-specs-mini">
-
-                <span>Tees &amp; Base Layers</span> · <span>Breathable &amp; Flexible</span>
-
+                <span>A versatile, lightweight knit for tees, base layers and lifestyle essentials — tailored through yarn, weight and finishing.</span>
               </div>
 
               <div class="mat-card-tags">
@@ -405,9 +432,7 @@
               </div>
 
               <div class="mat-card-specs-mini">
-
-                <span>Double-Knit</span> · <span>Balanced Surface &amp; Body</span>
-
+                <span>A double-knit construction with a balanced surface and more body — suited where shape, comfort and a stable hand matter.</span>
               </div>
 
               <div class="mat-card-tags">
@@ -452,9 +477,7 @@
               </div>
 
               <div class="mat-card-specs-mini">
-
-                <span>Vertical Texture</span> · <span>Fitted Extensibility</span>
-
+                <span>Distinctive vertical texture and extensibility for fitted silhouettes, cuffs and details, depending on product specification.</span>
               </div>
 
               <div class="mat-card-tags">
@@ -499,9 +522,7 @@
               </div>
 
               <div class="mat-card-specs-mini">
-
-                <span>Open &amp; Textured</span> · <span>Airflow Support</span>
-
+                <span>Textured or open structures that create visual interest and support airflow where the construction and yarn are suitable.</span>
               </div>
 
               <div class="mat-card-tags">
@@ -547,9 +568,7 @@
               </div>
 
               <div class="mat-card-specs-mini">
-
-                <span>Soft Loft</span> · <span>Layering &amp; Athleisure</span>
-
+                <span>Soft surfaces and tactile loft for layering pieces, relaxed athleisure and comfort-led designs.</span>
               </div>
 
               <div class="mat-card-tags">
@@ -594,9 +613,7 @@
               </div>
 
               <div class="mat-card-specs-mini">
-
-                <span>Elastane Blends</span> · <span>Fit &amp; Recovery</span>
-
+                <span>Suitable elastane blends and knit constructions for silhouettes where stretch direction, fit and recovery matter.</span>
               </div>
 
               <div class="mat-card-tags">
@@ -880,17 +897,17 @@
 
             <div class="f-modal-codes">
 
-              <span class="f-code-badge" id="matModalCode">BIA-DEV-01</span>
+              <span class="f-code-badge" id="matModalCode">FAMILY 01 · SINGLE JERSEY</span>
 
-              <span class="f-cat-badge" id="matModalCat">Single Jersey · Running</span>
+              <span class="f-cat-badge" id="matModalCat">Tees, Base Layers &amp; Lifestyle Essentials</span>
 
             </div>
 
-            <h2 class="f-modal-title" id="matModalTitle">HydroVent Pro Jersey</h2>
+            <h2 class="f-modal-title" id="matModalTitle">Single Jersey — Everyday freedom</h2>
 
             <p class="f-modal-perf-lead" id="matModalPerf">
 
-              Quick-Dry &lt;1.2s · Hydrophilic Cooling · UPF 40+ · 4-Way Ergonomic Stretch
+              Versatile, lightweight, breathable and flexible character tailored through yarn, weight and finishing choices.
 
             </p>
 
@@ -902,41 +919,41 @@
 
             <div class="f-spec-row">
 
-              <span class="f-lbl">Composition:</span>
+              <span class="f-lbl">Fibre composition:</span>
 
-              <strong class="f-val" id="matModalComp">88% Recycled Polyester (GRS), 12% Spandex</strong>
-
-            </div>
-
-            <div class="f-spec-row">
-
-              <span class="f-lbl">Weight / GSM:</span>
-
-              <strong class="f-val" id="matModalGsm">160 GSM (±5%)</strong>
+              <strong class="f-val" id="matModalComp">Tailored per project brief</strong>
 
             </div>
 
             <div class="f-spec-row">
 
-              <span class="f-lbl">Construction &amp; Gauge:</span>
+              <span class="f-lbl">Weight (GSM):</span>
 
-              <strong class="f-val" id="matModalGauge">32 Gauge Circular Knit</strong>
-
-            </div>
-
-            <div class="f-spec-row">
-
-              <span class="f-lbl">Cuttable Width:</span>
-
-              <strong class="f-val" id="matModalWidth">155 cm (61")</strong>
+              <strong class="f-val" id="matModalGsm">Confirmed per project specification</strong>
 
             </div>
 
             <div class="f-spec-row">
 
-              <span class="f-lbl">Color Capabilities:</span>
+              <span class="f-lbl">Construction &amp; finish:</span>
 
-              <strong class="f-val">Shade tolerance agreed per brief</strong>
+              <strong class="f-val" id="matModalGauge">Configured per brief</strong>
+
+            </div>
+
+            <div class="f-spec-row">
+
+              <span class="f-lbl">Usable width:</span>
+
+              <strong class="f-val" id="matModalWidth">Confirmed per brief</strong>
+
+            </div>
+
+            <div class="f-spec-row">
+
+              <span class="f-lbl">Stretch, recovery &amp; care:</span>
+
+              <strong class="f-val">Tested performance, certification scope &amp; care guidance provided per brief</strong>
 
             </div>
 
@@ -1083,7 +1100,7 @@
 
   </footer>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261228_hero_blue_black_v46"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261230_bia_main_full_v47"></script>
 
 </body>
 

@@ -7,25 +7,32 @@
 .nav {
   z-index: 10000 !important;
   height: 76px !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  background: rgba(28, 29, 36, 0.98) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   padding: 0 4.5vw !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45) !important;
   transition: background 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
 }
 
-/* Transparent overlay header over daylight sky hero on homepage */
-.nav.nav-home-transparent {
+/* Transparent overlay header over daylight sky hero on homepage (unscrolled) */
+.nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) {
   background: transparent !important;
   border-bottom-color: transparent !important;
   box-shadow: none !important;
 }
 
-.nav.nav-home-transparent.is-scrolled,
-.nav.nav-home-transparent.nav-expanded {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+.nav-logo-dark {
+  display: none !important;
+}
+
+.nav.nav-home-transparent.is-scrolled .nav-logo-light,
+.nav.nav-home-transparent.nav-expanded .nav-logo-light {
+  display: none !important;
+}
+
+.nav.nav-home-transparent.is-scrolled .nav-logo-dark,
+.nav.nav-home-transparent.nav-expanded .nav-logo-dark {
+  display: block !important;
 }
 
 /* ---------- DESKTOP NAVIGATION (> 1024px) ---------- */
@@ -54,7 +61,7 @@
     font-weight: 600 !important;
     letter-spacing: 0.16em !important;
     text-transform: uppercase !important;
-    color: #0D0E12 !important;
+    color: #E2E8F0 !important;
     text-decoration: none !important;
     padding: 8px 0 !important;
     white-space: nowrap !important;
@@ -67,7 +74,7 @@
 
   .nav-links > a.active,
   .nav-parent.active {
-    color: #000000 !important;
+    color: #FFFFFF !important;
     font-weight: 700 !important;
   }
 
@@ -86,7 +93,7 @@
     left: 0 !important;
     width: 0 !important;
     height: 1.5px !important;
-    background: #111111 !important;
+    background: #FFFFFF !important;
     border-radius: 0 !important;
     transition: width 0.25s ease !important;
   }
@@ -137,12 +144,12 @@
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    color: #0D0E12 !important;
+    color: #CBD5E1 !important;
     margin-left: 1px !important;
   }
 
   .nav-parent.active .nav-arrow {
-    color: #111111 !important;
+    color: #FFFFFF !important;
   }
 
   .nav-item:hover .nav-arrow,
@@ -155,19 +162,19 @@
     transform: rotate(180deg) !important;
   }
 
-  /* Desktop Dropdown Panel: Clean white architectural box flush under navbar */
+  /* Desktop Dropdown Panel: Clean dark architectural box flush under navbar */
   .nav-dropdown {
     position: absolute !important;
     top: 100% !important;
     left: -28px !important;
     transform: translateY(-4px) !important;
     min-width: 225px !important;
-    background: #FFFFFF !important;
-    border: 1px solid rgba(15, 23, 42, 0.08) !important;
-    border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+    background: #1C1D24 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-top: 2px solid #C8102E !important;
     border-radius: 0 !important;
     padding: 20px 28px !important;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12) !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65) !important;
     opacity: 0 !important;
     visibility: hidden !important;
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s !important;
@@ -197,7 +204,7 @@
     font-weight: 500 !important;
     letter-spacing: 0.16em !important;
     text-transform: uppercase !important;
-    color: #4B5563 !important;
+    color: #CBD5E1 !important;
     text-decoration: none !important;
     border-bottom: none !important;
     border-left: none !important;
@@ -217,14 +224,14 @@
 
   .nav-dropdown a:hover {
     background: transparent !important;
-    color: #C8102E !important;
+    color: #FFFFFF !important;
     padding-left: 0 !important;
     border-left: none !important;
   }
 
   .nav-dropdown a.active {
     background: transparent !important;
-    color: #111111 !important;
+    color: #FFFFFF !important;
     font-weight: 600 !important;
     border-left: none !important;
     padding-left: 0 !important;
@@ -237,11 +244,67 @@
   .mobile-nav-footer {
     display: none !important;
   }
+
+  /* Unscrolled transparent homepage hero header: dark ink over daylight sky */
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-links > a,
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-parent {
+    color: #0D0E12 !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-links > a.active,
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-parent.active {
+    color: #000000 !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-links > a:hover,
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-item:hover .nav-parent,
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-item.is-open .nav-parent {
+    color: #C8102E !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-links > a::after,
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-parent::after {
+    background: #111111 !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-links > a:hover::after,
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-item:hover .nav-parent::after,
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-item.is-open .nav-parent::after {
+    background: #C8102E !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-arrow {
+    color: #0D0E12 !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-item:hover .nav-arrow,
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-item.is-open .nav-arrow {
+    color: #C8102E !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-dropdown {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-dropdown a {
+    color: #4B5563 !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-dropdown a:hover {
+    color: #C8102E !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-dropdown a.active {
+    color: #111111 !important;
+  }
 }
 
 /* ---------- MOBILE NAVIGATION DRAWER & ACCORDION (<= 1024px) ---------- */
 @media (max-width: 1024px) {
-  /* Hamburger Button on white header */
+  /* Hamburger Button on dark #1C1D24 header */
   .nav-toggle {
     display: flex !important;
     align-items: center !important;
@@ -249,13 +312,18 @@
     width: 44px !important;
     height: 44px !important;
     border-radius: 10px !important;
-    background: rgba(15, 23, 42, 0.04) !important;
-    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
     cursor: pointer !important;
     position: relative !important;
     z-index: 10002 !important;
     margin-left: auto !important;
     transition: all 0.25s ease !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-toggle {
+    background: rgba(15, 23, 42, 0.04) !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
   }
 
   .nav-toggle:hover {
@@ -273,9 +341,13 @@
     display: block !important;
     width: 22px !important;
     height: 2px !important;
-    background: #111111 !important;
+    background: #FFFFFF !important;
     border-radius: 2px !important;
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, background 0.25s ease !important;
+  }
+
+  .nav.nav-home-transparent:not(.is-scrolled):not(.nav-expanded) .nav-toggle:not(.is-active) .nav-toggle-bar {
+    background: #111111 !important;
   }
 
   .nav-toggle.is-active .nav-toggle-bar:nth-child(1) {
