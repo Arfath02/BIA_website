@@ -34,7 +34,7 @@ except ImportError:
     pyodbc = None
     PYODBC_AVAILABLE = False
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, render_template, request
 from werkzeug.utils import secure_filename
 
 try:
@@ -224,7 +224,7 @@ def inside():
 @app.get("/quality-control")
 @app.get("/testing")
 def quality():
-    return render_template("quality.html")
+    return redirect("/certifications", code=302)
 
 
 @app.get("/certifications")
@@ -237,7 +237,7 @@ def certifications():
 @app.get("/ecosystem")
 @app.get("/bia-classic")
 def ecosystem():
-    return render_template("ecosystem.html")
+    return redirect("/innovation", code=302)
 
 
 @app.get("/partners")
@@ -250,7 +250,7 @@ def partners():
 @app.get("/responsibility")
 @app.get("/sustainability")
 def responsibility():
-    return render_template("responsibility.html")
+    return redirect("/people", code=302)
 
 
 @app.get("/people")

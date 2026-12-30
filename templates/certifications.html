@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Accredited Global Certifications | BIA Textiles Jordan</title>
   <meta name="description"
-    content="Inspect BIA's accredited global certifications: OEKO-TEX Standard 100 Class 1, Global Recycled Standard (GRS), ZDHC Level 3, ISO 9001/14001/45001, and Higg Index FEM/FSLM." />
+    content="BIA Global Certifications across Quality Assurance (OEKO-TEX Standard 100, ISO 9001:2015), EHS (ISO 14001:2015, ISO 45001:2018, Higg FEM), Social Compliance (Higg FSLM), and Responsible Sourcing (GRS &amp; RCS)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261114_chapters_modal_v19" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261114_chapters_modal_v19" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261228_hero_blue_black_v46" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261228_hero_blue_black_v46" />
 </head>
 
 <body>
@@ -24,60 +24,32 @@
 
     <a class="nav-logo" href="/" aria-label="BIA home">
 
-      <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles" class="nav-logo-img" />
+      <img src="{{ url_for('static', filename='assets/bia_logo.png') }}" alt="BIA Textiles" class="nav-logo-img" />
 
     </a>
 
-        <div class="nav-links">
-      <div class="nav-item">
-        <span class="nav-parent">
-          DISCOVER <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
-          <a href="/certifications" class="active">Certifications</a>
-        </div>
-      </div>
+    <div class="nav-links">
+      <a href="/" class="nav-home-link">HOME</a>
+
+      <a href="/story" class="nav-direct-link">ABOUT US</a>
+
+      <a href="/innovation" class="nav-direct-link">WHAT WE DO</a>
 
       <div class="nav-item">
         <span class="nav-parent">
-          CREATE <span class="nav-arrow">&#9662;</span>
+          PEOPLE <span class="nav-arrow"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></span>
         </span>
         <div class="nav-dropdown">
+          <a href="/people">People &amp; Culture</a>
           <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
+          <a href="/certifications">Certifications</a>
         </div>
       </div>
 
-      <div class="nav-item">
-        <span class="nav-parent">
-          IMPACT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
-        </div>
-      </div>
 
-      <div class="nav-item">
-        <span class="nav-parent">
-          CONNECT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/contact">Contact</a>
-          <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank"
-            rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank"
-            rel="noopener noreferrer">YouTube</a>
-        </div>
-      </div>
+      <a href="/contact" class="nav-direct-link">CONNECT</a>
     </div>
 
-
-  
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
@@ -87,7 +59,7 @@
 
   <!-- ================= SUBPAGE HERO ================= -->
   <header class="subpage-hero" style="background: radial-gradient(ellipse 90% 70% at 85% 20%, rgba(20, 35, 75, 0.5), transparent 70%), #070D1E;">
-    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/hero-factory-floor-hd.jpg') }}');"></div>
+    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-hq-campus.jpg') }}?v=20261214_hq_photoreal_v25');"></div>
     <div class="subpage-hero-veil"></div>
 
     <div class="subpage-hero-inner reveal">
@@ -97,564 +69,365 @@
         <span class="current">Accredited Certifications</span>
       </div>
 
-      <p class="eyebrow">INDEPENDENT THIRD-PARTY AUDITS</p>
+      <p class="eyebrow">INDEPENDENT COMPLIANCE &amp; STANDARDS</p>
       <h1 class="subpage-title">ACCREDITED GLOBAL CERTIFICATIONS</h1>
       <p class="subpage-lede">
-        Verified global certifications covering chemical safety, recycled traceability, environmental stewardship, and social compliance at our Al Mafraq manufacturing campus.
+        Four compliance pillars spanning textile product safety, quality systems, EHS management, social accountability, and recycled material traceability.
       </p>
-
-      <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="#certs-grid" class="btn btn-red">INSPECT AUDITED CERTIFICATES <span class="arrow">↓</span></a>
-        <a href="#procurement-matrix" class="btn btn-ghost" style="border-color: rgba(255,255,255,0.25); color: #fff;">Procurement SLA Matrix <span class="arrow">↓</span></a>
-        <a href="/contact?topic=compliance" class="btn btn-ghost" style="border-color: rgba(200,16,46,0.5); color: var(--red);">Request Full Audit Pack →</a>
-      </div>
     </div>
   </header>
 
   <!-- ================= SUBPAGE QUICKNAV ================= -->
   <nav class="subpage-quicknav" aria-label="Page navigation">
     <div class="subpage-quicknav-inner">
-      <a href="#certs-grid" class="quicknav-link" style="color: var(--red); font-weight: 700;">6 Global Standards</a>
-      <a href="#audit-process" class="quicknav-link">Annual Audit Cycle</a>
-      <a href="#procurement-matrix" class="quicknav-link">Procurement Matrix</a>
-      <a href="/quality" class="quicknav-link">8-Stage Quality Lab →</a>
-      <a href="/contact?topic=compliance" class="quicknav-link" style="color: #fff; background: var(--red); padding: 6px 14px; border-radius: 99px;">Request Dossier →</a>
+      <a href="#certs-grid" class="quicknav-link">4 Compliance Pillars</a>
+      {# HIDDEN: <a href="#audit-process" class="quicknav-link">Annual Audit Cycle</a> #}
     </div>
   </nav>
 
   <main>
-    <!-- ================= SECTION 02: ACCREDITED CERTIFICATIONS (ELEGANT INTERACTIVE CARDS) ================= -->
+    <!-- ================= SECTION 02: 4 COMPLIANCE PILLARS & 7 STANDARDS (ZERO-BOX ARCHITECTURAL LEDGER) ================= -->
 
-    <section class="section dark quality-section" id="certs-grid" style="background: #1C1D24; padding-top: 110px; padding-bottom: 110px;">
+    <section class="section dark quality-section cert-architectural-section" id="certs-grid">
 
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
 
-        
-
-        <div class="reveal">
-
-          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px;">
-
+        <div class="reveal cert-section-intro">
+          <div class="cert-intro-split">
             <div>
-
-              <p class="eyebrow">INDEPENDENT THIRD-PARTY AUDITS</p>
-
-              <h2 style="font-size: clamp(24px, 2.6vw, 36px); margin-top: 12px; color: #ffffff; line-height: 1.16;">
-
-                ACCREDITED GLOBAL CERTIFICATIONS
-
+              <p class="eyebrow">4 COMPLIANCE PILLARS · 7 STANDARDS</p>
+              <h2 class="cert-main-heading">
+                CERTIFICATIONS &amp; COMPLIANCE FRAMEWORK
               </h2>
-
-              <p style="font-size: 17px; color: var(--steel); max-width: 720px; margin-top: 14px; line-height: 1.6;">
-
-                We don’t display a static wall of tiny logos. Tap any certification card below to inspect <strong>what it means</strong>, <strong>what BIA coverage includes</strong>, and <strong>download the official audited certificates</strong>.
-
-              </p>
-
             </div>
-
-            <div class="cert-interactive-badge">
-
-              <span class="cert-pulse-dot"></span>
-
-              <span>TAP ANY CARD TO INSPECT &amp; DOWNLOAD</span>
-
-            </div>
-
+            <p class="cert-intro-lede">
+              Organised across four operational pillars covering product safety, quality systems, environment, workplace welfare, and recycled sourcing.
+            </p>
           </div>
 
+          <!-- Typographic Pillar Spotlight Tabs (Zero Pill Boxes) -->
+          <div class="cert-filter-bar" role="tablist" aria-label="Filter certification pillars">
+            <button type="button" class="cert-filter-btn is-active" data-cert-filter="all" role="tab" aria-selected="true">
+              <span class="cfb-idx">ALL</span>
+              <span class="cfb-label">All 4 Pillars</span>
+            </button>
+            <button type="button" class="cert-filter-btn" data-cert-filter="qa" role="tab" aria-selected="false">
+              <span class="cfb-idx">01</span>
+              <span class="cfb-label">Quality Assurance</span>
+            </button>
+            <button type="button" class="cert-filter-btn" data-cert-filter="ehs" role="tab" aria-selected="false">
+              <span class="cfb-idx">02</span>
+              <span class="cfb-label">EHS</span>
+            </button>
+            <button type="button" class="cert-filter-btn" data-cert-filter="social" role="tab" aria-selected="false">
+              <span class="cfb-idx">03</span>
+              <span class="cfb-label">Social Compliance</span>
+            </button>
+            <button type="button" class="cert-filter-btn" data-cert-filter="sourcing" role="tab" aria-selected="false">
+              <span class="cfb-idx">04</span>
+              <span class="cfb-label">Responsible Sourcing</span>
+            </button>
+          </div>
         </div>
 
-        <!-- 6 INTERACTIVE CERTIFICATION CARDS GRID -->
+        <!-- Continuous Vertical Red-Thread Editorial Ledger -->
+        <div class="cert-thread-ledger reveal" id="certThreadLedger">
 
-        <div class="interactive-certs-grid reveal" style="margin-top: 56px;">
-
-          
-
-          <!-- Cert 1: OEKO-TEX Standard 100 -->
-
-          <div class="i-cert-card" data-cert-id="oeko" data-cert-title="OEKO-TEX® Standard 100" data-cert-subtitle="Annex 6, Product Class 1 (Safe for Direct Skin &amp; Infants)" data-cert-tag="CHEMICAL SAFETY &amp; CONSUMER ECOLOGY" data-cert-body="TESTEX AG, Swiss Textile Testing Institute" data-cert-number="24.0.12849" data-cert-validity="Valid through Dec 2026 (Annual Audit)" data-cert-means="OEKO-TEX® Standard 100 is the world's most rigorous independent testing standard for harmful substances in textiles. Class 1 certification represents the strictest safety tier, testing for over 300 regulated and non-regulated harmful chemicals including formaldehyde, heavy metals, banned azo dyes, PFCs, and phthalates." data-cert-covers="100% of circular knitted fabrics manufactured at BIA's complex in Al Mafraq, Jordan, including 100% polyester, recycled polyester, nylon 6/6.6, cotton, Tencel™, modal, and elastane blends dyed with approved low-impact auxiliaries." data-cert-download-name="BIA_OEKO_TEX_Standard_100_Certificate.pdf">
-
-            <div class="i-cert-header">
-
-              <span class="i-cert-pill">CLASS 1 VERIFIED</span>
-
-              <span class="i-cert-icon">🌿</span>
-
+          <!-- PILLAR 01: Quality Assurance & Product Compliance -->
+          <section class="cert-chapter" data-cert-pillar="qa" aria-labelledby="pillar-qa-title">
+            <div class="cert-chapter-spine">
+              <span class="cert-thread-node" aria-hidden="true"></span>
+              <div class="cert-chapter-num" aria-hidden="true">01</div>
+              <p class="cert-chapter-kicker">PILLAR 01 · 2 STANDARDS</p>
+              <h3 class="cert-chapter-title" id="pillar-qa-title">Quality Assurance &amp; Product Compliance</h3>
+              <span class="cert-chapter-line" aria-hidden="true"></span>
             </div>
 
-            <h3 class="i-cert-name">OEKO-TEX® Standard 100</h3>
+            <div class="cert-chapter-stream">
 
-            <p class="i-cert-scope">Tested free from 300+ harmful chemicals; certified safe for next-to-skin athletic and infant wear.</p>
+              <article class="cert-ledger-item">
+                <div class="cert-crest-orb" aria-hidden="true">
+                  <span class="cert-orb-ring"></span>
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 4L29 9.5V17.5C29 24.4 24.2 30.1 18 32C11.8 30.1 7 24.4 7 17.5V9.5L18 4Z"/>
+                    <path d="M18 11C21.5 12.5 23 16 21.8 19.8C20.5 23.2 16.5 24.5 14 23C14 19 15.5 14 18 11Z"/>
+                    <path d="M15.2 21.5L19.8 16.2"/>
+                  </svg>
+                </div>
+                <div class="cert-ledger-main">
+                  <div class="cert-ledger-meta">
+                    <span class="cert-meta-accent">HUMAN-ECOLOGICAL SAFETY</span>
+                    <span class="cert-meta-dot" aria-hidden="true"></span>
+                    <span class="cert-meta-scope">PRODUCT SAFETY</span>
+                  </div>
+                  <h4 class="cert-ledger-title">OEKO-TEX® STANDARD 100</h4>
+                  <p class="cert-ledger-desc">
+                    An internationally recognised textile safety certification that verifies products and materials for harmful substances, ensuring they meet specified human-ecological safety requirements.
+                  </p>
+                </div>
+              </article>
 
-            <div class="i-cert-meta">
-
-              <span class="i-meta-item"><strong>Audit Body:</strong> TESTEX Zürich</span>
-
-              <span class="i-meta-item"><strong>Scope:</strong> Knitted, Dyed &amp; Finished</span>
-
-            </div>
-
-            <button class="i-cert-btn" type="button">
-
-              <span>Inspect Scope &amp; Download</span> <span class="arrow">→</span>
-
-            </button>
-
-          </div>
-
-          <!-- Cert 2: Global Recycled Standard (GRS) -->
-
-          <div class="i-cert-card" data-cert-id="grs" data-cert-title="Global Recycled Standard (GRS 4.0)" data-cert-subtitle="Certified Chain of Custody for Post-Consumer Recycled Synthetics" data-cert-tag="RECYCLED VERIFICATION &amp; CHAIN OF CUSTODY" data-cert-body="Control Union Certifications B.V." data-cert-number="CU-892401-GRS" data-cert-validity="Valid through Oct 2026 (Annual Renewal)" data-cert-means="The Global Recycled Standard (GRS) is an international, voluntary product standard that sets strict requirements for third-party certification of recycled content, chain of custody, social and environmental practices, and chemical restrictions across the entire value chain." data-cert-covers="100% post-consumer recycled polyester (rPET) and recycled nylon filaments processed through BIA's warping, circular knitting, and dyehouse. Every production run is backed by unbroken Transaction Certificates (TC) tracking polymer origin." data-cert-download-name="BIA_Global_Recycled_Standard_GRS_Certificate.pdf">
-
-            <div class="i-cert-header">
-
-              <span class="i-cert-pill">100% rPET VERIFIED</span>
-
-              <span class="i-cert-icon">♻️</span>
-
-            </div>
-
-            <h3 class="i-cert-name">Global Recycled Standard</h3>
-
-            <p class="i-cert-scope">Third-party audited recycled synthetic inputs with unbroken digital chain-of-custody transaction certificates.</p>
-
-            <div class="i-cert-meta">
-
-              <span class="i-meta-item"><strong>Audit Body:</strong> Control Union</span>
-
-              <span class="i-meta-item"><strong>Scope:</strong> Post-Consumer rPET &amp; rNylon</span>
-
-            </div>
-
-            <button class="i-cert-btn" type="button">
-
-              <span>Inspect Scope &amp; Download</span> <span class="arrow">→</span>
-
-            </button>
-
-          </div>
-
-          <!-- Cert 3: ZDHC Level 3 MRSL -->
-
-          <div class="i-cert-card" data-cert-id="zdhc" data-cert-title="ZDHC Level 3 MRSL (Roadmap to Zero)" data-cert-subtitle="Highest Input Chemistry Conformance Standard in Wet Processing" data-cert-tag="GREEN INPUT CHEMISTRY &amp; CLEAN EFFLUENT" data-cert-body="ZDHC Gateway Verified / In-House Lab Audited" data-cert-number="ORG-BIA-JO-2024" data-cert-validity="Continuously Synced via ZDHC Gateway" data-cert-means="Zero Discharge of Hazardous Chemicals (ZDHC) Level 3 is the pinnacle of sustainable chemistry in the textile supply chain. It requires third-party verification that zero priority hazardous chemicals enter the manufacturing process, preventing wastewater toxicity at the source." data-cert-covers="100% of chemical formulations, disperse dyes, reactive dyes, leveling agents, and moisture-wicking finishes stored and mixed in BIA's automated robotic dye kitchen." data-cert-download-name="BIA_ZDHC_Level_3_Chemical_Compliance_Report.pdf">
-
-            <div class="i-cert-header">
-
-              <span class="i-cert-pill">LEVEL 3 GATEWAY</span>
-
-              <span class="i-cert-icon">🧪</span>
+              <article class="cert-ledger-item">
+                <div class="cert-crest-orb" aria-hidden="true">
+                  <span class="cert-orb-ring"></span>
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="18" r="11"/>
+                    <circle cx="18" cy="18" r="6.5" stroke-dasharray="2.5 2.5"/>
+                    <path d="M14.2 18.4L16.8 21L22.2 15.2"/>
+                  </svg>
+                </div>
+                <div class="cert-ledger-main">
+                  <div class="cert-ledger-meta">
+                    <span class="cert-meta-accent">QUALITY MANAGEMENT SYSTEM</span>
+                    <span class="cert-meta-dot" aria-hidden="true"></span>
+                    <span class="cert-meta-scope">QMS</span>
+                  </div>
+                  <h4 class="cert-ledger-title">ISO 9001:2015</h4>
+                  <p class="cert-ledger-desc">
+                    An internationally recognised standard for Quality Management Systems (QMS), ensuring consistent product quality, process standardisation and continual improvement.
+                  </p>
+                </div>
+              </article>
 
             </div>
+          </section>
 
-            <h3 class="i-cert-name">ZDHC Level 3 Conformance</h3>
-
-            <p class="i-cert-scope">Zero discharge of hazardous priority chemicals across all automated dye kitchens and finishing lines.</p>
-
-            <div class="i-cert-meta">
-
-              <span class="i-meta-item"><strong>Audit Body:</strong> ZDHC Gateway</span>
-
-              <span class="i-meta-item"><strong>Scope:</strong> 100% Dyestuff &amp; Auxiliaries</span>
-
+          <!-- PILLAR 02: Environment, Health, Safety (EHS) -->
+          <section class="cert-chapter" data-cert-pillar="ehs" aria-labelledby="pillar-ehs-title">
+            <div class="cert-chapter-spine">
+              <span class="cert-thread-node" aria-hidden="true"></span>
+              <div class="cert-chapter-num" aria-hidden="true">02</div>
+              <p class="cert-chapter-kicker">PILLAR 02 · 3 STANDARDS</p>
+              <h3 class="cert-chapter-title" id="pillar-ehs-title">Environment, Health, Safety (EHS)</h3>
+              <span class="cert-chapter-line" aria-hidden="true"></span>
             </div>
 
-            <button class="i-cert-btn" type="button">
+            <div class="cert-chapter-stream">
 
-              <span>Inspect Scope &amp; Download</span> <span class="arrow">→</span>
+              <article class="cert-ledger-item">
+                <div class="cert-crest-orb" aria-hidden="true">
+                  <span class="cert-orb-ring"></span>
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="18" r="11"/>
+                    <path d="M7.5 18H28.5"/>
+                    <path d="M18 7C21.2 10.6 22.5 14.3 22.5 18C22.5 21.7 21.2 25.4 18 29"/>
+                    <path d="M18 7C14.8 10.6 13.5 14.3 13.5 18C13.5 21.7 14.8 25.4 18 29"/>
+                  </svg>
+                </div>
+                <div class="cert-ledger-main">
+                  <div class="cert-ledger-meta">
+                    <span class="cert-meta-accent">ENVIRONMENTAL SYSTEM</span>
+                    <span class="cert-meta-dot" aria-hidden="true"></span>
+                    <span class="cert-meta-scope">EMS</span>
+                  </div>
+                  <h4 class="cert-ledger-title">ISO 14001:2015</h4>
+                  <p class="cert-ledger-desc">
+                    An internationally recognised standard for Environmental Management Systems (EMS), providing a framework for managing and minimising environmental impact.
+                  </p>
+                </div>
+              </article>
 
-            </button>
+              <article class="cert-ledger-item">
+                <div class="cert-crest-orb" aria-hidden="true">
+                  <span class="cert-orb-ring"></span>
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 5L28 9.2V17.5C28 24.1 23.6 29.4 18 31.5C12.4 29.4 8 24.1 8 17.5V9.2L18 5Z"/>
+                    <path d="M11 18.5H14.8L16.8 14.2L19.4 22L21.5 18.5H25"/>
+                  </svg>
+                </div>
+                <div class="cert-ledger-main">
+                  <div class="cert-ledger-meta">
+                    <span class="cert-meta-accent">OCCUPATIONAL SAFETY</span>
+                    <span class="cert-meta-dot" aria-hidden="true"></span>
+                    <span class="cert-meta-scope">OHSMS</span>
+                  </div>
+                  <h4 class="cert-ledger-title">ISO 45001:2018</h4>
+                  <p class="cert-ledger-desc">
+                    An internationally recognised standard for Occupational Health and Safety Management Systems (OHSMS), providing a framework for maintaining workplace safety and preventing occupational hazards.
+                  </p>
+                </div>
+              </article>
 
-          </div>
-
-          <!-- Cert 4: ISO 9001 & ISO 14001 -->
-
-          <div class="i-cert-card" data-cert-id="iso" data-cert-title="ISO 9001:2015 &amp; ISO 14001:2015" data-cert-subtitle="Integrated Quality &amp; Environmental Management Systems" data-cert-tag="OPERATIONAL EXCELLENCE &amp; ENVIRONMENTAL SYSTEM" data-cert-body="SGS United Kingdom Ltd / Jordan Branch" data-cert-number="JO24/00812-QMS-EMS" data-cert-validity="Certified through 2027 (Surveillance Audits Active)" data-cert-means="ISO 9001 specifies rigorous quality management systems guaranteeing procedural consistency and defect reduction. ISO 14001 sets strict operational criteria for environmental resource optimization, energy reduction, and emissions mitigation." data-cert-covers="All management operations, manufacturing divisions, technical R&amp;D laboratories, raw material warehousing, and water recycling plants at BIA Al Mafraq." data-cert-download-name="BIA_ISO_9001_14001_Integrated_Certificate.pdf">
-
-            <div class="i-cert-header">
-
-              <span class="i-cert-pill">DUAL ISO CERTIFIED</span>
-
-              <span class="i-cert-icon">⚙️</span>
-
-            </div>
-
-            <h3 class="i-cert-name">ISO 9001 &amp; ISO 14001</h3>
-
-            <p class="i-cert-scope">Integrated quality and environmental management systems audited across all manufacturing divisions.</p>
-
-            <div class="i-cert-meta">
-
-              <span class="i-meta-item"><strong>Audit Body:</strong> SGS International</span>
-
-              <span class="i-meta-item"><strong>Scope:</strong> Full Facility Operations</span>
-
-            </div>
-
-            <button class="i-cert-btn" type="button">
-
-              <span>Inspect Scope &amp; Download</span> <span class="arrow">→</span>
-
-            </button>
-
-          </div>
-
-          <!-- Cert 5: ISO 45001 -->
-
-          <div class="i-cert-card" data-cert-id="iso45001" data-cert-title="ISO 45001:2018 (Occupational Health &amp; Safety)" data-cert-subtitle="World Benchmark for Industrial Workforce Welfare &amp; Safety" data-cert-tag="HUMAN WELFARE &amp; OCCUPATIONAL SAFETY" data-cert-body="SGS Systems &amp; Services Certification" data-cert-number="JO24/00813-OHSMS" data-cert-validity="Certified through 2027" data-cert-means="ISO 45001 is the international standard for occupational health and safety management systems, designed to eliminate workplace hazards, minimize industrial injury risk, and ensure safe working environments." data-cert-covers="All 1,000+ manufacturing technicians, laboratory engineers, maintenance teams, and logistics operators across BIA's climate-controlled 45,000 sq.m facility." data-cert-download-name="BIA_ISO_45001_Workplace_Safety_Certificate.pdf">
-
-            <div class="i-cert-header">
-
-              <span class="i-cert-pill">SAFETY PROTOCOL</span>
-
-              <span class="i-cert-icon">🛡️</span>
-
-            </div>
-
-            <h3 class="i-cert-name">ISO 45001 Health &amp; Safety</h3>
-
-            <p class="i-cert-scope">Zero-accident safety protocols, ergonomic engineering, and dedicated 24/7 on-site medical care.</p>
-
-            <div class="i-cert-meta">
-
-              <span class="i-meta-item"><strong>Audit Body:</strong> SGS International</span>
-
-              <span class="i-meta-item"><strong>Scope:</strong> 1,000+ Plant Specialists</span>
-
-            </div>
-
-            <button class="i-cert-btn" type="button">
-
-              <span>Inspect Scope &amp; Download</span> <span class="arrow">→</span>
-
-            </button>
-
-          </div>
-
-          <!-- Cert 6: HIGG Index FEM & FSLM -->
-
-          <div class="i-cert-card" data-cert-id="higg" data-cert-title="HIGG Index (FEM 4.0 &amp; FSLM / SLCP)" data-cert-subtitle="Cascaled Audited Environmental &amp; Social Labor Benchmark" data-cert-tag="GLOBAL BRAND ESG VERIFICATION" data-cert-body="Sustainable Apparel Coalition (SAC) / Cascale" data-cert-number="Higg Facility ID: 142981" data-cert-validity="Verified Annual Submission (Current Cycle)" data-cert-means="The Higg Facility Environmental Module (FEM) and Facility Social and Labor Module (FSLM) quantify environmental performance across water, energy, waste, chemicals, and greenhouse gas emissions, alongside fair labor practices." data-cert-covers="Annual third-party verified scores shared transparently on global brand partner portals including Nike, Under Armour, Lululemon, and Target sourcing networks." data-cert-download-name="BIA_Higg_Index_FEM_FSLM_Verified_Report.pdf">
-
-            <div class="i-cert-header">
-
-              <span class="i-cert-pill">VERIFIED FEM &amp; FSLM</span>
-
-              <span class="i-cert-icon">📊</span>
+              <article class="cert-ledger-item">
+                <div class="cert-crest-orb" aria-hidden="true">
+                  <span class="cert-orb-ring"></span>
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 26V19"/>
+                    <path d="M15 26V13"/>
+                    <path d="M21 26V16"/>
+                    <path d="M27 26V10"/>
+                    <path d="M8 14.5C12 14.5 14.5 9.5 18.5 11.5C22.5 13.5 24 8.5 28 8"/>
+                  </svg>
+                </div>
+                <div class="cert-ledger-main">
+                  <div class="cert-ledger-meta">
+                    <span class="cert-meta-accent">FACILITY ENVIRONMENTAL</span>
+                    <span class="cert-meta-dot" aria-hidden="true"></span>
+                    <span class="cert-meta-scope">HIGG INDEX</span>
+                  </div>
+                  <h4 class="cert-ledger-title">HIGG FEM</h4>
+                  <p class="cert-ledger-desc">
+                    A facility-level environmental assessment that measures and evaluates environmental performance across areas such as energy, water, waste and chemical management.
+                  </p>
+                </div>
+              </article>
 
             </div>
+          </section>
 
-            <h3 class="i-cert-name">HIGG Index (FEM &amp; FSLM)</h3>
-
-            <p class="i-cert-scope">Verified environmental scoring and social labor transparency aligned directly with global brand portals.</p>
-
-            <div class="i-cert-meta">
-
-              <span class="i-meta-item"><strong>Audit Body:</strong> SAC / Cascale Verified</span>
-
-              <span class="i-meta-item"><strong>Scope:</strong> Environmental &amp; Labor ESG</span>
-
+          <!-- PILLAR 03: Social Compliance -->
+          <section class="cert-chapter" data-cert-pillar="social" aria-labelledby="pillar-social-title">
+            <div class="cert-chapter-spine">
+              <span class="cert-thread-node" aria-hidden="true"></span>
+              <div class="cert-chapter-num" aria-hidden="true">03</div>
+              <p class="cert-chapter-kicker">PILLAR 03 · 1 STANDARD</p>
+              <h3 class="cert-chapter-title" id="pillar-social-title">Social Compliance</h3>
+              <span class="cert-chapter-line" aria-hidden="true"></span>
             </div>
 
-            <button class="i-cert-btn" type="button">
+            <div class="cert-chapter-stream">
 
-              <span>Inspect Scope &amp; Download</span> <span class="arrow">→</span>
+              <article class="cert-ledger-item">
+                <div class="cert-crest-orb" aria-hidden="true">
+                  <span class="cert-orb-ring"></span>
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="12" r="3.5"/>
+                    <path d="M11 26.5C11 22.3 14.1 19 18 19C21.9 19 25 22.3 25 26.5"/>
+                    <circle cx="9.5" cy="15" r="2.2"/>
+                    <circle cx="26.5" cy="15" r="2.2"/>
+                    <path d="M6.5 25.5C6.5 23 8 21 10.2 20.4"/>
+                    <path d="M29.5 25.5C29.5 23 28 21 25.8 20.4"/>
+                  </svg>
+                </div>
+                <div class="cert-ledger-main">
+                  <div class="cert-ledger-meta">
+                    <span class="cert-meta-accent">SOCIAL &amp; LABOUR ASSESSMENT</span>
+                    <span class="cert-meta-dot" aria-hidden="true"></span>
+                    <span class="cert-meta-scope">HIGG INDEX</span>
+                  </div>
+                  <h4 class="cert-ledger-title">HIGG FSLM</h4>
+                  <p class="cert-ledger-desc">
+                    A facility-level social and labour assessment that evaluates workplace conditions, labour practices, employee welfare and working conditions.
+                  </p>
+                </div>
+              </article>
 
-            </button>
+            </div>
+          </section>
 
-          </div>
+          <!-- PILLAR 04: Sustainability & Responsible Sourcing -->
+          <section class="cert-chapter" data-cert-pillar="sourcing" aria-labelledby="pillar-sourcing-title">
+            <div class="cert-chapter-spine">
+              <span class="cert-thread-node" aria-hidden="true"></span>
+              <div class="cert-chapter-num" aria-hidden="true">04</div>
+              <p class="cert-chapter-kicker">PILLAR 04 · 2 STANDARDS</p>
+              <h3 class="cert-chapter-title" id="pillar-sourcing-title">Sustainability &amp; Responsible Sourcing</h3>
+              <span class="cert-chapter-line" aria-hidden="true"></span>
+            </div>
+
+            <div class="cert-chapter-stream">
+
+              <article class="cert-ledger-item">
+                <div class="cert-crest-orb" aria-hidden="true">
+                  <span class="cert-orb-ring"></span>
+                  <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13.5 11.5L18 6.5L22.5 11.5"/>
+                    <path d="M10.5 17.5C8.5 21 9.5 25.5 13 27.5H23C26.5 25.5 27.5 21 25.5 17.5L21 10"/>
+                    <path d="M15 10L10.5 17.5"/>
+                    <path d="M22.5 24.5L18 28.5L15 24.5"/>
+                  </svg>
+                </div>
+                <div class="cert-ledger-main">
+                  <div class="cert-ledger-meta">
+                    <span class="cert-meta-accent">RECYCLED TRACEABILITY</span>
+                    <span class="cert-meta-dot" aria-hidden="true"></span>
+                    <span class="cert-meta-scope">CHAIN OF CUSTODY</span>
+                  </div>
+                  <h4 class="cert-ledger-title">GRS (Global Recycled Standard) &amp; RCS (Recycled Claim Standard)</h4>
+                  <p class="cert-ledger-desc">
+                    GRS verifies recycled material content, supply chain traceability and responsible environmental and social practices during production, paired with RCS verifying and tracking recycled material content throughout the supply chain.
+                  </p>
+                </div>
+              </article>
+
+            </div>
+          </section>
 
         </div>
-
-        
 
       </div>
 
     </section>
 
 
-    <!-- ================= SECTION: AUDIT & GOVERNANCE CYCLE ================= -->
-    <section class="section dark" id="audit-process" style="background: #0E1836; padding-top: 100px; padding-bottom: 100px;">
+    {# HIDDEN: SECTION: AUDIT & GOVERNANCE CYCLE
+    <section class="section dark" id="audit-process" style="background: #0E1836; padding-top: 90px; padding-bottom: 96px;">
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
         <div class="reveal">
-          <p class="eyebrow">CONTINUOUS GOVERNANCE</p>
+          <p class="eyebrow">ANNUAL AUDIT CYCLE</p>
           <h2 style="font-size: clamp(24px, 2.6vw, 36px); margin-top: 12px; color: #ffffff; line-height: 1.16;">
             AUDIT CYCLE &amp; COMPLIANCE GOVERNANCE
           </h2>
-          <p style="font-size: 17px; color: var(--steel); max-width: 760px; margin-top: 14px; line-height: 1.6;">
-            Compliance is not an annual checklist at BIA. We maintain continuous multi-tier third-party verifications and chain-of-custody tracking.
+          <p style="font-size: 16px; color: var(--steel); max-width: 720px; margin-top: 12px; line-height: 1.6;">
+            Continuous multi-tier third-party verifications and material traceability across every production run.
           </p>
         </div>
 
-        <div class="quality-steps-grid-8 reveal" style="margin-top: 56px;">
-          <div class="q-step-card">
-            <div class="q-step-head">
-              <span class="q-step-num">AUDIT 01</span>
-              <span class="q-step-badge">CHEMICAL TESTING</span>
+        <div class="audit-orbital-rail reveal">
+          <div class="audit-rail-step">
+            <div class="audit-node-row">
+              <span class="audit-node-circle">01</span>
+              <span class="audit-node-label">QUALITY &amp; SAFETY</span>
             </div>
-            <h3 style="font-size: 18px; color: #fff; margin: 12px 0 8px;">Quarterly MRSL Screenings</h3>
-            <p style="font-size: 14px; color: #94A3B8; line-height: 1.55;">
-              Random chemical sampling and ETP effluent testing via ZDHC accepted laboratories, confirming zero discharge of hazardous chemicals.
-            </p>
-            <span class="q-step-metric">ZDHC Gateway Level 3</span>
+            <div class="audit-step-body">
+              <h3>OEKO-TEX® 100 &amp; ISO 9001</h3>
+              <p>Scheduled product safety screenings against harmful substances paired with audited ISO 9001:2015 QMS process standardisation.</p>
+              <span class="audit-step-tag">Product Safety &amp; QMS</span>
+            </div>
           </div>
 
-          <div class="q-step-card">
-            <div class="q-step-head">
-              <span class="q-step-num">AUDIT 02</span>
-              <span class="q-step-badge">MATERIAL TRACE</span>
+          <div class="audit-rail-step">
+            <div class="audit-node-row">
+              <span class="audit-node-circle">02</span>
+              <span class="audit-node-label">EHS &amp; HIGG FEM</span>
             </div>
-            <h3 style="font-size: 18px; color: #fff; margin: 12px 0 8px;">GRS Transaction Certificates</h3>
-            <p style="font-size: 14px; color: #94A3B8; line-height: 1.55;">
-              Every consignment of recycled polyester, nylon, and botanic fibre receives an individual Transaction Certificate (TC) linking yarn source to finished roll.
-            </p>
-            <span class="q-step-metric">Control Union Audited</span>
+            <div class="audit-step-body">
+              <h3>ISO 14001, 45001 &amp; Higg FEM</h3>
+              <p>Environmental impact controls, workplace safety hazard prevention, and Higg FEM energy, water, waste, and chemical monitoring.</p>
+              <span class="audit-step-tag">EHS Framework</span>
+            </div>
           </div>
 
-          <div class="q-step-card">
-            <div class="q-step-head">
-              <span class="q-step-num">AUDIT 03</span>
-              <span class="q-step-badge">ENVIRONMENTAL</span>
+          <div class="audit-rail-step">
+            <div class="audit-node-row">
+              <span class="audit-node-circle">03</span>
+              <span class="audit-node-label">SOCIAL WELFARE</span>
             </div>
-            <h3 style="font-size: 18px; color: #fff; margin: 12px 0 8px;">Higg Index Verification</h3>
-            <p style="font-size: 14px; color: #94A3B8; line-height: 1.55;">
-              Annual on-site Higg FEM (Facility Environmental Module) inspection benchmarking energy, GHG emissions, water consumption, and solid waste.
-            </p>
-            <span class="q-step-metric">FEM Score Top Tier</span>
+            <div class="audit-step-body">
+              <h3>Higg FSLM Assessment</h3>
+              <p>Facility-level social and labour verification covering workplace conditions, fair labour practices, and employee wellbeing.</p>
+              <span class="audit-step-tag">Higg FSLM Verified</span>
+            </div>
           </div>
 
-          <div class="q-step-card">
-            <div class="q-step-head">
-              <span class="q-step-num">AUDIT 04</span>
-              <span class="q-step-badge">LABOR &amp; SAFETY</span>
+          <div class="audit-rail-step">
+            <div class="audit-node-row">
+              <span class="audit-node-circle">04</span>
+              <span class="audit-node-label">TRACEABILITY</span>
             </div>
-            <h3 style="font-size: 18px; color: #fff; margin: 12px 0 8px;">SMETA &amp; Higg FSLM</h3>
-            <p style="font-size: 14px; color: #94A3B8; line-height: 1.55;">
-              Independent 4-pillar ethical audits evaluating wages, workplace safety, health amenities, fair grievance channels, and non-discrimination.
-            </p>
-            <span class="q-step-metric">ISO 45001 &amp; SMETA Validated</span>
+            <div class="audit-step-body">
+              <h3>GRS &amp; RCS Chain of Custody</h3>
+              <p>Verified recycled material content and unbroken supply chain tracking from recycled polymer input to finished fabric lot.</p>
+              <span class="audit-step-tag">GRS &amp; RCS Certified</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
-    <section class="section light" id="procurement-matrix" style="padding-top: 80px; padding-bottom: 90px;">
-
-      <div class="container" style="max-width: 1400px; margin: 0 auto;">
-
-        
-
-        <div class="reveal">
-
-          <p class="eyebrow">PROCUREMENT SPECIFICATIONS</p>
-
-          <h2 style="font-size: clamp(24px, 2.6vw, 36px); margin-top: 12px; color: var(--ink);">
-
-            ANSWERS FOR SOURCING EXECUTIVES.
-
-          </h2>
-
-          <p style="font-size: 17px; color: #6a635f; margin-top: 14px; max-width: 800px; line-height: 1.6;">
-
-            Key operational parameters, sample lead times, minimum order quantities (MOQ), and trade compliance details for brand sourcing teams.
-
-          </p>
-
-        </div>
-
-        <div class="procurement-grid reveal" style="margin-top: 48px;">
-
-          
-
-          <div class="procurement-card">
-
-            <div class="p-card-icon">⚡</div>
-
-            <h4>Lead Times &amp; MOQ Flexibility</h4>
-
-            <ul class="p-card-list">
-
-              <li><strong>Lab Dip Turnaround:</strong> 48 hours (Spectrophotometer verified)</li>
-
-              <li><strong>Sampling Lead Time:</strong> 7 to 10 days with on-site milled yardage</li>
-
-              <li><strong>Bulk Production:</strong> 21 to 28 days from lab dip sign-off</li>
-
-              <li><strong>Sample MOQ:</strong> 50 kg per colorway for custom prototyping</li>
-
-              <li><strong>Bulk MOQ:</strong> 300 kg per colorway (flexible for core programs)</li>
-
-            </ul>
-
-          </div>
-
-          <div class="procurement-card">
-
-            <div class="p-card-icon">🚢</div>
-
-            <h4>0% US Tariff &amp; Logistics</h4>
-
-            <ul class="p-card-list">
-
-              <li><strong>US Import Tariff:</strong> <strong>0% Duty</strong> under US-Jordan FTA</li>
-
-              <li><strong>EU Market Access:</strong> Rules of Origin Trade Agreement</li>
-
-              <li><strong>Transit to US East Coast:</strong> 14–16 days direct sea transit from Aqaba</li>
-
-              <li><strong>Air Freight:</strong> 48 hours to major US/European distribution hubs</li>
-
-              <li><strong>Single Billing Partner:</strong> End-to-end with Classic Fashion</li>
-
-            </ul>
-
-          </div>
-
-          <div class="procurement-card">
-
-            <div class="p-card-icon">🎯</div>
-
-            <h4>Quality &amp; Sustainability SLA</h4>
-
-            <ul class="p-card-list">
-
-              <li><strong>Visual Inspection:</strong> 100% 4-Point System (ASTM D5430)</li>
-
-              <li><strong>AQL Baseline:</strong> 1.5 Major / 2.5 Minor standard</li>
-
-              <li><strong>Chemical Compliance:</strong> 100% ZDHC Level 3 MRSL conformance</li>
-
-              <li><strong>Water Stewardship:</strong> 85% closed-loop process water recycled</li>
-
-              <li><strong>Clean Energy:</strong> 4.2 MW rooftop solar array operational</li>
-
-            </ul>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
+    #}
 
 
   </main>
-  <!-- ================= INTERACTIVE CERTIFICATION MODAL ================= -->
-
-  <div class="cert-detail-modal" id="certDetailModal" aria-hidden="true" role="dialog" aria-modal="true">
-
-    <div class="cert-modal-backdrop" id="certModalBackdrop"></div>
-
-    
-
-    <div class="cert-modal-dialog">
-
-      <button class="cert-modal-close" id="certModalClose" aria-label="Close certificate inspector">✕</button>
-
-      
-
-      <div class="cert-modal-content">
-
-        <div class="cert-modal-top">
-
-          <span class="cert-modal-tag" id="modalCertTag">CHEMICAL SAFETY &amp; ECOLOGY</span>
-
-          <h3 class="cert-modal-title" id="modalCertTitle">OEKO-TEX® Standard 100</h3>
-
-          <p class="cert-modal-sub" id="modalCertSub">Annex 6, Product Class 1 (Safe for Direct Skin &amp; Infants)</p>
-
-        </div>
-
-        <div class="cert-modal-body-grid">
-
-          
-
-          <!-- Column 1: What it means -->
-
-          <div class="cert-modal-block">
-
-            <span class="cert-block-lbl">01 · WHAT IT MEANS</span>
-
-            <h4 class="cert-block-h">Global Benchmark Definition</h4>
-
-            <p class="cert-block-text" id="modalCertMeans">
-
-              OEKO-TEX® Standard 100 is the world's leading independent testing standard for harmful substances in textiles, certifying products free from regulated and non-regulated harmful chemicals.
-
-            </p>
-
-          </div>
-
-          <!-- Column 2: What BIA certification covers -->
-
-          <div class="cert-modal-block">
-
-            <span class="cert-block-lbl">02 · WHAT BIA CERTIFICATION COVERS</span>
-
-            <h4 class="cert-block-h">Scope of BIA Facility &amp; Fabric Output</h4>
-
-            <p class="cert-block-text" id="modalCertCovers">
-
-              100% of circular knitted fabrics manufactured at BIA Al Mafraq complex, including polyester, recycled polyester, nylon, modal, and elastane blends dyed with approved auxiliaries.
-
-            </p>
-
-          </div>
-
-        </div>
-
-        <!-- Verification Data Box -->
-
-        <div class="cert-verify-box">
-
-          <div class="c-verify-item">
-
-            <span class="c-verify-lbl">AUDITING BODY</span>
-
-            <strong class="c-verify-val" id="modalCertBody">TESTEX AG Zürich</strong>
-
-          </div>
-
-          <div class="c-verify-item">
-
-            <span class="c-verify-lbl">CERTIFICATE / LICENSE #</span>
-
-            <strong class="c-verify-val" id="modalCertNumber">24.0.12849</strong>
-
-          </div>
-
-          <div class="c-verify-item">
-
-            <span class="c-verify-lbl">AUDIT STATUS &amp; VALIDITY</span>
-
-            <strong class="c-verify-val" id="modalCertValidity" style="color: #34d399;">Active · Valid through 2026</strong>
-
-          </div>
-
-        </div>
-
-        <!-- Modal Download Action Bar -->
-
-        <div class="cert-modal-actions">
-
-          <button class="btn btn-red cert-download-btn" id="modalDownloadBtn" type="button">
-
-            <span>Download Official Certificate PDF</span> <span class="arrow">↓</span>
-
-          </button>
-
-          <a href="/contact?topic=compliance" class="btn btn-ghost" style="color: #fff; border-color: rgba(244,241,236,0.25);">
-
-            Request Full Compliance Pack <span class="arrow">→</span>
-
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
 
   <!-- ================= FOOTER ================= -->
 
@@ -670,30 +443,26 @@
 
         </a>
 
-        <p>BRILLIANCE, WOVEN IN.</p>
+        <p>BIA. BOLSTERING BRILLIANCE.</p>
 
       </div>
             <div class="footer-cols">
 
         <div class="footer-col">
-          <span>DISCOVER</span>
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
-          <a href="/certifications">Certifications</a>
+          <span>ABOUT US</span>
+          <a href="/story">About Us</a>
         </div>
 
         <div class="footer-col">
-          <span>CREATE</span>
+          <span>WHAT WE DO</span>
+          <a href="/innovation">Innovation &amp; BIA &times; Classic</a>
+        </div>
+
+        <div class="footer-col">
+          <span>PEOPLE</span>
+          <a href="/people">People &amp; Culture</a>
           <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
-        </div>
-
-        <div class="footer-col">
-          <span>IMPACT</span>
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
+          <a href="/certifications">Certifications</a>
         </div>
 
         <div class="footer-col">
@@ -741,7 +510,7 @@
 
   </footer>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261114_chapters_modal_v19"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261228_hero_blue_black_v46"></script>
 
 </body>
 

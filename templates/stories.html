@@ -12,8 +12,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261114_chapters_modal_v19" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261114_chapters_modal_v19" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261228_hero_blue_black_v46" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261228_hero_blue_black_v46" />
 </head>
 
 <body>
@@ -21,58 +21,31 @@
   <!-- ================= NAV ================= -->
   <nav class="nav" id="mainNav">
     <a class="nav-logo" href="/" aria-label="BIA home">
-      <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles" class="nav-logo-img" />
+      <img src="{{ url_for('static', filename='assets/bia_logo.png') }}" alt="BIA Textiles" class="nav-logo-img" />
     </a>
 
-        <div class="nav-links">
+    <div class="nav-links">
+      <a href="/" class="nav-home-link">HOME</a>
+
+      <a href="/story" class="nav-direct-link">ABOUT US</a>
+
+      <a href="/innovation" class="nav-direct-link">WHAT WE DO</a>
+
       <div class="nav-item">
         <span class="nav-parent">
-          DISCOVER <span class="nav-arrow">&#9662;</span>
+          PEOPLE <span class="nav-arrow"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></span>
         </span>
         <div class="nav-dropdown">
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
+          <a href="/people">People &amp; Culture</a>
+          <a href="/fabrics">Fabric &amp; Technologies</a>
           <a href="/certifications">Certifications</a>
         </div>
       </div>
 
-      <div class="nav-item">
-        <span class="nav-parent">
-          CREATE <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
-        </div>
-      </div>
 
-      <div class="nav-item">
-        <span class="nav-parent">
-          IMPACT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <span class="nav-parent">
-          CONNECT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/contact">Contact</a>
-          <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank"
-            rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank"
-            rel="noopener noreferrer">YouTube</a>
-        </div>
-      </div>
+      <a href="/contact" class="nav-direct-link">CONNECT</a>
     </div>
 
-  
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
@@ -82,7 +55,7 @@
 
   <!-- ================= SUBPAGE HERO ================= -->
   <header class="subpage-hero">
-    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/hero-stories-clean-hd.jpg') }}?v=20261114_chapters_modal_v19"></div>
+    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-showroom-lounge.jpg') }}?v=20261114_chapters_modal_v19"></div>
     <div class="subpage-hero-veil" style="background: linear-gradient(90deg, #1C1D24 0%, rgba(10, 10, 10, 0.92) 28%, rgba(10, 10, 10, 0.3) 48%, transparent 62%), linear-gradient(to top, rgba(10, 10, 10, 0.8) 0%, transparent 25%) !important;"></div>
 
     <div class="subpage-hero-inner reveal">
@@ -91,10 +64,10 @@
         <span class="sep">/</span>
         <span class="current">Fabric Stories</span>
       </div>
-      <p class="eyebrow">BIA TEXTILE INTELLIGENCE · RESEARCH &amp; DISPATCHES</p>
+      <p class="eyebrow">BRILLIANCE IN THE MAKING</p>
       <h1 class="subpage-title">FABRIC STORIES</h1>
       <p class="subpage-lede">
-        Technical insights, material science research, and circular knitting engineering from our testing laboratory in Al Mafraq, Jordan.
+        A closer look at the conversations, lab experiments, and people shaping better performance materials in Jordan.
       </p>
     </div>
   </header>
@@ -107,7 +80,6 @@
       <button class="story-filter-btn" data-filter="engineering">Engineering &amp; Knit</button>
       <button class="story-filter-btn" data-filter="color-chemistry">Color Chemistry</button>
       <button class="story-filter-btn" data-filter="sustainability">Sustainability &amp; Future</button>
-      <a href="/contact" class="quicknav-link" style="color: var(--red); margin-left: auto; font-weight: 700;">Challenge Our Lab →</a>
     </div>
   </nav>
 
@@ -119,7 +91,7 @@
         <!-- FEATURED LEAD ARTICLE SPOTLIGHT -->
         <div class="featured-story-banner reveal story-card-btn" data-story-id="quick-dry" role="button" tabindex="0" aria-label="Read Lead Article: What Actually Makes a Fabric Quick-Dry?">
           <div class="featured-story-grid">
-            <div class="featured-story-visual" style="background-image: url('{{ url_for('static', filename='assets/fabric_test_pad_mangle_hd.jpg') }}');">
+            <div class="featured-story-visual" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-showroom-swatches.jpg') }}?v=20261215_swatches_fabric_v28');">
               <span class="featured-badge">FEATURED ESSAY</span>
             </div>
             <div class="featured-story-content">
@@ -148,7 +120,7 @@
           
           <!-- Article 2: The Science Behind Stretch & Recovery -->
           <article class="story-card story-card-btn" data-category="engineering" data-story-id="stretch-recovery" role="button" tabindex="0">
-            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/fabric_product_03.jpg') }}');">
+            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-showroom-polos.jpg') }}');">
               <span class="story-category-pill">KNIT ENGINEERING</span>
             </div>
             <div class="story-card-body">
@@ -166,7 +138,7 @@
 
           <!-- Article 3: Inside the BIA Colour Lab -->
           <article class="story-card story-card-btn" data-category="color-chemistry" data-story-id="colour-lab" role="button" tabindex="0">
-            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/color_lab_testing_4k.jpg') }}');">
+            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-gallery-drapes.jpg') }}');">
               <span class="story-category-pill">COLOR CHEMISTRY</span>
             </div>
             <div class="story-card-body">
@@ -184,7 +156,7 @@
 
           <!-- Article 4: Why GSM Doesn't Tell the Whole Fabric Story -->
           <article class="story-card story-card-btn" data-category="material-science" data-story-id="gsm-story" role="button" tabindex="0">
-            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/fabric_product_04.jpg') }}');">
+            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-showroom-lounge.jpg') }}');">
               <span class="story-category-pill">MATERIAL SCIENCE</span>
             </div>
             <div class="story-card-body">
@@ -202,7 +174,7 @@
 
           <!-- Article 5: From Yarn to Performance -->
           <article class="story-card story-card-btn" data-category="engineering" data-story-id="yarn-to-performance" role="button" tabindex="0">
-            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/hero-sample-yarn-warping.jpg') }}');">
+            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-gallery-corridor.jpg') }}');">
               <span class="story-category-pill">MANUFACTURING VALUE CHAIN</span>
             </div>
             <div class="story-card-body">
@@ -220,7 +192,7 @@
 
           <!-- Article 6: Can Performance and Sustainability Coexist? -->
           <article class="story-card story-card-btn" data-category="sustainability" data-story-id="sustainability-performance" role="button" tabindex="0">
-            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/fabric_product_05.jpg') }}');">
+            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-campus-trees.jpg') }}');">
               <span class="story-category-pill">SUSTAINABILITY RESEARCH</span>
             </div>
             <div class="story-card-body">
@@ -238,7 +210,7 @@
 
           <!-- Article 7: Meet the Engineer Behind the Fabric -->
           <article class="story-card story-card-btn" data-category="engineering" data-story-id="meet-the-engineer" role="button" tabindex="0">
-            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/hero-sample-roller-precision.jpg') }}');">
+            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-studio-redchair.jpg') }}');">
               <span class="story-category-pill">HUMAN MASTERY</span>
             </div>
             <div class="story-card-body">
@@ -256,7 +228,7 @@
 
           <!-- Article 8: 5 Textile Innovations We're Watching -->
           <article class="story-card story-card-btn" data-category="sustainability" data-story-id="innovations-watching" role="button" tabindex="0">
-            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/fabric_product_02.jpg') }}');">
+            <div class="story-card-img-box" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-showroom-hoodies.jpg') }}');">
               <span class="story-category-pill">FUTURE CONCEPTS</span>
             </div>
             <div class="story-card-body">
@@ -287,7 +259,7 @@
       <button class="article-modal-close" id="articleModalClose" aria-label="Close article modal">✕</button>
       
       <div class="article-modal-hero">
-        <img id="articleModalImg" src="{{ url_for('static', filename='assets/stage-knit.png') }}" alt="Fabric Story Banner" />
+        <img id="articleModalImg" src="{{ url_for('static', filename='assets/corporate/corp-hq-facade.jpg') }}" alt="Fabric Story Banner" />
         <div class="article-modal-hero-overlay">
           <div class="article-modal-meta">
             <span class="article-modal-tag" id="articleModalTag">TECHNOLOGY · PERFORMANCE APPAREL</span>
@@ -303,7 +275,7 @@
 
       <div class="article-modal-actions">
         <button type="button" class="btn btn-ghost-dark" id="articleModalCloseBtn">Close Article</button>
-        <a href="/innovation#challenge" class="btn btn-red" id="articleModalDevelopBtn">Challenge Us on This Fabric <span class="arrow">→</span></a>
+        <a href="/contact" class="btn btn-red" id="articleModalDevelopBtn">Inquire on This Fabric <span class="arrow">→</span></a>
       </div>
     </div>
   </div>
@@ -315,29 +287,25 @@
         <a href="/" aria-label="BIA home">
           <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles" class="footer-logo-img" />
         </a>
-        <p>BRILLIANCE, WOVEN IN.</p>
+        <p>BIA. BOLSTERING BRILLIANCE.</p>
       </div>
             <div class="footer-cols">
 
         <div class="footer-col">
-          <span>DISCOVER</span>
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
-          <a href="/certifications">Certifications</a>
+          <span>ABOUT US</span>
+          <a href="/story">About Us</a>
         </div>
 
         <div class="footer-col">
-          <span>CREATE</span>
+          <span>WHAT WE DO</span>
+          <a href="/innovation">Innovation &amp; BIA &times; Classic</a>
+        </div>
+
+        <div class="footer-col">
+          <span>PEOPLE</span>
+          <a href="/people">People &amp; Culture</a>
           <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
-        </div>
-
-        <div class="footer-col">
-          <span>IMPACT</span>
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
+          <a href="/certifications">Certifications</a>
         </div>
 
         <div class="footer-col">
@@ -369,7 +337,7 @@
     </div>
   </footer>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261114_chapters_modal_v19"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261228_hero_blue_black_v46"></script>
 </body>
 
 </html>

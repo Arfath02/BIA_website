@@ -21,10 +21,10 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261114_chapters_modal_v19" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261228_hero_blue_black_v46" />
 
   <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261114_chapters_modal_v19" />
+    href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261228_hero_blue_black_v46" />
 </head>
 
 <body>
@@ -35,59 +35,31 @@
 
     <a class="nav-logo" href="/" aria-label="BIA home">
 
-      <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles" class="nav-logo-img" />
+      <img src="{{ url_for('static', filename='assets/bia_logo.png') }}" alt="BIA Textiles" class="nav-logo-img" />
 
     </a>
 
-        <div class="nav-links">
+    <div class="nav-links">
+      <a href="/" class="nav-home-link">HOME</a>
+
+      <a href="/story" class="nav-direct-link">ABOUT US</a>
+
+      <a href="/innovation" class="nav-direct-link">WHAT WE DO</a>
+
       <div class="nav-item">
-        <span class="nav-parent">
-          DISCOVER <span class="nav-arrow">&#9662;</span>
+        <span class="nav-parent active">
+          PEOPLE <span class="nav-arrow"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></span>
         </span>
         <div class="nav-dropdown">
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
+          <a href="/people">People &amp; Culture</a>
+          <a href="/fabrics" class="active">Fabric &amp; Technologies</a>
           <a href="/certifications">Certifications</a>
         </div>
       </div>
 
-      <div class="nav-item">
-        <span class="nav-parent">
-          CREATE <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
-        </div>
-      </div>
 
-      <div class="nav-item">
-        <span class="nav-parent">
-          IMPACT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <span class="nav-parent">
-          CONNECT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/contact">Contact</a>
-          <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank"
-            rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank"
-            rel="noopener noreferrer">YouTube</a>
-        </div>
-      </div>
+      <a href="/contact" class="nav-direct-link">CONNECT</a>
     </div>
-
-
 
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
       <span class="nav-toggle-bar"></span>
@@ -101,7 +73,7 @@
   <header class="subpage-hero">
 
     <div class="subpage-hero-bg"
-      style="background-image: url('{{ url_for('static', filename='assets/hero-fabrics-clean-hd.jpg') }}');"></div>
+      style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-showroom-lounge.jpg') }}');"></div>
 
     <div class="subpage-hero-veil"></div>
 
@@ -117,13 +89,13 @@
 
       </div>
 
-      <p class="eyebrow">MATERIAL LIBRARY</p>
+      <p class="eyebrow">FABRIC, WITH PURPOSE.</p>
 
       <h1 class="subpage-title">FABRICS &amp; TECHNOLOGIES</h1>
 
       <p class="subpage-lede">
 
-        Technical circular knits engineered for activewear, athleisure, and outdoor performance.
+        Every ambition asks something different of a fabric. Explore material possibilities by the way you want a garment to feel, move or perform.
 
       </p>
 
@@ -139,11 +111,11 @@
 
       <a href="#lab" class="quicknav-link">Material Library &amp; Filter</a>
 
-      <a href="#maker" class="quicknav-link">Make Your Fabric Builder</a>
+      {# HIDDEN QUICKNAV: <a href="#maker" class="quicknav-link">Make Your Fabric Builder</a> #}
 
 
 
-      <a href="#request-swatch-banner" class="quicknav-link" style="color: var(--red);">Request Swatch Pack →</a>
+      
 
     </div>
 
@@ -166,7 +138,7 @@
 
             <div>
 
-              <p class="eyebrow">DISCOVER BY REQUIREMENT</p>
+              <p class="eyebrow">DISCOVER THE CHARACTER OF FABRIC</p>
 
               <h2 style="font-size: clamp(28px, 3.4vw, 46px); margin-top: 10px; line-height: 1.15; color: var(--ink);">
 
@@ -174,13 +146,17 @@
 
               </h2>
 
+              <p style="font-size: 15px; color: #5b5551; margin-top: 8px; max-width: 680px; line-height: 1.55;">
+                Structure creates the character. Finish shapes the experience. Filter by performance intention, garment application, fibre composition or construction.
+              </p>
+
             </div>
 
             <!-- View Mode / Top Actions -->
 
             <div style="display: flex; gap: 12px; align-items: center;">
 
-              <a href="#maker" class="btn btn-ghost-dark" id="btnSwitchToMaker" onclick="if(window.switchMatTab){window.switchMatTab('maker', true); return false;}">Build Custom Brief ↗</a>
+              {# HIDDEN: <a href="#maker" class="btn btn-ghost-dark" id="btnSwitchToMaker" onclick="if(window.switchMatTab){window.switchMatTab('maker', true); return false;}">Build Custom Brief ↗</a> #}
 
               <a href="/contact?topic=development" class="btn btn-red">Request Swatch Pack <span
                   class="arrow">→</span></a>
@@ -246,35 +222,21 @@
 
 
 
-          <!-- Performance Dimension Pills -->
+          <!-- Performance / Start With Experience Dimension Pills -->
 
           <div class="dim-pills-group active" id="dimGroupPerformance">
 
-            <button type="button" class="mat-filter-pill on" data-filter="all">All Performance</button>
+            <button type="button" class="mat-filter-pill on" data-filter="all">All Experiences</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="quick-dry">Quick Dry</button>
+            <button type="button" class="mat-filter-pill" data-filter="stretch">Move Freely</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="wick">Moisture Management</button>
+            <button type="button" class="mat-filter-pill" data-filter="wick">Stay Comfortable</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="breathable">Breathability</button>
+            <button type="button" class="mat-filter-pill" data-filter="durable">Keep Its Form</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="cool">Cooling</button>
+            <button type="button" class="mat-filter-pill" data-filter="insulate">Find Warmth &amp; Texture</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="stretch">4-Way Stretch</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="protect">UV Protection (UPF 50+)</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="insulate">Thermal Regulation</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="repel">Water Repellency</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="anti-odor">Anti-Odor / Fresh</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="durable">Durability / Anti-Pill</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="lightweight">Lightweight</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="soft">Soft Touch / Butter</button>
+            <button type="button" class="mat-filter-pill" data-filter="recycled-poly">Material Footprint</button>
 
           </div>
 
@@ -284,23 +246,13 @@
 
             <button type="button" class="mat-filter-pill on" data-filter="all">All Applications</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="running">Running</button>
+            <button type="button" class="mat-filter-pill" data-filter="running">Active &amp; Training</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="training">Training &amp; Gym</button>
+            <button type="button" class="mat-filter-pill" data-filter="athleisure">Yoga &amp; Athleisure</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="athleisure">Athleisure &amp; Yoga</button>
+            <button type="button" class="mat-filter-pill" data-filter="lifestyle">Lifestyle Essentials</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="outdoor">Outdoor &amp; Trail</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="lifestyle">Lifestyle &amp; Casual</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="tennis">Tennis &amp; Court</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="teamwear">Teamwear</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="workwear">Technical Workwear</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="innerwear">Innerwear &amp; Base</button>
+            <button type="button" class="mat-filter-pill" data-filter="outdoor">Layering &amp; Comfort</button>
 
           </div>
 
@@ -308,21 +260,13 @@
 
           <div class="dim-pills-group" id="dimGroupMaterial">
 
-            <button type="button" class="mat-filter-pill on" data-filter="all">All Materials</button>
+            <button type="button" class="mat-filter-pill on" data-filter="all">All Fibres</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="poly">Polyester</button>
+            <button type="button" class="mat-filter-pill" data-filter="poly">Performance Polyester</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="recycled-poly">Recycled Polyester (GRS)</button>
+            <button type="button" class="mat-filter-pill" data-filter="recycled-poly">Preferred / Recycled</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="nylon">Nylon 6.6</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="cotton">Organic / BCI Cotton</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="modal">MicroModal</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="tencel">TENCEL™ Lyocell</button>
-
-            <button type="button" class="mat-filter-pill" data-filter="blends">Technical Blends</button>
+            <button type="button" class="mat-filter-pill" data-filter="blends">Elastane Blends</button>
 
           </div>
 
@@ -334,15 +278,15 @@
 
             <button type="button" class="mat-filter-pill" data-filter="jersey">Single Jersey</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="interlock">Double Interlock</button>
+            <button type="button" class="mat-filter-pill" data-filter="interlock">Interlock</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="pique">Pique Knit</button>
+            <button type="button" class="mat-filter-pill" data-filter="rib">Rib</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="mesh">Technical Mesh</button>
+            <button type="button" class="mat-filter-pill" data-filter="mesh">Piqué &amp; Mesh</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="fleece">Brushed Fleece / French Terry</button>
+            <button type="button" class="mat-filter-pill" data-filter="fleece">Fleece &amp; Brushed Knits</button>
 
-            <button type="button" class="mat-filter-pill" data-filter="rib">Rib / Engineered Drop</button>
+            <button type="button" class="mat-filter-pill" data-filter="stretch">Stretch Knits</button>
 
           </div>
 
@@ -354,9 +298,9 @@
 
           <div class="mat-meta-bar" style="border: none; padding: 0;">
 
-            <span class="mat-meta-tag">ENGINEERED PERFORMANCE CATALOGUE</span>
+            <span class="mat-meta-tag">CANDIDATE MATERIAL FAMILIES</span>
 
-            <span class="mat-meta-count" id="matCountDisplay">12 materials</span>
+            <span class="mat-meta-count" id="matCountDisplay">6 material families</span>
 
           </div>
 
@@ -370,59 +314,58 @@
 
             </svg>
 
-            <input type="text" id="matSearchInput" placeholder="Search by name, code, composition, GSM..."
+            <input type="text" id="matSearchInput" placeholder="Search by construction, feel, or experience..."
               aria-label="Find a material" />
 
           </div>
 
         </div>
 
-        <!-- 12 TECHNICAL FABRIC CARDS GRID -->
+        <!-- 6 MATERIAL FAMILY CARDS (BIA MAIN.docx SECTION 06) -->
 
         <div class="mat-grid" id="matGrid" style="margin-top: 32px;">
 
-          <!-- Card 01: HydroVent Pro Jersey -->
+          <!-- Family 01: Single Jersey -->
 
           <div class="mat-card reveal"
-            data-tags="quick-dry wick cool lightweight running tennis poly recycled-poly jersey"
-            data-name="HydroVent Pro Jersey" data-code="BIA-DEV-01" data-cat="Single Jersey · Running & Court"
-            data-comp="88% Recycled Polyester (GRS), 12% Spandex" data-gsm="160 GSM (±5%)"
-            data-width="155 cm (61&quot;)" data-gauge="32 Gauge Circular Knit"
-            data-perf="Quick-Dry &lt;1.2s · Hydrophilic Cooling · UPF 40+ · 4-Way Ergonomic Stretch"
-            data-certs="OEKO-TEX Standard 100 Class 1 · GRS 4.0 · ZDHC Level 3"
-            data-img="{{ url_for('static', filename='assets/fabric_product_01.jpg') }}">
+            data-tags="wick stretch recycled-poly running lifestyle poly jersey"
+            data-name="Single Jersey — Everyday freedom" data-code="FAMILY 01 · SINGLE JERSEY" data-cat="Tees, Base Layers & Lifestyle Essentials"
+            data-comp="Tailored through yarn, weight and finishing choices" data-gsm="Confirmed per project specification"
+            data-width="Confirmed per brief" data-gauge="Single-knit circular construction"
+            data-perf="Versatile, lightweight, breathable and flexible character tailored to garment intent."
+            data-certs="Scope confirmed per material specification"
+            data-img="{{ url_for('static', filename='assets/corporate/corp-showroom-swatches.jpg') }}?v=20261215_swatches_fabric_v28">
 
             <div class="mat-card-media">
 
-              <img src="{{ url_for('static', filename='assets/fabric_product_01.jpg') }}" alt="HydroVent Pro Jersey"
+              <img src="{{ url_for('static', filename='assets/corporate/corp-showroom-swatches.jpg') }}?v=20261215_swatches_fabric_v28" alt="Single Jersey — Everyday freedom"
                 loading="lazy" />
 
-              <span class="mat-card-badge">QUICK DRY</span>
+              <span class="mat-card-badge">SINGLE JERSEY</span>
 
             </div>
 
             <div class="mat-card-body">
 
-              <span class="mat-card-cat">Single Jersey / Running</span>
+              <span class="mat-card-cat">Everyday Freedom</span>
 
               <div class="mat-card-title-row">
 
-                <h3 class="mat-card-title">HydroVent Pro Jersey</h3>
+                <h3 class="mat-card-title">Single Jersey — Everyday freedom</h3>
 
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
+                <button class="mat-card-plus" type="button" aria-label="Open material overview">+</button>
 
               </div>
 
               <div class="mat-card-specs-mini">
 
-                <span>160 GSM</span> · <span>88/12 rPoly/Spandex</span>
+                <span>Tees &amp; Base Layers</span> · <span>Breathable &amp; Flexible</span>
 
               </div>
 
               <div class="mat-card-tags">
 
-                <span>Wick</span><span class="tag-sep">|</span><span>Cool</span><span
-                  class="tag-sep">|</span><span>Quick-Dry</span>
+                <span>Stay Comfortable</span><span class="tag-sep">|</span><span>Lightweight</span>
 
               </div>
 
@@ -430,47 +373,46 @@
 
           </div>
 
-          <!-- Card 02: AeroFlex Precision Interlock -->
+          <!-- Family 02: Interlock -->
 
-          <div class="mat-card reveal" data-tags="stretch durable breathable training athleisure nylon interlock"
-            data-name="AeroFlex Precision Interlock" data-code="BIA-DEV-02"
-            data-cat="Double Interlock · Training & Yoga" data-comp="78% Nylon 6.6, 22% Lycra® Elastane"
-            data-gsm="240 GSM (±5%)" data-width="150 cm (59&quot;)" data-gauge="36 Gauge Fine Interlock"
-            data-perf="Squat-Proof Opacity · Shape Memory · High Abrasion Resistance · 360° Compression"
-            data-certs="OEKO-TEX Standard 100 · ZDHC Level 3 · HIGG FEM Verified"
-            data-img="{{ url_for('static', filename='assets/fabric_product_02.jpg') }}">
+          <div class="mat-card reveal" data-tags="durable stretch wick training athleisure poly blends interlock"
+            data-name="Interlock — Structure meets ease" data-code="FAMILY 02 · INTERLOCK"
+            data-cat="Shape, Comfort & Stable Hand" data-comp="Double-knit balanced surface construction"
+            data-gsm="Confirmed per project specification" data-width="Confirmed per brief" data-gauge="Double-knit circular construction"
+            data-perf="Balanced surface and more body — ideal where shape, comfort and a stable hand are important."
+            data-certs="Scope confirmed per material specification"
+            data-img="{{ url_for('static', filename='assets/corporate/corp-showroom-polos.jpg') }}">
 
             <div class="mat-card-media">
 
-              <img src="{{ url_for('static', filename='assets/fabric_product_02.jpg') }}"
-                alt="AeroFlex Precision Interlock" loading="lazy" />
+              <img src="{{ url_for('static', filename='assets/corporate/corp-showroom-polos.jpg') }}"
+                alt="Interlock — Structure meets ease" loading="lazy" />
 
-              <span class="mat-card-badge">COMPRESSION</span>
+              <span class="mat-card-badge">INTERLOCK</span>
 
             </div>
 
             <div class="mat-card-body">
 
-              <span class="mat-card-cat">Interlock / Training</span>
+              <span class="mat-card-cat">Structure Meets Ease</span>
 
               <div class="mat-card-title-row">
 
-                <h3 class="mat-card-title">AeroFlex Precision Interlock</h3>
+                <h3 class="mat-card-title">Interlock — Structure meets ease</h3>
 
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
+                <button class="mat-card-plus" type="button" aria-label="Open material overview">+</button>
 
               </div>
 
               <div class="mat-card-specs-mini">
 
-                <span>240 GSM</span> · <span>78/22 Nylon/Lycra</span>
+                <span>Double-Knit</span> · <span>Balanced Surface &amp; Body</span>
 
               </div>
 
               <div class="mat-card-tags">
 
-                <span>Stretch</span><span class="tag-sep">|</span><span>Durability</span><span
-                  class="tag-sep">|</span><span>Compression</span>
+                <span>Keep Its Form</span><span class="tag-sep">|</span><span>Stable Hand</span>
 
               </div>
 
@@ -478,46 +420,46 @@
 
           </div>
 
-          <!-- Card 03: CloudTouch Feather Modal -->
+          <!-- Family 03: Rib -->
 
-          <div class="mat-card reveal" data-tags="soft lightweight breathable lifestyle innerwear modal blends jersey"
-            data-name="CloudTouch Feather Modal" data-code="BIA-DEV-03" data-cat="Micro-Jersey · Lifestyle & Innerwear"
-            data-comp="95% MicroModal, 5% Elastane" data-gsm="150 GSM (±5%)" data-width="160 cm (63&quot;)"
-            data-gauge="32 Gauge Single Knit"
-            data-perf="Ultra-Soft Butter Feel · Natural Breathability · Silk Drape · Static-Free"
-            data-certs="OEKO-TEX Standard 100 · FSC Certified Modal · ZDHC Level 3"
-            data-img="{{ url_for('static', filename='assets/fabric_product_03.jpg') }}">
+          <div class="mat-card reveal" data-tags="stretch durable athleisure lifestyle blends rib"
+            data-name="Rib — Movement in the structure" data-code="FAMILY 03 · RIB" data-cat="Fitted Silhouettes, Cuffs & Details"
+            data-comp="Configured by yarn & product specification" data-gsm="Confirmed per project specification" data-width="Confirmed per brief"
+            data-gauge="Rib knit structure"
+            data-perf="Distinctive vertical texture and extensibility for fitted silhouettes, cuffs and trim details."
+            data-certs="Scope confirmed per material specification"
+            data-img="{{ url_for('static', filename='assets/corporate/corp-gallery-drapes.jpg') }}">
 
             <div class="mat-card-media">
 
-              <img src="{{ url_for('static', filename='assets/fabric_product_03.jpg') }}" alt="CloudTouch Feather Modal"
+              <img src="{{ url_for('static', filename='assets/corporate/corp-gallery-drapes.jpg') }}" alt="Rib — Movement in the structure"
                 loading="lazy" />
 
-              <span class="mat-card-badge">BUTTER SOFT</span>
+              <span class="mat-card-badge">RIB KNIT</span>
 
             </div>
 
             <div class="mat-card-body">
 
-              <span class="mat-card-cat">Jersey / Lifestyle</span>
+              <span class="mat-card-cat">Movement in Structure</span>
 
               <div class="mat-card-title-row">
 
-                <h3 class="mat-card-title">CloudTouch Feather Modal</h3>
+                <h3 class="mat-card-title">Rib — Movement in the structure</h3>
 
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
+                <button class="mat-card-plus" type="button" aria-label="Open material overview">+</button>
 
               </div>
 
               <div class="mat-card-specs-mini">
 
-                <span>150 GSM</span> · <span>95/5 MicroModal/Elastane</span>
+                <span>Vertical Texture</span> · <span>Fitted Extensibility</span>
 
               </div>
 
               <div class="mat-card-tags">
 
-                <span>Soft Touch</span><span class="tag-sep">|</span><span>Lightweight</span>
+                <span>Move Freely</span><span class="tag-sep">|</span><span>Keep Its Form</span>
 
               </div>
 
@@ -525,46 +467,46 @@
 
           </div>
 
-          <!-- Card 04: Apex SolarGuard Ottoman -->
+          <!-- Family 04: Piqué & Mesh -->
 
-          <div class="mat-card reveal" data-tags="protect repel durable outdoor workwear poly blends rib"
-            data-name="Apex SolarGuard Ottoman" data-code="BIA-DEV-04" data-cat="Structured Rib · Outdoor & Workwear"
-            data-comp="92% Recycled Polyester, 8% Elastane" data-gsm="260 GSM (±5%)" data-width="152 cm (60&quot;)"
-            data-gauge="24 Gauge Rib Knit"
-            data-perf="UPF 50+ Solar Block · DWR PFC-Free Water Repellency · Snag Resistant"
-            data-certs="GRS 4.0 · OEKO-TEX Standard 100 · Bluesign Approved Chemistry"
-            data-img="{{ url_for('static', filename='assets/fabric_product_04.jpg') }}">
+          <div class="mat-card reveal" data-tags="wick durable recycled-poly running lifestyle poly mesh"
+            data-name="Piqué & Mesh — Texture with a purpose" data-code="FAMILY 04 · PIQUÉ & MESH" data-cat="Airflow & Visual Texture"
+            data-comp="Selected by suitability of construction & yarn" data-gsm="Confirmed per project specification" data-width="Confirmed per brief"
+            data-gauge="Textured / open-structure knit"
+            data-perf="Textured or open structures creating visual interest and supporting airflow where suitable."
+            data-certs="Scope confirmed per material specification"
+            data-img="{{ url_for('static', filename='assets/corporate/corp-hq-facade.jpg') }}">
 
             <div class="mat-card-media">
 
-              <img src="{{ url_for('static', filename='assets/fabric_product_04.jpg') }}" alt="Apex SolarGuard Ottoman"
+              <img src="{{ url_for('static', filename='assets/corporate/corp-hq-facade.jpg') }}" alt="Piqué & Mesh — Texture with a purpose"
                 loading="lazy" />
 
-              <span class="mat-card-badge">UPF 50+ / DWR</span>
+              <span class="mat-card-badge">PIQUÉ &amp; MESH</span>
 
             </div>
 
             <div class="mat-card-body">
 
-              <span class="mat-card-cat">Structured / Outdoor</span>
+              <span class="mat-card-cat">Texture With a Purpose</span>
 
               <div class="mat-card-title-row">
 
-                <h3 class="mat-card-title">Apex SolarGuard Ottoman</h3>
+                <h3 class="mat-card-title">Piqué &amp; Mesh — Texture with a purpose</h3>
 
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
+                <button class="mat-card-plus" type="button" aria-label="Open material overview">+</button>
 
               </div>
 
               <div class="mat-card-specs-mini">
 
-                <span>260 GSM</span> · <span>92/8 rPoly/Elastane</span>
+                <span>Open &amp; Textured</span> · <span>Airflow Support</span>
 
               </div>
 
               <div class="mat-card-tags">
 
-                <span>Protect</span><span class="tag-sep">|</span><span>Water Repel</span>
+                <span>Stay Comfortable</span><span class="tag-sep">|</span><span>Airflow</span>
 
               </div>
 
@@ -572,47 +514,47 @@
 
           </div>
 
-          <!-- Card 05: ThermoGrid Microfleece -->
+          <!-- Family 05: Fleece & Brushed Knits -->
 
           <div class="mat-card reveal"
-            data-tags="insulate breathable lightweight outdoor outdoor athleisure poly recycled-poly fleece"
-            data-name="ThermoGrid Microfleece" data-code="BIA-DEV-05" data-cat="Waffle Grid Fleece · Outdoor & Layering"
-            data-comp="94% Recycled Polyester, 6% Spandex" data-gsm="220 GSM (±5%)" data-width="155 cm (61&quot;)"
-            data-gauge="28 Gauge Micro-Grid"
-            data-perf="Trapped Air Thermal Loft · High Vapor Transfer · Packable Warmth · Anti-Pill"
-            data-certs="GRS 4.0 · OEKO-TEX Standard 100 · ZDHC Level 3"
-            data-img="{{ url_for('static', filename='assets/fabric_product_05.jpg') }}">
+            data-tags="insulate wick outdoor athleisure lifestyle recycled-poly poly fleece"
+            data-name="Fleece & Brushed Knits — Warmth made tangible" data-code="FAMILY 05 · FLEECE & BRUSHED" data-cat="Layering, Athleisure & Comfort"
+            data-comp="Preferred / recycled or performance yarn options" data-gsm="Confirmed per project specification" data-width="Confirmed per brief"
+            data-gauge="Brushed / lofted knit"
+            data-perf="Soft surfaces and tactile loft for layering pieces, relaxed athleisure and comfort-led designs."
+            data-certs="Scope confirmed per material specification"
+            data-img="{{ url_for('static', filename='assets/corporate/corp-showroom-hoodies.jpg') }}">
 
             <div class="mat-card-media">
 
-              <img src="{{ url_for('static', filename='assets/fabric_product_05.jpg') }}" alt="ThermoGrid Microfleece"
+              <img src="{{ url_for('static', filename='assets/corporate/corp-showroom-hoodies.jpg') }}" alt="Fleece & Brushed Knits"
                 loading="lazy" />
 
-              <span class="mat-card-badge">THERMAL LOFT</span>
+              <span class="mat-card-badge">FLEECE &amp; BRUSHED</span>
 
             </div>
 
             <div class="mat-card-body">
 
-              <span class="mat-card-cat">Fleece / Outdoor</span>
+              <span class="mat-card-cat">Warmth Made Tangible</span>
 
               <div class="mat-card-title-row">
 
-                <h3 class="mat-card-title">ThermoGrid Microfleece</h3>
+                <h3 class="mat-card-title">Fleece &amp; Brushed Knits — Warmth made tangible</h3>
 
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
+                <button class="mat-card-plus" type="button" aria-label="Open material overview">+</button>
 
               </div>
 
               <div class="mat-card-specs-mini">
 
-                <span>220 GSM</span> · <span>94/6 rPoly/Spandex</span>
+                <span>Soft Loft</span> · <span>Layering &amp; Athleisure</span>
 
               </div>
 
               <div class="mat-card-tags">
 
-                <span>Insulate</span><span class="tag-sep">|</span><span>Breathable</span>
+                <span>Warmth &amp; Texture</span><span class="tag-sep">|</span><span>Comfort</span>
 
               </div>
 
@@ -620,334 +562,46 @@
 
           </div>
 
-          <!-- Card 06: PureOrganic Ring-Spun Jersey -->
+          <!-- Family 06: Stretch Knits -->
 
-          <div class="mat-card reveal" data-tags="soft breathable lifestyle cotton jersey"
-            data-name="PureOrganic Ring-Spun Jersey" data-code="BIA-DEV-06" data-cat="Combed Jersey · Premium Lifestyle"
-            data-comp="100% GOTS Certified Organic Cotton" data-gsm="190 GSM (±5%)" data-width="165 cm (65&quot;)"
-            data-gauge="28 Gauge Fine Combed Knit"
-            data-perf="Enzyme Biowash · Zero-Torque Spiral Resistance · Ultra Clean Finish · Pre-Shrunk"
-            data-certs="GOTS Certified · OEKO-TEX Standard 100 Class 1 · ISO 9001"
-            data-img="{{ url_for('static', filename='assets/fabric_product_06.jpg') }}">
+          <div class="mat-card reveal" data-tags="stretch durable running training athleisure blends"
+            data-name="Stretch Knits — Built around movement" data-code="FAMILY 06 · STRETCH KNITS" data-cat="Training, Yoga & Active Silhouettes"
+            data-comp="Suitable elastane blends & knit constructions" data-gsm="Confirmed per project specification" data-width="Confirmed per brief"
+            data-gauge="Multi-directional stretch construction"
+            data-perf="Engineered for silhouettes where stretch direction, fit, recovery and repeated wear matter."
+            data-certs="Scope confirmed per material specification"
+            data-img="{{ url_for('static', filename='assets/corporate/corp-showroom-lounge.jpg') }}">
 
             <div class="mat-card-media">
 
-              <img src="{{ url_for('static', filename='assets/fabric_product_06.jpg') }}"
-                alt="PureOrganic Ring-Spun Jersey" loading="lazy" />
+              <img src="{{ url_for('static', filename='assets/corporate/corp-showroom-lounge.jpg') }}"
+                alt="Stretch Knits — Built around movement" loading="lazy" />
 
-              <span class="mat-card-badge">100% GOTS</span>
+              <span class="mat-card-badge">STRETCH KNITS</span>
 
             </div>
 
             <div class="mat-card-body">
 
-              <span class="mat-card-cat">Jersey / Lifestyle</span>
+              <span class="mat-card-cat">Built Around Movement</span>
 
               <div class="mat-card-title-row">
 
-                <h3 class="mat-card-title">PureOrganic Ring Jersey</h3>
+                <h3 class="mat-card-title">Stretch Knits — Built around movement</h3>
 
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
+                <button class="mat-card-plus" type="button" aria-label="Open material overview">+</button>
 
               </div>
 
               <div class="mat-card-specs-mini">
 
-                <span>190 GSM</span> · <span>100% Organic Cotton</span>
+                <span>Elastane Blends</span> · <span>Fit &amp; Recovery</span>
 
               </div>
 
               <div class="mat-card-tags">
 
-                <span>Soft Touch</span><span class="tag-sep">|</span><span>Natural</span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Card 07: Veloce Kinetic Mesh -->
-
-          <div class="mat-card reveal" data-tags="breathable quick-dry lightweight running teamwear poly mesh"
-            data-name="Veloce Kinetic Mesh" data-code="BIA-DEV-07" data-cat="Jacquard Mesh · Running & Teamwear"
-            data-comp="90% Polyester, 10% Spandex" data-gsm="135 GSM (±5%)" data-width="158 cm (62&quot;)"
-            data-gauge="32 Gauge Engineered Jacquard"
-            data-perf="Zoned Airflow Permeability · Instant Capillary Moisture Draw · Anti-Chafe"
-            data-certs="OEKO-TEX Standard 100 · ZDHC Level 3"
-            data-img="{{ url_for('static', filename='assets/stage-knit.png') }}">
-
-            <div class="mat-card-media">
-
-              <img src="{{ url_for('static', filename='assets/stage-knit.png') }}" alt="Veloce Kinetic Mesh"
-                loading="lazy" />
-
-              <span class="mat-card-badge">ULTRALIGHT MESH</span>
-
-            </div>
-
-            <div class="mat-card-body">
-
-              <span class="mat-card-cat">Mesh / Teamwear</span>
-
-              <div class="mat-card-title-row">
-
-                <h3 class="mat-card-title">Veloce Kinetic Mesh</h3>
-
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
-
-              </div>
-
-              <div class="mat-card-specs-mini">
-
-                <span>135 GSM</span> · <span>90/10 Poly/Spandex</span>
-
-              </div>
-
-              <div class="mat-card-tags">
-
-                <span>Breathable</span><span class="tag-sep">|</span><span>Lightweight</span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Card 08: ZenCore Tencel Stretch Pique -->
-
-          <div class="mat-card reveal" data-tags="cool soft breathable tennis lifestyle tencel blends pique"
-            data-name="ZenCore Tencel Stretch Pique" data-code="BIA-DEV-08"
-            data-cat="Micro-Pique · Tennis & Premium Polo"
-            data-comp="52% TENCEL™ Lyocell, 44% Recycled Poly, 4% Spandex" data-gsm="200 GSM (±5%)"
-            data-width="155 cm (61&quot;)" data-gauge="28 Gauge Double Pique"
-            data-perf="Subtle Diamond Pique Texture · Silky Skin Feel · Thermo-Regulating · Wrinkle Guard"
-            data-certs="Lenzing Certified TENCEL™ · OEKO-TEX Standard 100 · GRS 4.0"
-            data-img="{{ url_for('static', filename='assets/stage-colour.png') }}">
-
-            <div class="mat-card-media">
-
-              <img src="{{ url_for('static', filename='assets/stage-colour.png') }}" alt="ZenCore Tencel Stretch Pique"
-                loading="lazy" />
-
-              <span class="mat-card-badge">TENCEL™ BLEND</span>
-
-            </div>
-
-            <div class="mat-card-body">
-
-              <span class="mat-card-cat">Pique / Tennis & Polo</span>
-
-              <div class="mat-card-title-row">
-
-                <h3 class="mat-card-title">ZenCore Tencel Pique</h3>
-
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
-
-              </div>
-
-              <div class="mat-card-specs-mini">
-
-                <span>200 GSM</span> · <span>52/44/4 Tencel/rPoly/Span</span>
-
-              </div>
-
-              <div class="mat-card-tags">
-
-                <span>Cooling</span><span class="tag-sep">|</span><span>Breathable</span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Card 09: BioShield Silver Anti-Odor Interlock -->
-
-          <div class="mat-card reveal"
-            data-tags="anti-odor quick-dry wick training workwear nylon poly blends interlock"
-            data-name="BioShield Anti-Odor Interlock" data-code="BIA-DEV-09"
-            data-cat="Double Knit · Gym, Training & Workwear"
-            data-comp="82% Recycled Polyester, 18% Elastane with Silver Ionic Finish" data-gsm="210 GSM (±5%)"
-            data-width="150 cm (59&quot;)" data-gauge="32 Gauge Interlock"
-            data-perf="99.9% Microbial Odor Suppression (50+ Washes) · Fast Evaporation · No Wash Odor"
-            data-certs="ZDHC Level 3 Non-Leaching · OEKO-TEX Standard 100"
-            data-img="{{ url_for('static', filename='assets/stage-finish.png') }}">
-
-            <div class="mat-card-media">
-
-              <img src="{{ url_for('static', filename='assets/stage-finish.png') }}" alt="BioShield Anti-Odor Interlock"
-                loading="lazy" />
-
-              <span class="mat-card-badge">ANTI-ODOR</span>
-
-            </div>
-
-            <div class="mat-card-body">
-
-              <span class="mat-card-cat">Interlock / Training</span>
-
-              <div class="mat-card-title-row">
-
-                <h3 class="mat-card-title">BioShield Anti-Odor Interlock</h3>
-
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
-
-              </div>
-
-              <div class="mat-card-specs-mini">
-
-                <span>210 GSM</span> · <span>82/18 rPoly/Elastane</span>
-
-              </div>
-
-              <div class="mat-card-tags">
-
-                <span>Anti-Odor</span><span class="tag-sep">|</span><span>Wick</span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Card 10: ToughKnit Tactical CORDURA® Blend -->
-
-          <div class="mat-card reveal" data-tags="durable protect outdoor workwear nylon blends rib"
-            data-name="ToughKnit Tactical Heavy Rib" data-code="BIA-DEV-10"
-            data-cat="Heavy Rib Knit · Technical Workwear & Moto"
-            data-comp="65% High-Tenacity Nylon 6.6, 30% Cotton, 5% Spandex" data-gsm="310 GSM (±5%)"
-            data-width="145 cm (57&quot;)" data-gauge="20 Gauge Heavy Rib"
-            data-perf="Extreme Martindale Abrasion &gt;100,000 Cycles · Tear Resistant · Flame Retardant Compatible"
-            data-certs="ISO 12947 Abrasion Certified · OEKO-TEX Standard 100"
-            data-img="{{ url_for('static', filename='assets/fabric_test_pad_mangle_hd.jpg') }}">
-
-            <div class="mat-card-media">
-
-              <img src="{{ url_for('static', filename='assets/fabric_test_pad_mangle_hd.jpg') }}"
-                alt="ToughKnit Tactical Heavy Rib - Laboratory Tested" loading="lazy" />
-
-              <span class="mat-card-badge">HIGH ABRASION</span>
-
-            </div>
-
-            <div class="mat-card-body">
-
-              <span class="mat-card-cat">Rib / Workwear</span>
-
-              <div class="mat-card-title-row">
-
-                <h3 class="mat-card-title">ToughKnit Tactical Rib</h3>
-
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
-
-              </div>
-
-              <div class="mat-card-specs-mini">
-
-                <span>310 GSM</span> · <span>65/30/5 Nylon/Cotton/Span</span>
-
-              </div>
-
-              <div class="mat-card-tags">
-
-                <span>Durable</span><span class="tag-sep">|</span><span>Protect</span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Card 11: FreeMove Zero-Spandex Mechanical Stretch -->
-
-          <div class="mat-card reveal"
-            data-tags="stretch lightweight durable running athleisure poly recycled-poly jersey"
-            data-name="FreeMove Zero-Elastane Jersey" data-code="BIA-DEV-11"
-            data-cat="Mono-Material Jersey · Circular Sportswear"
-            data-comp="100% Recycled Polyester (PTT Spring Polymer)" data-gsm="170 GSM (±5%)"
-            data-width="155 cm (61&quot;)" data-gauge="32 Gauge Circular Knit"
-            data-perf="100% Recyclable Mono-Material · Mechanical Spring Stretch · Never Degrades in Wash"
-            data-certs="Cradle to Cradle Certified® Material · GRS 4.0 · OEKO-TEX Standard 100"
-            data-img="{{ url_for('static', filename='assets/stage-yarn.png') }}">
-
-            <div class="mat-card-media">
-
-              <img src="{{ url_for('static', filename='assets/stage-yarn.png') }}" alt="FreeMove Zero-Elastane Jersey"
-                loading="lazy" />
-
-              <span class="mat-card-badge">100% RECYCLABLE</span>
-
-            </div>
-
-            <div class="mat-card-body">
-
-              <span class="mat-card-cat">Mono-Material / Running</span>
-
-              <div class="mat-card-title-row">
-
-                <h3 class="mat-card-title">FreeMove Zero-Elastane</h3>
-
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
-
-              </div>
-
-              <div class="mat-card-specs-mini">
-
-                <span>170 GSM</span> · <span>100% Circular rPoly</span>
-
-              </div>
-
-              <div class="mat-card-tags">
-
-                <span>Stretch</span><span class="tag-sep">|</span><span>Lightweight</span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Card 12: GlacierCool Ice-Touch Knit -->
-
-          <div class="mat-card reveal" data-tags="cool quick-dry wick running tennis training nylon blends jersey"
-            data-name="GlacierCool Ice-Touch Knit" data-code="BIA-DEV-12"
-            data-cat="Cooling Jersey · High-Intensity Running" data-comp="85% Mineral-Infused Jade Nylon, 15% Spandex"
-            data-gsm="165 GSM (±5%)" data-width="152 cm (60&quot;)" data-gauge="32 Gauge Single Knit"
-            data-perf="Qmax Instant Cool Value &gt;0.25 · Micro-Mineral Infused · Continuous Heat Dissipation"
-            data-certs="OEKO-TEX Standard 100 · ZDHC Level 3 · REACH Compliant"
-            data-img="{{ url_for('static', filename='assets/stage-fabric.png') }}">
-
-            <div class="mat-card-media">
-
-              <img src="{{ url_for('static', filename='assets/stage-fabric.png') }}" alt="GlacierCool Ice-Touch Knit"
-                loading="lazy" />
-
-              <span class="mat-card-badge">QMAX &gt;0.25 COOL</span>
-
-            </div>
-
-            <div class="mat-card-body">
-
-              <span class="mat-card-cat">Jersey / Running & Tennis</span>
-
-              <div class="mat-card-title-row">
-
-                <h3 class="mat-card-title">GlacierCool Ice-Touch Knit</h3>
-
-                <button class="mat-card-plus" type="button" aria-label="Open technical specs">+</button>
-
-              </div>
-
-              <div class="mat-card-specs-mini">
-
-                <span>165 GSM</span> · <span>85/15 Jade Nylon/Spandex</span>
-
-              </div>
-
-              <div class="mat-card-tags">
-
-                <span>Cooling</span><span class="tag-sep">|</span><span>Quick-Dry</span>
+                <span>Move Freely</span><span class="tag-sep">|</span><span>Recovery</span>
 
               </div>
 
@@ -961,6 +615,7 @@
 
     </section>
 
+    {# HIDDEN: MAKE YOUR FABRIC BUILDER
     <!-- ================= SECTION 02: MAKE YOUR FABRIC BUILDER ================= -->
 
     <section class="section dark" id="maker" style="background: #1C1D24; padding-top: 80px; padding-bottom: 90px;">
@@ -973,7 +628,7 @@
 
           <div class="maker-interactive">
 
-            <p class="eyebrow" style="color: var(--red);">CUSTOM FABRIC FORMULATOR</p>
+            <p class="eyebrow" style="color: var(--red);">MAKE YOUR FABRIC BUILDER</p>
 
             <h2
               style="font-size: clamp(24px, 2.6vw, 36px); font-weight: 700; margin-top: 10px; line-height: 1.16; color: #ffffff;">
@@ -1149,6 +804,7 @@
       </div>
 
     </section>
+    #}
 
   </main>
 
@@ -1174,7 +830,7 @@
 
           <div class="f-modal-img-wrap">
 
-            <img id="matModalImg" src="{{ url_for('static', filename='assets/fabric_product_01.jpg') }}"
+            <img id="matModalImg" src="{{ url_for('static', filename='assets/corporate/corp-showroom-swatches.jpg') }}?v=20261215_swatches_fabric_v28"
               alt="Fabric Visual" />
 
             <div class="macro-zoom-badge">
@@ -1280,7 +936,7 @@
 
               <span class="f-lbl">Color Capabilities:</span>
 
-              <strong class="f-val">Pantone TCX / Custom Spectro Lab Dip (48h)</strong>
+              <strong class="f-val">Shade tolerance agreed per brief</strong>
 
             </div>
 
@@ -1360,30 +1016,26 @@
 
         </a>
 
-        <p>BRILLIANCE, WOVEN IN.</p>
+        <p>BIA. BOLSTERING BRILLIANCE.</p>
 
       </div>
             <div class="footer-cols">
 
         <div class="footer-col">
-          <span>DISCOVER</span>
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
-          <a href="/certifications">Certifications</a>
+          <span>ABOUT US</span>
+          <a href="/story">About Us</a>
         </div>
 
         <div class="footer-col">
-          <span>CREATE</span>
+          <span>WHAT WE DO</span>
+          <a href="/innovation">Innovation &amp; BIA &times; Classic</a>
+        </div>
+
+        <div class="footer-col">
+          <span>PEOPLE</span>
+          <a href="/people">People &amp; Culture</a>
           <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
-        </div>
-
-        <div class="footer-col">
-          <span>IMPACT</span>
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
+          <a href="/certifications">Certifications</a>
         </div>
 
         <div class="footer-col">
@@ -1431,7 +1083,7 @@
 
   </footer>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261114_chapters_modal_v19"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261228_hero_blue_black_v46"></script>
 
 </body>
 

@@ -12,8 +12,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261114_chapters_modal_v19" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261114_chapters_modal_v19" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261228_hero_blue_black_v46" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261228_hero_blue_black_v46" />
 </head>
 
 <body>
@@ -21,56 +21,31 @@
   <!-- ================= NAV ================= -->
   <nav class="nav" id="mainNav">
     <a class="nav-logo" href="/" aria-label="BIA home">
-      <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles" class="nav-logo-img" />
+      <img src="{{ url_for('static', filename='assets/bia_logo.png') }}" alt="BIA Textiles" class="nav-logo-img" />
     </a>
 
-        <div class="nav-links">
+            <div class="nav-links">
+      <a href="/" class="nav-home-link">HOME</a>
+
+      <a href="/story" class="nav-direct-link">ABOUT US</a>
+
+      <a href="/innovation" class="nav-direct-link active">WHAT WE DO</a>
+
       <div class="nav-item">
         <span class="nav-parent">
-          DISCOVER <span class="nav-arrow">&#9662;</span>
+          PEOPLE <span class="nav-arrow"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></span>
         </span>
         <div class="nav-dropdown">
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
+          <a href="/people">People &amp; Culture</a>
+          <a href="/fabrics">Fabric &amp; Technologies</a>
           <a href="/certifications">Certifications</a>
         </div>
       </div>
 
-      <div class="nav-item">
-        <span class="nav-parent">
-          CREATE <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <span class="nav-parent">
-          IMPACT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <span class="nav-parent">
-          CONNECT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/contact">Contact</a>
-          <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank"
-            rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank"
-            rel="noopener noreferrer">YouTube</a>
-        </div>
-      </div>
+      <a href="/contact" class="nav-direct-link">CONNECT</a>
     </div>
+
+
 
 
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -82,26 +57,25 @@
 
   <!-- ================= SUBPAGE HERO (BIA NEXT SUB-BRAND) ================= -->
   <header class="subpage-hero">
-    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/hero-innovation-clean-hd.jpg') }}');"></div>
+    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-showroom-hoodies.jpg') }}');"></div>
     <div class="subpage-hero-veil"></div>
 
     <div class="subpage-hero-inner reveal">
       <div class="subpage-breadcrumbs">
         <a href="/">Home</a>
         <span class="sep">/</span>
-        <span class="current">BIA Next · Innovation</span>
+        <span class="current">Innovation &amp; BIA &times; Classic</span>
       </div>
 
-      <div class="bia-next-badge">BIA NEXT · MATERIAL INCUBATOR</div>
-      <h1 class="subpage-title">WHAT WILL FABRIC<br />DO NEXT?</h1>
+      <div class="bia-next-badge">BIA NEXT · WHAT IF A FABRIC COULD DO MORE?</div>
+      <h1 class="subpage-title">INNOVATION &amp; BIA &times; CLASSIC</h1>
       <p class="subpage-lede">
-        BIA Next is our material innovation division, co-developing advanced knit structures, circular polymer blends,
-        and functional finishes alongside global sportswear partners.
+        Two strengths. One shared ambition. Uniting textile engineering with Classic Fashion's garment expertise from the first fibre question.
       </p>
 
       <div style="display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap;">
-        <a href="#challenge" class="btn btn-red">Challenge Us · Submit Brief <span class="arrow">→</span></a>
-        <a href="#rd" class="btn btn-ghost">Explore 8 Innovation Pillars <span class="arrow">↓</span></a>
+        {# HIDDEN: <a href="#challenge" class="btn btn-red">Challenge Us · Submit Brief <span class="arrow">→</span></a> #}
+        <a href="#innovation-bento" class="btn btn-ghost">Explore Capabilities &amp; Ecosystem <span class="arrow">↓</span></a>
       </div>
     </div>
   </header>
@@ -109,533 +83,294 @@
   <!-- ================= SUBPAGE QUICKNAV ================= -->
   <nav class="subpage-quicknav" aria-label="Innovation Sections Navigation">
     <div class="subpage-quicknav-inner">
-      <a href="#rd" class="quicknav-link">01 R&amp;D</a>
-      <a href="#engineering" class="quicknav-link">02 Engineering</a>
-      <a href="#performance" class="quicknav-link">03 Performance</a>
-      <a href="#fibres" class="quicknav-link">04 New Fibres</a>
-      <a href="#responsible" class="quicknav-link">05 Responsible</a>
-      <a href="#smart" class="quicknav-link">06 Smart Textiles</a>
-      <a href="#codev" class="quicknav-link">07 Co-Development</a>
-      <a href="#future" class="quicknav-link">08 Future Concepts</a>
-      <a href="#challenge" class="quicknav-link" style="color: var(--red); font-weight: 800;">CHALLENGE US →</a>
+      <a href="#innovation-bento" class="quicknav-link">Innovation Capabilities</a>
+      <a href="#value-chain" class="quicknav-link">One Connected Value Chain</a>
+      <a href="#scale" class="quicknav-link">Combined Industrial Scale</a>
+      {# HIDDEN: <a href="#challenge" class="quicknav-link">Challenge Us</a> #}
     </div>
   </nav>
 
   <main>
-
-    <!-- ================= 01. R&D (RESEARCH & DEVELOPMENT) ================= -->
-    <section class="section light" id="rd">
+    <!-- ================= COMPACT 4x2 ARCHITECTURAL BENTO (ALL 8 INNOVATION PILLARS) ================= -->
+    <section class="section dark innov-bento-section" id="innovation-bento" style="background: #1C1D24; padding-top: 90px; padding-bottom: 90px;">
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
-        <div class="reveal">
-          <p class="eyebrow">01 · RESEARCH &amp; DEVELOPMENT</p>
-          <h2 class="next-section-title" style="color: var(--ink);">
-            FROM POLYMER PHYSICS<br />TO APPAREL REALITY.
-          </h2>
-          <p class="innovation-lede">
-            Traditional mills manufacture what existing machines produce; BIA Next modifies circular knit
-            configurations, yarn tension physics, and chemical matrices to achieve what human athleticism demands.
-          </p>
-        </div>
 
-        <div class="next-grid-3 reveal">
-          <div class="next-card">
-            <span class="next-card-num">R&amp;D 01</span>
-            <h3 class="next-card-h">Rapid Pilot Prototyping</h3>
-            <p>Dedicated single-cylinder circular sample knitters dedicated strictly to R&amp;D trials, allowing pilot
-              swatches to be knitted, analyzed, and modified in 48-hour development sprints without interrupting mass
-              production.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">48-Hr Iterations</span>
-              <span class="next-card-pill">Single-Cylinder Pilot</span>
-            </div>
-          </div>
-
-          <div class="next-card">
-            <span class="next-card-num">R&amp;D 02</span>
-            <h3 class="next-card-h">Spectrophotometric Matching</h3>
-            <p>DataColor automated spectrophotometers ensuring exact delta-E spectral matching down to &lt; 0.3
-              tolerance, eliminating metamerism under retail, daylight, and stadium lighting environments.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Delta-E &lt; 0.3</span>
-              <span class="next-card-pill">Zero Metamerism</span>
-            </div>
-          </div>
-
-          <div class="next-card">
-            <span class="next-card-num">R&amp;D 03</span>
-            <h3 class="next-card-h">Accredited Testing Chamber</h3>
-            <p>In-house testing facility certified to ASTM, AATCC, and ISO international protocols — evaluating pilling
-              resistance, burst strength, vertical wicking velocity, and dimensional shrinkage.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">ASTM / AATCC / ISO</span>
-              <span class="next-card-pill">In-House Lab</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Spotlight Callout -->
-        <div class="spotlight-box reveal">
+        <div class="innov-bento-head reveal">
           <div>
-            <span class="global-tag">BIA NEXT ACCELERATOR</span>
-            <h3
-              style="font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px); margin: 6px 0 12px; color: #fff;">
-              ACCELERATED 48-HOUR SAMPLE DISPATCH
-            </h3>
-            <p style="font-size: 15px; color: var(--steel); line-height: 1.6; margin: 0;">
-              By uniting yarn warehousing, digital color kitchen, and pilot circular knitters under one roof in Jordan,
-              we deliver initial technical prototype swatches to international brand headquarters in record time.
-            </p>
+            <p class="eyebrow">THE NEXT BREAKTHROUGH STARTS WITH A QUESTION</p>
+            <h2 style="font-size: clamp(24px, 2.6vw, 36px); line-height: 1.2; color: #ffffff; margin-top: 10px;">
+              WHAT IF A FABRIC COULD DO MORE?
+            </h2>
           </div>
-          <div class="spotlight-metrics">
-            <div class="spotlight-m-card">
-              <strong>48 Hrs</strong>
-              <span>Lab Dip &amp; Pilot Swatch</span>
-            </div>
-            <div class="spotlight-m-card">
-              <strong>14 Days</strong>
-              <span>Sample Roll Yardage</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 02. FABRIC ENGINEERING ================= -->
-    <section class="section dark" id="engineering" style="background: #1C1D24;">
-      <div class="container" style="max-width: 1400px; margin: 0 auto;">
-        <div class="reveal">
-          <p class="eyebrow">02 · FABRIC ENGINEERING</p>
-          <h2 class="next-section-title" style="color: #ffffff;">
-            MICRO-STITCH ARCHITECTURE &amp;<br />AERODYNAMIC GEOMETRIES.
-          </h2>
-          <p class="innovation-lede" style="color: var(--steel);">
-            We treat knit structures as engineered mechanical systems. Every needle path, loop density, and
-            cross-sectional channel is calibrated for optimal airflow, flex-recovery, and skin tactile comfort.
+          <p class="responsibility-lede" style="margin: 0; border-left: 2px solid var(--red); padding-left: 18px;">
+            At BIA, innovation begins with listening — combining textile knowledge, R&amp;D, emerging technologies and Classic Fashion collaboration.
           </p>
         </div>
 
-        <div class="next-grid-4 reveal">
-          <div class="next-card dark-card">
-            <span class="next-card-num">ENG 01</span>
-            <h3 class="next-card-h">3D Aerodynamic Textures</h3>
-            <p>Engineered boundary-layer dimple and channel structures designed for elite cycling and running, reducing
-              aerodynamic drag while maximizing moisture dissipation.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Aero Dimple</span>
-              <span class="next-card-pill">Boundary Layer</span>
+        <div class="innov-studio-deck reveal" id="innovBentoGrid">
+
+          <!-- Left: Full-Bleed Architectural Visual Stage -->
+          <div class="innov-visual-stage" id="innovVisualStage" aria-live="polite">
+            <img id="isdImage" src="{{ url_for('static', filename='assets/corporate/corp-showroom-swatches.jpg') }}?v=20261215_swatches_fabric_v28" alt="BIA Innovation Studio" class="ivs-bg-img" />
+            <div class="ivs-veil" aria-hidden="true"></div>
+            <span class="ivs-ghost-num" id="isdGhostNum" aria-hidden="true">01</span>
+
+            <div class="ivs-top-bar">
+              <span class="ivs-badge" id="isdCode">01 / 08 · IMAGINE</span>
+              <span class="ivs-metric-chip" id="isdMetricChip">Start With Experience</span>
+            </div>
+
+            <div class="ivs-body">
+              <h3 class="ivs-headline" id="isdHeadline">Turn Your Question Into a Fabric Brief</h3>
+              <p class="ivs-detail" id="isdDetail">Tell us the experience you want to create — what the material should feel, look or perform like across the intended garment and wearer.</p>
+              <div class="isd-pills" id="isdPills">
+                <span class="isd-pill">Material Feel</span>
+                <span class="isd-pill">Garment Intention</span>
+                <span class="isd-pill">Brief-Led R&amp;D</span>
+              </div>
+              <div class="ivs-actions">
+                <a href="/contact?topic=development" class="btn btn-red">Bring Us Your What If <span class="arrow">→</span></a>
+              </div>
             </div>
           </div>
 
-          <div class="next-card dark-card">
-            <span class="next-card-num">ENG 02</span>
-            <h3 class="next-card-h">Multi-Gauge Body Mapping</h3>
-            <p>Seamlessly transitioning between high-compression supportive interlocks and open-ventilation meshes in a
-              single continuous knitted panel without cut-and-sew seams.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Zoned Vent</span>
-              <span class="next-card-pill">Seamless Transition</span>
-            </div>
+          <!-- Right: Sculptural Hairline Index (Zero Box Grid) -->
+          <div class="innov-index-list" role="tablist" aria-label="Innovation &amp; Mill Journey">
+
+            <button type="button" class="innov-index-row is-active" id="rd" role="tab" aria-selected="true"
+              data-innov-idx="0" data-num="01" data-stat="Step 01 · Brief"
+              data-code="01 / 08 · IMAGINE"
+              data-img="{{ url_for('static', filename='assets/corporate/corp-showroom-swatches.jpg') }}?v=20261215_swatches_fabric_v28"
+              data-headline="Turn Your Question Into a Fabric Brief"
+              data-detail="Tell us the experience you want to create — what the material should feel, look or perform like across the intended garment and wearer."
+              data-pills="Material Feel|Garment Intention|Brief-Led R&amp;D">
+              <span class="iir-num">01</span>
+              <span class="iir-copy">
+                <strong>Imagine</strong>
+                <em>Define the desired garment experience &amp; goal</em>
+              </span>
+              <span class="iir-tag">Step 01</span>
+              <span class="iir-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="innov-index-row" id="engineering" role="tab" aria-selected="false"
+              data-innov-idx="1" data-num="02" data-stat="Step 02 · Options"
+              data-code="02 / 08 · EXPLORE"
+              data-img="{{ url_for('static', filename='assets/corporate/corp-gallery-drapes.jpg') }}"
+              data-headline="Fibre, Yarn &amp; Structure Alignment"
+              data-detail="Discuss fibre choices, yarn count, knit construction, target weight (GSM), stretch direction, and finishing against your intended garment."
+              data-pills="Fibre &amp; Yarn|Knit Construction|Weight &amp; Finish">
+              <span class="iir-num">02</span>
+              <span class="iir-copy">
+                <strong>Explore</strong>
+                <em>Match yarn, weight &amp; structure to garment</em>
+              </span>
+              <span class="iir-tag">Step 02</span>
+              <span class="iir-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="innov-index-row" id="performance" role="tab" aria-selected="false"
+              data-innov-idx="2" data-num="03" data-stat="Step 03 · Sample"
+              data-code="03 / 08 · DEVELOP"
+              data-img="{{ url_for('static', filename='assets/corporate/corp-showroom-hoodies.jpg') }}"
+              data-headline="Representative Sample Prototyping"
+              data-detail="Create a representative knitted sample around the agreed development brief, bringing textile knowledge and collaborative crafting together."
+              data-pills="Pilot Sample|Knitting Architecture|Shade Development">
+              <span class="iir-num">03</span>
+              <span class="iir-copy">
+                <strong>Develop</strong>
+                <em>Create representative samples from the brief</em>
+              </span>
+              <span class="iir-tag">Step 03</span>
+              <span class="iir-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="innov-index-row" id="fibres" role="tab" aria-selected="false"
+              data-innov-idx="3" data-num="04" data-stat="Step 04 · Verify"
+              data-code="04 / 08 · TEST &amp; REFINE"
+              data-img="{{ url_for('static', filename='assets/corporate/corp-studio-redchair.jpg') }}"
+              data-headline="Test Methods Make Performance Measurable"
+              data-detail="Evaluate relevant material properties against agreed requirements in the lab, learn from test outcomes, and refine structure or finish where needed."
+              data-pills="Laboratory Testing|Physical Inspection|Iterative Refinement">
+              <span class="iir-num">04</span>
+              <span class="iir-copy">
+                <strong>Test &amp; Refine</strong>
+                <em>Measure properties and refine against specs</em>
+              </span>
+              <span class="iir-tag">Step 04</span>
+              <span class="iir-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="innov-index-row" id="responsible" role="tab" aria-selected="false"
+              data-innov-idx="4" data-num="05" data-stat="Step 05 · Release"
+              data-code="05 / 08 · PRODUCTION"
+              data-img="{{ url_for('static', filename='assets/corporate/corp-campus-trees.jpg') }}"
+              data-headline="Ready for Specification &amp; Bulk Scope"
+              data-detail="Agree on final technical specifications, validation criteria, quality checks, and commercial production requirements before release."
+              data-pills="Approved Spec|Validation Criteria|Commercial Scope">
+              <span class="iir-num">05</span>
+              <span class="iir-copy">
+                <strong>Prepare for Production</strong>
+                <em>Lock spec, validation &amp; commercial plan</em>
+              </span>
+              <span class="iir-tag">Step 05</span>
+              <span class="iir-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="innov-index-row" id="smart" role="tab" aria-selected="false"
+              data-innov-idx="5" data-num="06" data-stat="Inside BIA"
+              data-code="06 / 08 · PRECISION HAS A PULSE"
+              data-img="{{ url_for('static', filename='assets/corporate/corp-showroom-polos.jpg') }}"
+              data-headline="Yarn, Knitting, Colour &amp; Finishing"
+              data-detail="From yarn selection and loop architecture to shade tolerances, finishing choices, and inspection — technology gives an idea the power to take shape."
+              data-pills="Knitting Tech|Colour &amp; Finishing|Lab &amp; Inspection">
+              <span class="iir-num">06</span>
+              <span class="iir-copy">
+                <strong>The Force Behind Fabric</strong>
+                <em>Yarn, knitting, colour, finishing &amp; inspection</em>
+              </span>
+              <span class="iir-tag">Inside BIA</span>
+              <span class="iir-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="innov-index-row" id="codev" role="tab" aria-selected="false"
+              data-innov-idx="6" data-num="07" data-stat="Data · AI · Trace"
+              data-code="07 / 08 · EMERGING TECH"
+              data-img="{{ url_for('static', filename='assets/corporate/corp-merchandising.jpg') }}"
+              data-headline="Data-Led Controls, AI &amp; Traceability"
+              data-detail="Exploring how emerging technologies — including data-led controls, AI, and batch traceability — help us answer better questions and make more informed material decisions."
+              data-pills="Data-Led Controls|Traceability|Better Questions">
+              <span class="iir-num">07</span>
+              <span class="iir-copy">
+                <strong>Emerging Technologies</strong>
+                <em>Data-led controls, AI &amp; material traceability</em>
+              </span>
+              <span class="iir-tag">R&amp;D Exploration</span>
+              <span class="iir-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="innov-index-row" id="future" role="tab" aria-selected="false"
+              data-innov-idx="7" data-num="08" data-stat="Why BIA"
+              data-code="08 / 08 · CONFIDENCE"
+              data-img="{{ url_for('static', filename='assets/corporate/corp-gallery-corridor.jpg') }}"
+              data-headline="Confidence Comes From Evidence"
+              data-detail="Put the intended material specification, appropriate testing, and approval criteria at the centre of development — built around what you are trying to create."
+              data-pills="End-Product Thinking|Evidence-Led|Shared Accountability">
+              <span class="iir-num">08</span>
+              <span class="iir-copy">
+                <strong>Confidence From Evidence</strong>
+                <em>Specifications, testing &amp; honest partnership</em>
+              </span>
+              <span class="iir-tag">Why BIA</span>
+              <span class="iir-arrow" aria-hidden="true">→</span>
+            </button>
+
           </div>
 
-          <div class="next-card dark-card">
-            <span class="next-card-num">ENG 03</span>
-            <h3 class="next-card-h">Directional Capillary Siphons</h3>
-            <p>Differential yarn deniers between the inner skin-facing layer and outer face that create an osmotic
-              pressure gradient, siphoning sweat outward instantaneously.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Differential Denier</span>
-              <span class="next-card-pill">Dual-Layer Siphon</span>
-            </div>
-          </div>
-
-          <div class="next-card dark-card">
-            <span class="next-card-num">ENG 04</span>
-            <h3 class="next-card-h">Micro-Gauge Precision Interlock</h3>
-            <p>Ultra-fine 36–44 gauge circular knitting creating an ultra-dense, opaque surface with buttery soft
-              handfeel that resists snagging and maintains shape retention across 100+ washes.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">36–44 Gauge</span>
-              <span class="next-card-pill">Zero Transparency</span>
-            </div>
-          </div>
         </div>
+
       </div>
     </section>
 
-    <!-- ================= 03. PERFORMANCE TECHNOLOGIES ================= -->
-    <section class="section light" id="performance">
+
+
+
+    <!-- ================= SECTION 02: ONE CONNECTED VALUE CHAIN (BIA x CLASSIC) ================= -->
+    <section class="section dark" id="value-chain" style="background: #14151B; padding-top: 90px; padding-bottom: 90px;">
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
-        <div class="reveal">
-          <p class="eyebrow">03 · PERFORMANCE TECHNOLOGIES</p>
-          <h2 class="next-section-title" style="color: var(--ink);">
-            ENGINEERED FOR EXTREME OUTPUT.
+        <div class="reveal" style="text-align: center; max-width: 900px; margin: 0 auto 50px;">
+          <p class="eyebrow" style="justify-content: center;">TWO STRENGTHS. ONE SHARED AMBITION.</p>
+          <h2 style="font-size: clamp(24px, 2.6vw, 36px); margin-top: 12px; line-height: 1.16; color: #ffffff;">
+            ONE CONNECTED VALUE CHAIN
           </h2>
-          <p class="innovation-lede">
-            Proprietary chemical and physical performance matrices engineered into the filament itself — delivering
-            permanent functionality that won't wash out.
+          <p style="font-size: 17px; color: var(--steel); margin-top: 18px; line-height: 1.65;">
+            As sister concerns, BIA and Classic Fashion offer a connected perspective from first fibre to finished garment — long before the first stitch.
           </p>
         </div>
 
-        <div class="next-grid-3 reveal">
-          <div class="next-card">
-            <span class="next-card-num">PERF 01</span>
-            <h3 class="next-card-h">Dynamic Thermal Regulation</h3>
-            <p>Micro-encapsulated Phase Change Materials (PCM) embedded inside yarn cross-sections that actively absorb
-              excess skin heat when the athlete overheats, and release stored thermal energy as ambient temperatures
-              drop.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Active PCM</span>
-              <span class="next-card-pill">Microclimate Control</span>
+        <div class="eco-quad-grid reveal">
+          <div class="eco-quad-card">
+            <div class="eco-quad-icon">
+              <span class="q-icon-num">01</span>
             </div>
+            <h4>Design With the Final Garment in Mind</h4>
+            <p>Consider construction, durability, recovery, fit and feel early in development, with both material and apparel perspectives.</p>
           </div>
 
-          <div class="next-card">
-            <span class="next-card-num">PERF 02</span>
-            <h3 class="next-card-h">Mechanical Zero-Elastane Stretch</h3>
-            <p>100% circular monomaterial polyester with helical spring geometry delivering 40%+ 4-way stretch without
-              degrading elastane — enabling true garment-to-garment recyclability at end of life.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Elastane-Free</span>
-              <span class="next-card-pill">100% Recyclable</span>
+          <div class="eco-quad-card">
+            <div class="eco-quad-icon">
+              <span class="q-icon-num">02</span>
             </div>
+            <h4>Connect the Key Handovers</h4>
+            <p>Closer collaboration creates opportunities for earlier decisions, clearer specifications and fewer avoidable development handovers.</p>
           </div>
 
-          <div class="next-card">
-            <span class="next-card-num">PERF 03</span>
-            <h3 class="next-card-h">Micro-Channel Rapid Evaporation</h3>
-            <p>3D cross-shaped yarn filaments delivering 2.8× faster horizontal moisture dispersion than conventional
-              circular cross-sections, keeping skin dry during peak cardiovascular training.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">2.8× Faster Drying</span>
-              <span class="next-card-pill">Hydrophilic Channels</span>
+          <div class="eco-quad-card">
+            <div class="eco-quad-icon">
+              <span class="q-icon-num">03</span>
             </div>
+            <h4>Plan Beyond the First Sample</h4>
+            <p>Discuss development, garment requirements and intended scale together, informed by relevant manufacturing capabilities.</p>
           </div>
 
-          <div class="next-card">
-            <span class="next-card-num">PERF 04</span>
-            <h3 class="next-card-h">Permanent Bio-Silver Anti-Odor</h3>
-            <p>Non-migrating silver-ion ceramic particles bound inside the core polymer, neutralizing 99.9% of
-              odor-causing bacteria for multi-day fresh wear between laundry cycles.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">99.9% Anti-Microbial</span>
-              <span class="next-card-pill">Lifetime Durability</span>
+          <div class="eco-quad-card">
+            <div class="eco-quad-icon">
+              <span class="q-icon-num">04</span>
             </div>
-          </div>
-
-          <div class="next-card">
-            <span class="next-card-num">PERF 05</span>
-            <h3 class="next-card-h">UPF 50+ Solar Shielding</h3>
-            <p>Inorganic micro-titanium minerals blended into the spinning dope, blocking 98%+ of harmful UVA/UVB rays
-              without chemical topical coatings that degrade in seawater or chlorine.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">UPF 50+ Certified</span>
-              <span class="next-card-pill">Non-Washing UV</span>
-            </div>
-          </div>
-
-          <div class="next-card">
-            <span class="next-card-num">PERF 06</span>
-            <h3 class="next-card-h">PFC-Free Bio-DWR Water Repellency</h3>
-            <p>Fluorine-free plant-based hydrophobic matrix engineered for running jackets and outdoor trail knits,
-              causing rain droplets to bead and roll off without restricting fabric breathability.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">PFC-Free C0</span>
-              <span class="next-card-pill">Breathable Repel</span>
-            </div>
+            <h4>Jordan US-FTA Advantage</h4>
+            <p>Compliant with United States–Jordan Free Trade rules of origin for <strong>0% US import tariffs</strong>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 04. NEW FIBRES ================= -->
-    <section class="section dark" id="fibres" style="background: #1C1D24;">
+    <!-- ================= SECTION 03: WHY BIA & CONNECTED PERSPECTIVE ================= -->
+    <section class="section dark" id="scale" style="background: #1C1D24; padding-top: 90px; padding-bottom: 90px;">
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
-        <div class="reveal">
-          <p class="eyebrow">04 · NEW FIBRES &amp; ADVANCED POLYMERS</p>
-          <h2 class="next-section-title" style="color: #ffffff;">
-            POLYMERS OF TOMORROW.
+        <div class="reveal" style="text-align: center; max-width: 900px; margin: 0 auto 56px;">
+          <p class="eyebrow" style="justify-content: center;">COMBINED INDUSTRIAL SCALE</p>
+          <h2 style="font-size: clamp(24px, 2.6vw, 36px); margin-top: 10px; line-height: 1.2; color: #ffffff;">
+            FROM THE FIRST FIBRE TO THE FINAL GARMENT.
           </h2>
-          <p class="innovation-lede" style="color: var(--steel);">
-            Sourcing next-generation bio-polymers, mineral-infused filaments, and circular reclaimed inputs to challenge
-            standard petroleum-based synthetic textiles.
+          <p style="font-size: 17px; color: var(--steel); margin-top: 18px; line-height: 1.65;">
+            Give your ambition a stronger foundation — connecting BIA’s material development with Classic Fashion’s garment expertise.
           </p>
         </div>
 
-        <div class="next-grid-3 reveal">
-          <div class="next-card dark-card">
-            <span class="next-card-num">FIBRE 01</span>
-            <h3 class="next-card-h">Graphene-Infused Synthetics</h3>
-            <p>Atomic monolayer graphene embedded into synthetic polymer matrices, delivering extraordinary heat
-              distribution across the body, thermal conductance, and extreme abrasion resistance.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Thermal Conductance</span>
-              <span class="next-card-pill">Hyper-Tough</span>
-            </div>
+        <div class="eco-scale-stats-grid reveal">
+          <div class="eco-scale-stat">
+            <span class="stat-big-num">01</span>
+            <span class="stat-big-lbl">END-PRODUCT THINKING</span>
+            <p>We start with the intended garment, the wearer, and the qualities you are trying to achieve.</p>
           </div>
 
-          <div class="next-card dark-card">
-            <span class="next-card-num">FIBRE 02</span>
-            <h3 class="next-card-h">Bio-Based Polyamides</h3>
-            <p>Synthesized from renewable non-edible castor bean crops, replacing 45%+ fossil carbon content while
-              providing superior elongation recovery and low moisture absorption.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">45% Bio-Content</span>
-              <span class="next-card-pill">Renewable Castor</span>
-            </div>
+          <div class="eco-scale-stat">
+            <span class="stat-big-num">02</span>
+            <span class="stat-big-lbl">CLEARER DIRECTION</span>
+            <p>Explore construction, yarn, finish, and test requirements early — guided by the brief rather than assumption.</p>
           </div>
 
-          <div class="next-card dark-card">
-            <span class="next-card-num">FIBRE 03</span>
-            <h3 class="next-card-h">Ocean-Bound Recycled PET</h3>
-            <p>Certified marine plastic bottles intercepted within 50km of shorelines, cleaned, re-polymerized, and spun
-              into silky smooth performance micro-filaments.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Ocean Intercepted</span>
-              <span class="next-card-pill">GRS Certified</span>
-            </div>
+          <div class="eco-scale-stat">
+            <span class="stat-big-num">03</span>
+            <span class="stat-big-lbl">FROM YARN TO GARMENT</span>
+            <p>Yarn sourcing, knitting, dyeing, finishing, fabric testing, cutting, garment assembly, packing, and logistics.</p>
           </div>
 
-          <div class="next-card dark-card">
-            <span class="next-card-num">FIBRE 04</span>
-            <h3 class="next-card-h">Wood-Pulp Tencel™ &amp; MicroModal</h3>
-            <p>Botanical lyocell fibers derived from sustainably certified Austrian beechwood in 99.8% solvent recovery
-              closed loops, delivering second-skin softness and natural cooling.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Closed-Loop Solvent</span>
-              <span class="next-card-pill">Botanical Soft</span>
-            </div>
-          </div>
-
-          <div class="next-card dark-card">
-            <span class="next-card-num">FIBRE 05</span>
-            <h3 class="next-card-h">Seaweed &amp; Zinc Infusions</h3>
-            <p>Harvested marine algae and mineral zinc permanently bound inside cellulose matrices, protecting skin
-              against environmental oxidants while athlete trains.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Mineral Care</span>
-              <span class="next-card-pill">Skin Protection</span>
-            </div>
-          </div>
-
-          <div class="next-card dark-card">
-            <span class="next-card-num">FIBRE 06</span>
-            <h3 class="next-card-h">Ultra-High Tenacity Microfilaments</h3>
-            <p>Continuous filament polyester with 8.2 cN/dtex tensile ratings for lightweight 110 GSM marathon racing
-              vests that withstand aggressive friction without tearing.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">8.2 cN/dtex</span>
-              <span class="next-card-pill">Featherlight Racing</span>
-            </div>
+          <div class="eco-scale-stat">
+            <span class="stat-big-num" style="color: var(--red);">04</span>
+            <span class="stat-big-lbl">SCALE &amp; RESPONSIBILITY</span>
+            <p>Discuss capacity, timing, traceability, material choices, and valid certification around actual requirements.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 05. RESPONSIBLE MATERIALS ================= -->
-    <section class="section light" id="responsible">
-      <div class="container" style="max-width: 1400px; margin: 0 auto;">
-        <div class="reveal">
-          <p class="eyebrow">05 · RESPONSIBLE MATERIALS &amp; GREEN CHEMISTRY</p>
-          <h2 class="next-section-title" style="color: var(--ink);">
-            PROVEN CLEAN IMPACT.
-          </h2>
-          <p class="innovation-lede">
-            Every breakthrough in performance must align with strict ecological accountability. At BIA, our innovation
-            pipeline operates under zero-compromise environmental standards.
-          </p>
-        </div>
-
-        <div class="next-grid-3 reveal">
-          <div class="next-card">
-            <span class="next-card-num">RESP 01</span>
-            <h3 class="next-card-h">100% ZDHC Level 3 Input Chemistry</h3>
-            <p>Every dye auxiliary, wetting agent, and finishing formulation in our lab meets the highest Zero Discharge
-              of Hazardous Chemicals global compliance standard.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">ZDHC Level 3</span>
-              <span class="next-card-pill">Bluesign® Approved</span>
-            </div>
-          </div>
-
-          <div class="next-card">
-            <span class="next-card-num">RESP 02</span>
-            <h3 class="next-card-h">85% Closed-Loop Water Recovery</h3>
-            <p>Advanced multi-stage membrane bioreactors and reverse osmosis filtration recycling 85% of process
-              dyehouse water directly back into high-efficiency wash cycles.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">85% Water Reuse</span>
-              <span class="next-card-pill">Reverse Osmosis</span>
-            </div>
-          </div>
-
-          <div class="next-card">
-            <span class="next-card-num">RESP 03</span>
-            <h3 class="next-card-h">Certified GRS Chain of Custody</h3>
-            <p>Full digital batch traceability connecting certified spinning mills, knitting logs, and dye lot numbers
-              to ensure uncompromised recycled claim authenticity.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">GRS Certified</span>
-              <span class="next-card-pill">100% Traceability</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 06. SMART TEXTILES ================= -->
-    <section class="section dark" id="smart" style="background: #1C1D24;">
-      <div class="container" style="max-width: 1400px; margin: 0 auto;">
-        <div class="reveal">
-          <p class="eyebrow">06 · SMART TEXTILES &amp; ACTIVE MICROCLIMATES</p>
-          <h2 class="next-section-title" style="color: #ffffff;">
-            WEARABLE INTELLIGENCE.
-          </h2>
-          <p class="innovation-lede" style="color: var(--steel);">
-            Integrating electronic conductance, responsive dynamic structures, and wearable biometric compatibility
-            directly into knitted fabrics.
-          </p>
-        </div>
-
-        <div class="next-grid-3 reveal">
-          <div class="next-card dark-card">
-            <span class="next-card-num">SMART 01</span>
-            <h3 class="next-card-h">Conductive Yarn Pathways</h3>
-            <p>Silver-coated and stainless-steel micro-yarns knitted into garment strike zones, serving as flexible,
-              washable signal conduits for heart rate, EMG, and biometric sensors.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Washable Conduits</span>
-              <span class="next-card-pill">Biometric Ready</span>
-            </div>
-          </div>
-
-          <div class="next-card dark-card">
-            <span class="next-card-num">SMART 02</span>
-            <h3 class="next-card-h">Moisture-Reactive Dynamic Knits</h3>
-            <p>Bicomponent yarns that physically curl and expand when exposed to perspiration humidity, opening
-              micro-apertures in the fabric to release trapped body heat instantly.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Dynamic Apertures</span>
-              <span class="next-card-pill">Self-Ventilating</span>
-            </div>
-          </div>
-
-          <div class="next-card dark-card">
-            <span class="next-card-num">SMART 03</span>
-            <h3 class="next-card-h">Phase-Change Thermal Buffers</h3>
-            <p>Zoned micro-capsule matrices integrated into chest and spine zones, dampening post-exercise chills and
-              maintaining core temperature equilibrium in changing weather.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Post-Chill Shield</span>
-              <span class="next-card-pill">Thermal Equilibrium</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 07. CUSTOMER CO-DEVELOPMENT ================= -->
-    <section class="section light" id="codev">
-      <div class="container" style="max-width: 1400px; margin: 0 auto;">
-        <div class="reveal">
-          <p class="eyebrow">07 · CUSTOMER CO-DEVELOPMENT INCUBATOR</p>
-          <h2 class="next-section-title" style="color: var(--ink);">
-            YOUR BRAND'S DEDICATED R&amp;D LAB.
-          </h2>
-          <p class="innovation-lede">
-            We don't expect you to pick from a rigid catalogue. When leading sportswear and fashion brands partner with
-            BIA Next, our textile engineers formulate bespoke yarn blends, knit gauge profiles, and proprietary finishes
-            tailored exclusively to your seasonal collections.
-          </p>
-        </div>
-
-        <div class="next-grid-4 reveal">
-          <div class="next-card">
-            <span class="next-card-num">STAGE 01</span>
-            <h3 class="next-card-h">Moodboard &amp; Spec Brief</h3>
-            <p>You share target tactile feel, target GSM, performance KPIs, target FOB price, and aesthetic direction.
-            </p>
-          </div>
-
-          <div class="next-card">
-            <span class="next-card-num">STAGE 02</span>
-            <h3 class="next-card-h">48-Hr Formulation</h3>
-            <p>Our lab formulates yarn spinning ratios, executes pilot knit swatches, and produces custom lab dips with
-              DataColor spectral curves.</p>
-          </div>
-
-          <div class="next-card">
-            <span class="next-card-num">STAGE 03</span>
-            <h3 class="next-card-h">Sample Yardage Trial</h3>
-            <p>We produce 50–200m pilot rolls for your patternmakers to construct athlete wear-test samples and fit
-              prototypes.</p>
-          </div>
-
-          <div class="next-card">
-            <span class="next-card-num">STAGE 04</span>
-            <h3 class="next-card-h">Full Commercial Scale</h3>
-            <p>Seamless transition into 100+ TPD production with Jordan US-FTA duty-free export and guaranteed batch
-              consistency.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 08. FUTURE CONCEPTS ================= -->
-    <section class="section dark" id="future" style="background: #1C1D24;">
-      <div class="container" style="max-width: 1400px; margin: 0 auto;">
-        <div class="reveal">
-          <p class="eyebrow">08 · HORIZON LAB &amp; FUTURE CONCEPTS</p>
-          <h2 class="next-section-title" style="color: #ffffff;">
-            THE NEXT HORIZON IN TEXTILES.
-          </h2>
-          <p class="innovation-lede" style="color: var(--steel);">
-            Exploring next-generation manufacturing technologies currently undergoing live research and development
-            trials inside BIA Next.
-          </p>
-        </div>
-
-        <div class="next-grid-3 reveal">
-          <div class="next-card dark-card">
-            <span class="next-card-num">FUTURE 01</span>
-            <h3 class="next-card-h">Supercritical CO2 Waterless Dyeing</h3>
-            <p>Utilizing pressurized carbon dioxide as the dye transfer fluid — eliminating 100% of water consumption
-              and chemical auxiliaries while achieving deeper dye saturation in synthetic microfibers.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Zero Water</span>
-              <span class="next-card-pill">CO2 Dyeing</span>
-            </div>
-          </div>
-
-          <div class="next-card dark-card">
-            <span class="next-card-num">FUTURE 02</span>
-            <h3 class="next-card-h">Zero-Microfiber Shedding Knits</h3>
-            <p>Specialized yarn twisting and thermal surface encapsulation technologies that reduce microplastic fiber
-              shedding during machine wash cycles by over 85%.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">85% Less Shedding</span>
-              <span class="next-card-pill">Marine Protection</span>
-            </div>
-          </div>
-
-          <div class="next-card dark-card">
-            <span class="next-card-num">FUTURE 03</span>
-            <h3 class="next-card-h">Compostable Athletic Matrices</h3>
-            <p>Developing soil-biodegradable synthetic elastomeric blends that provide athletic support during active
-              garment lifespan, yet decompose harmlessly in industrial composting environments.</p>
-            <div class="next-card-spec-strip">
-              <span class="next-card-pill">Industrial Compostable</span>
-              <span class="next-card-pill">Bio-Degradable</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    {# HIDDEN: CHALLENGE US SECTION
     <!-- ================= COMMERCIAL FEATURE: CHALLENGE US ================= -->
     <section class="challenge-section-wrap" id="challenge">
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
         <div class="challenge-lead-header reveal">
-          <div class="bia-next-badge">QUALIFIED CO-DEVELOPMENT INITIATIVE</div>
+          <p class="eyebrow" style="justify-content: center;">CHALLENGE US</p>
           <h2>CHALLENGE US.</h2>
           <p>
             Tell our textile engineers what your next collection needs fabric to do. Whether it is sub-120 GSM
@@ -836,6 +571,7 @@
         </div>
       </div>
     </section>
+    #}
 
   </main>
 
@@ -890,29 +626,25 @@
           <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles"
             class="footer-logo-img" />
         </a>
-        <p>BRILLIANCE, WOVEN IN.</p>
+        <p>BIA. BOLSTERING BRILLIANCE.</p>
       </div>
-            <div class="footer-cols">
+                  <div class="footer-cols">
 
         <div class="footer-col">
-          <span>DISCOVER</span>
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
-          <a href="/certifications">Certifications</a>
+          <span>ABOUT US</span>
+          <a href="/story">About Us</a>
         </div>
 
         <div class="footer-col">
-          <span>CREATE</span>
+          <span>WHAT WE DO</span>
+          <a href="/innovation">Innovation &amp; BIA &times; Classic</a>
+        </div>
+
+        <div class="footer-col">
+          <span>PEOPLE</span>
+          <a href="/people">People &amp; Culture</a>
           <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
-        </div>
-
-        <div class="footer-col">
-          <span>IMPACT</span>
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
+          <a href="/certifications">Certifications</a>
         </div>
 
         <div class="footer-col">
@@ -944,7 +676,7 @@
     </div>
   </footer>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261114_chapters_modal_v19"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261228_hero_blue_black_v46"></script>
 </body>
 
 </html>

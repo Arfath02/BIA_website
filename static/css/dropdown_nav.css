@@ -6,13 +6,33 @@
 /* Ensure the fixed header is always top-level in stacking context */
 .nav {
   z-index: 10000 !important;
+  height: 76px !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  padding: 0 4.5vw !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+  transition: background 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+}
+
+/* Transparent overlay header over daylight sky hero on homepage */
+.nav.nav-home-transparent {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.nav.nav-home-transparent.is-scrolled,
+.nav.nav-home-transparent.nav-expanded {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
 }
 
 /* ---------- DESKTOP NAVIGATION (> 1024px) ---------- */
 @media (min-width: 1025px) {
   .nav-links {
     display: flex !important;
-    gap: clamp(14px, 1.8vw, 26px) !important;
+    gap: clamp(22px, 2.6vw, 44px) !important;
     margin-left: auto !important;
     margin-right: 0 !important;
     align-items: center !important;
@@ -22,7 +42,7 @@
     box-shadow: none !important;
     padding: 0 !important;
     width: auto !important;
-    height: auto !important;
+    height: 100% !important;
     transform: none !important;
   }
 
@@ -30,13 +50,13 @@
   .nav-parent {
     position: relative !important;
     font-family: var(--font-display) !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
     text-transform: uppercase !important;
-    color: #B0B0B0 !important;
+    color: #0D0E12 !important;
     text-decoration: none !important;
-    padding: 10px 0 !important;
+    padding: 8px 0 !important;
     white-space: nowrap !important;
     transition: color 0.2s ease !important;
     cursor: pointer !important;
@@ -45,14 +65,19 @@
     border: none !important;
   }
 
-  .nav-links > a:hover,
   .nav-links > a.active,
-  .nav-item:hover .nav-parent,
   .nav-parent.active {
-    color: #FFFFFF !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
   }
 
-  /* Red underline indicator on active or hover for desktop */
+  .nav-links > a:hover,
+  .nav-item:hover .nav-parent,
+  .nav-item.is-open .nav-parent {
+    color: #C8102E !important;
+  }
+
+  /* Crisp thin horizontal underline indicator right beneath nav label */
   .nav-links > a::after,
   .nav-parent::after {
     content: '' !important;
@@ -60,33 +85,41 @@
     bottom: 0px !important;
     left: 0 !important;
     width: 0 !important;
-    height: 2.5px !important;
-    background: #C8102E !important;
-    border-radius: 1px !important;
+    height: 1.5px !important;
+    background: #111111 !important;
+    border-radius: 0 !important;
     transition: width 0.25s ease !important;
   }
 
   .nav-links > a:hover::after,
   .nav-links > a.active::after,
   .nav-item:hover .nav-parent::after,
+  .nav-item.is-open .nav-parent::after,
   .nav-parent.active::after {
     width: 100% !important;
+  }
+
+  .nav-links > a:hover::after,
+  .nav-item:hover .nav-parent::after,
+  .nav-item.is-open .nav-parent::after {
+    background: #C8102E !important;
   }
 
   .nav-item {
     position: relative !important;
     display: flex !important;
     align-items: center !important;
+    height: 100% !important;
   }
 
-  /* Invisible hover bridge */
+  /* Invisible hover bridge across bottom edge */
   .nav-item::before {
     content: '' !important;
     position: absolute !important;
     top: 100% !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 18px !important;
+    left: -28px !important;
+    width: calc(100% + 56px) !important;
+    height: 14px !important;
     background: transparent !important;
     z-index: 9998 !important;
   }
@@ -94,41 +127,57 @@
   .nav-parent {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 6px !important;
+    gap: 8px !important;
   }
 
   .nav-arrow {
-    font-size: 9px !important;
+    font-size: 10px !important;
     line-height: 1 !important;
-    transition: transform 0.25s ease, color 0.25s ease !important;
-    display: inline-block !important;
-    color: #707070 !important;
+    transition: transform 0.25s ease, color 0.2s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #0D0E12 !important;
+    margin-left: 1px !important;
+  }
+
+  .nav-parent.active .nav-arrow {
+    color: #111111 !important;
+  }
+
+  .nav-item:hover .nav-arrow,
+  .nav-item.is-open .nav-arrow {
+    color: #C8102E !important;
   }
 
   .nav-item:hover .nav-arrow,
   .nav-item.is-open .nav-arrow {
     transform: rotate(180deg) !important;
-    color: #C8102E !important;
   }
 
-  /* Desktop Dropdown Flyout */
+  /* Desktop Dropdown Panel: Clean white architectural box flush under navbar */
   .nav-dropdown {
     position: absolute !important;
-    top: calc(100% + 8px) !important;
-    left: 50% !important;
-    transform: translateX(-50%) translateY(-6px) !important;
-    min-width: 220px !important;
-    background: #252732 !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-top: 3px solid #C8102E !important;
-    border-radius: 0 0 8px 8px !important;
-    padding: 8px 0 !important;
-    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85) !important;
+    top: 100% !important;
+    left: -28px !important;
+    transform: translateY(-4px) !important;
+    min-width: 225px !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+    border-radius: 0 !important;
+    padding: 20px 28px !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12) !important;
     opacity: 0 !important;
     visibility: hidden !important;
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s !important;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s !important;
     z-index: 9999 !important;
     pointer-events: none !important;
+  }
+
+  .nav-item:last-child .nav-dropdown {
+    left: auto !important;
+    right: 0 !important;
   }
 
   .nav-item:hover .nav-dropdown,
@@ -136,24 +185,24 @@
   .nav-item:focus-within .nav-dropdown {
     opacity: 1 !important;
     visibility: visible !important;
-    transform: translateX(-50%) translateY(0) !important;
+    transform: translateY(0) !important;
     pointer-events: auto !important;
   }
 
   .nav-dropdown a {
     display: block !important;
-    padding: 11px 22px !important;
+    padding: 12px 0 !important;
     font-family: var(--font-display) !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.16em !important;
     text-transform: uppercase !important;
-    color: #D4D4D8 !important;
+    color: #4B5563 !important;
     text-decoration: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-    border-left: 3px solid transparent !important;
+    border-bottom: none !important;
+    border-left: none !important;
     background: transparent !important;
-    transition: all 0.18s ease !important;
+    transition: color 0.18s ease !important;
     white-space: nowrap !important;
     text-align: left !important;
   }
@@ -167,17 +216,22 @@
   }
 
   .nav-dropdown a:hover {
-    background: rgba(200, 16, 46, 0.15) !important;
-    color: #FFFFFF !important;
-    padding-left: 28px !important;
-    border-left-color: #C8102E !important;
+    background: transparent !important;
+    color: #C8102E !important;
+    padding-left: 0 !important;
+    border-left: none !important;
   }
 
   .nav-dropdown a.active {
-    background: rgba(200, 16, 46, 0.12) !important;
-    color: #FFFFFF !important;
-    border-left-color: #C8102E !important;
-    padding-left: 28px !important;
+    background: transparent !important;
+    color: #111111 !important;
+    font-weight: 600 !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+    text-decoration: underline !important;
+    text-decoration-color: #C8102E !important;
+    text-underline-offset: 6px !important;
+    text-decoration-thickness: 1.5px !important;
   }
 
   .mobile-nav-footer {
@@ -187,7 +241,7 @@
 
 /* ---------- MOBILE NAVIGATION DRAWER & ACCORDION (<= 1024px) ---------- */
 @media (max-width: 1024px) {
-  /* Hamburger Button */
+  /* Hamburger Button on white header */
   .nav-toggle {
     display: flex !important;
     align-items: center !important;
@@ -195,8 +249,8 @@
     width: 44px !important;
     height: 44px !important;
     border-radius: 10px !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background: rgba(15, 23, 42, 0.04) !important;
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
     cursor: pointer !important;
     position: relative !important;
     z-index: 10002 !important;
@@ -206,12 +260,12 @@
 
   .nav-toggle:hover {
     border-color: #C8102E !important;
-    background: rgba(200, 16, 46, 0.18) !important;
+    background: rgba(200, 16, 46, 0.10) !important;
   }
 
   .nav-toggle.is-active {
     border-color: #C8102E !important;
-    background: rgba(200, 16, 46, 0.25) !important;
+    background: rgba(200, 16, 46, 0.15) !important;
   }
 
   /* Hamburger Bars transform into an elegant X */
@@ -219,7 +273,7 @@
     display: block !important;
     width: 22px !important;
     height: 2px !important;
-    background: #FFFFFF !important;
+    background: #111111 !important;
     border-radius: 2px !important;
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, background 0.25s ease !important;
   }
@@ -306,7 +360,12 @@
   }
 
   .nav-links > a:hover,
-  .nav-parent:hover,
+  .nav-parent:hover {
+    color: #E01A38 !important;
+    background: rgba(200, 16, 46, 0.12) !important;
+    border-color: rgba(200, 16, 46, 0.4) !important;
+  }
+
   .nav-item.is-open .nav-parent {
     color: #FFFFFF !important;
     background: rgba(255, 255, 255, 0.08) !important;
@@ -414,7 +473,12 @@
     display: none !important;
   }
 
-  .nav-dropdown a:hover,
+  .nav-dropdown a:hover {
+    color: #E01A38 !important;
+    background: rgba(200, 16, 46, 0.14) !important;
+    padding-left: 22px !important;
+  }
+
   .nav-dropdown a.active {
     color: #FFFFFF !important;
     background: rgba(200, 16, 46, 0.18) !important;
@@ -479,5 +543,61 @@
     .nav-cta {
       display: none !important;
     }
+  }
+}
+
+/* ---------- LARGE MONITORS: 27" QHD & 32" 4K (>= 1680px / >= 2240px) ---------- */
+@media (min-width: 1680px) {
+  .nav {
+    --wide-max: min(90vw, 1740px);
+    height: 82px !important;
+    padding-left: max(4.5vw, calc((100% - var(--wide-max)) / 2)) !important;
+    padding-right: max(4.5vw, calc((100% - var(--wide-max)) / 2)) !important;
+  }
+  .nav-logo-img {
+    height: 44px !important;
+  }
+  .nav-links {
+    gap: 44px !important;
+  }
+  .nav-links > a,
+  .nav-parent {
+    font-size: 12px !important;
+  }
+}
+
+@media (min-width: 2240px) {
+  .nav {
+    --wide-max: min(86vw, 2120px);
+    height: 88px !important;
+  }
+  .nav-logo-img {
+    height: 48px !important;
+  }
+  .nav-links {
+    gap: 52px !important;
+  }
+  .nav-links > a,
+  .nav-parent {
+    font-size: 12.5px !important;
+  }
+  .nav-dropdown a {
+    font-size: 12px !important;
+    padding: 14px 0 !important;
+  }
+}
+
+/* ---------- 14-INCH LAPTOP HEADER TUNING (1025px–1440px / <= 790px tall) ---------- */
+@media (min-width: 1025px) and (max-width: 1440px),
+       (min-width: 1025px) and (max-height: 790px) {
+  .nav {
+    height: 68px !important;
+    padding: 0 4.5vw !important;
+  }
+  .nav-logo-img {
+    height: 36px !important;
+  }
+  .nav-links {
+    gap: clamp(18px, 2vw, 32px) !important;
   }
 }

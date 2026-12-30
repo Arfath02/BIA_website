@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why BIA Exists — Our Story | Brilliance in Apparel</title>
+  <title>About Us — Origin, Vision &amp; Leadership | Brilliance in Apparel</title>
   <meta name="description"
     content="Why BIA exists: The Idea, Opportunity, Mill, Ecosystem, and Future behind Jordan's premier circular knitting and fabric engineering powerhouse." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,8 +12,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261114_chapters_modal_v19" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261114_chapters_modal_v19" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=20261228_hero_blue_black_v46" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dropdown_nav.css') }}?v=20261228_hero_blue_black_v46" />
 </head>
 
 <body>
@@ -21,58 +21,31 @@
   <!-- ================= NAV ================= -->
   <nav class="nav" id="mainNav">
     <a class="nav-logo" href="/" aria-label="BIA home">
-      <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles" class="nav-logo-img" />
+      <img src="{{ url_for('static', filename='assets/bia_logo.png') }}" alt="BIA Textiles" class="nav-logo-img" />
     </a>
 
-        <div class="nav-links">
+    <div class="nav-links">
+      <a href="/" class="nav-home-link">HOME</a>
+
+      <a href="/story" class="nav-direct-link active">ABOUT US</a>
+
+      <a href="/innovation" class="nav-direct-link">WHAT WE DO</a>
+
       <div class="nav-item">
         <span class="nav-parent">
-          DISCOVER <span class="nav-arrow">&#9662;</span>
+          PEOPLE <span class="nav-arrow"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></span>
         </span>
         <div class="nav-dropdown">
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
+          <a href="/people">People &amp; Culture</a>
+          <a href="/fabrics">Fabric &amp; Technologies</a>
           <a href="/certifications">Certifications</a>
         </div>
       </div>
 
-      <div class="nav-item">
-        <span class="nav-parent">
-          CREATE <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
-        </div>
-      </div>
 
-      <div class="nav-item">
-        <span class="nav-parent">
-          IMPACT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <span class="nav-parent">
-          CONNECT <span class="nav-arrow">&#9662;</span>
-        </span>
-        <div class="nav-dropdown">
-          <a href="/contact">Contact</a>
-          <a href="https://www.linkedin.com/company/bia-textiles/home/" target="_blank"
-            rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://youtu.be/yFXW2AU-KOw?si=wiaUkH6z6B8GM7qV" target="_blank"
-            rel="noopener noreferrer">YouTube</a>
-        </div>
-      </div>
+      <a href="/contact" class="nav-direct-link">CONNECT</a>
     </div>
 
-  
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
@@ -82,20 +55,19 @@
 
   <!-- ================= SUBPAGE HERO ================= -->
   <header class="subpage-hero">
-    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/hero-our-story-clean-hd.jpg') }}');">
-    </div>
+    <div class="subpage-hero-bg" style="background-image: url('{{ url_for('static', filename='assets/corporate/corp-reception-lobby-hero.jpg') }}?v=20261219_story_lobby_v31'); top: 70px; height: calc(100% - 70px); background-position: center center; transform: none;"></div>
     <div class="subpage-hero-veil"></div>
 
     <div class="subpage-hero-inner reveal">
       <div class="subpage-breadcrumbs">
         <a href="/">Home</a>
         <span class="sep">/</span>
-        <span class="current">Our Story</span>
+        <span class="current">About Us</span>
       </div>
-      <p class="eyebrow">OUR ORIGIN &amp; PURPOSE</p>
-      <h1 class="subpage-title">OUR STORY</h1>
+      <p class="eyebrow">THE STRENGTH BEHIND BRILLIANCE</p>
+      <h1 class="subpage-title">ABOUT US</h1>
       <p class="subpage-lede">
-        Engineered to eliminate supply chain friction between fabric development and garment assembly with high-speed manufacturing in Jordan.
+        Brilliance has a beginning most never see. Rooted in Jordan, we focus on knitted performance textiles and athleisure fabrics built for how the world moves.
       </p>
     </div>
   </header>
@@ -107,7 +79,6 @@
       <a href="#vision" class="quicknav-link">Vision &amp; Mission</a>
       <a href="#values" class="quicknav-link">Core Values</a>
       <a href="#leadership" class="quicknav-link">Leadership</a>
-      <a href="/contact" class="quicknav-link" style="color: var(--red);">Develop With BIA →</a>
     </div>
   </nav>
 
@@ -117,21 +88,21 @@
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
 
         <div class="reveal" style="max-width: 850px;">
-          <p class="eyebrow">MILESTONES</p>
+          <p class="eyebrow">THE STORY</p>
           <h2 style="font-size: clamp(24px, 2.6vw, 36px); margin-top: 10px; line-height: 1.2; color: #FFFFFF;">
-            FROM CONCEPTION TO GLOBAL SCALE
+            A NAME WITH FORCE. A PROMISE WITH PURPOSE.
           </h2>
           <p style="font-size: 15px; color: #A1A1AA; margin-top: 12px; line-height: 1.6;">
-            How BIA addresses structural supply chain challenges through sovereign manufacturing in Jordan.
+            Inspired by strength, energy, power, and force — reinforcing the potential of every garment and partner.
           </p>
         </div>
 
         <div class="story-chapters-grid reveal">
           <!-- CHAPTER 01 CARD -->
-          <div class="chapter-card-item" data-chapter="0" role="button" tabindex="0" aria-label="Open Chapter 01: The Idea">
+          <div class="chapter-card-item" data-chapter="0" role="button" tabindex="0" aria-label="Open Chapter 01: Strength Behind Brilliance">
             <div class="chapter-card-num">01</div>
-            <h3 class="chapter-card-title">The Idea</h3>
-            <p class="chapter-card-preview">Eliminating the geographic disconnect between fabric knitting and garment cut-and-sew through sovereign Middle Eastern manufacturing.</p>
+            <h3 class="chapter-card-title">Strength Behind Brilliance</h3>
+            <p class="chapter-card-preview">At the finish line the world sees performance — brilliance starts earlier in fibre, structure, and intent.</p>
             <div class="chapter-card-action">
               <span>EXPLORE CHAPTER</span>
               <span class="chapter-action-arrow">&rarr;</span>
@@ -139,10 +110,10 @@
           </div>
 
           <!-- CHAPTER 02 CARD -->
-          <div class="chapter-card-item" data-chapter="1" role="button" tabindex="0" aria-label="Open Chapter 02: The Opportunity">
+          <div class="chapter-card-item" data-chapter="1" role="button" tabindex="0" aria-label="Open Chapter 02: A Name With Force">
             <div class="chapter-card-num">02</div>
-            <h3 class="chapter-card-title">The Opportunity</h3>
-            <p class="chapter-card-preview">Bridging the speed-versus-capability gap with European machinery standards, 0% US import tariffs, and 14-day Atlantic shipping.</p>
+            <h3 class="chapter-card-title">A Name With Force</h3>
+            <p class="chapter-card-preview">BIA draws from strength, energy, power, and force — built to refine and elevate how garments move.</p>
             <div class="chapter-card-action">
               <span>EXPLORE CHAPTER</span>
               <span class="chapter-action-arrow">&rarr;</span>
@@ -150,10 +121,10 @@
           </div>
 
           <!-- CHAPTER 03 CARD -->
-          <div class="chapter-card-item" data-chapter="2" role="button" tabindex="0" aria-label="Open Chapter 03: The Mill">
+          <div class="chapter-card-item" data-chapter="2" role="button" tabindex="0" aria-label="Open Chapter 03: A Promise With Purpose">
             <div class="chapter-card-num">03</div>
-            <h3 class="chapter-card-title">The Mill</h3>
-            <p class="chapter-card-preview">A purpose-engineered smart mill designed for 100+ metric tonnes daily output, European circular knitters, automated dye kitchens, and in-house QA.</p>
+            <h3 class="chapter-card-title">A Promise With Purpose</h3>
+            <p class="chapter-card-preview">To bolster is to reinforce and strengthen — supporting every designer's vision and brand's ambition.</p>
             <div class="chapter-card-action">
               <span>EXPLORE CHAPTER</span>
               <span class="chapter-action-arrow">&rarr;</span>
@@ -161,10 +132,10 @@
           </div>
 
           <!-- CHAPTER 04 CARD -->
-          <div class="chapter-card-item" data-chapter="3" role="button" tabindex="0" aria-label="Open Chapter 04: The Ecosystem">
+          <div class="chapter-card-item" data-chapter="3" role="button" tabindex="0" aria-label="Open Chapter 04: The Connected Advantage">
             <div class="chapter-card-num">04</div>
-            <h3 class="chapter-card-title">The Ecosystem</h3>
-            <p class="chapter-card-preview">Synergized with Classic Fashion's 500,000+ daily garment output, creating a single uninterrupted thread from yarn to finished apparel.</p>
+            <h3 class="chapter-card-title">The Connected Advantage</h3>
+            <p class="chapter-card-preview">Rooted in Jordan alongside Classic Fashion, uniting material innovation and apparel assembly from day one.</p>
             <div class="chapter-card-action">
               <span>EXPLORE CHAPTER</span>
               <span class="chapter-action-arrow">&rarr;</span>
@@ -172,10 +143,10 @@
           </div>
 
           <!-- CHAPTER 05 CARD -->
-          <div class="chapter-card-item" data-chapter="4" role="button" tabindex="0" aria-label="Open Chapter 05: The Future">
+          <div class="chapter-card-item" data-chapter="4" role="button" tabindex="0" aria-label="Open Chapter 05: The Force Ahead">
             <div class="chapter-card-num">05</div>
-            <h3 class="chapter-card-title">The Future</h3>
-            <p class="chapter-card-preview">Pioneering circular mono-materials, elastane-free mechanical stretch, bio-synthetics, and 100% closed-loop industrial water recovery.</p>
+            <h3 class="chapter-card-title">The Force Ahead</h3>
+            <p class="chapter-card-preview">Advancing responsible performance fabrics through research, traceability, and collaborative craft.</p>
             <div class="chapter-card-action">
               <span>EXPLORE CHAPTER</span>
               <span class="chapter-action-arrow">&rarr;</span>
@@ -189,53 +160,44 @@
     <section class="section dark" id="vision" style="background: #1C1D24;">
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
 
-        <!-- VISION -->
-        <div class="reveal" style="text-align: center; max-width: 950px; margin: 0 auto 70px;">
+        <!-- VISION, MISSION & PURPOSE -->
+        <div class="reveal" style="text-align: center; max-width: 950px; margin: 0 auto 60px;">
           <p class="eyebrow" style="justify-content: center;">OUR VISION</p>
           <h2
             style="font-size: clamp(22px, 2.4vw, 32px); margin-top: 16px; line-height: 1.3; color: #ffffff; font-weight: 700;">
-            "To engineer the world’s most agile, responsible, and technically advanced fabric ecosystem — from Jordan to
-            the world."
+            "To shape the future of textiles at the intersection of technology, sustainability and creativity."
           </h2>
           <div style="width: 60px; height: 3px; background: var(--red); margin: 30px auto 0;"></div>
         </div>
 
-        <!-- MISSION PILLARS -->
         <div class="reveal">
-          <p class="eyebrow">OUR MISSION · 4 CORE PILLARS</p>
+          <p class="eyebrow">THE FORCE THAT GUIDES US</p>
           <h3 style="font-size: clamp(20px, 2.2vw, 28px); margin-top: 10px; color: #ffffff; line-height: 1.2;">
-            THE PILLARS OF BRILLIANCE
+            WHAT WE BELIEVE BECOMES WHAT WE MAKE.
           </h3>
+          <p style="font-size: 15px; color: var(--steel); margin-top: 10px; max-width: 680px; line-height: 1.6;">
+            Brilliance is not created in isolation. It grows stronger when the right materials, knowledge, people and partners come together.
+          </p>
         </div>
 
-        <div class="innovation-grid reveal" style="margin-top: 40px;">
+        <div class="innovation-grid reveal" style="margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
           <div class="inno-card"
             style="background: #252732; border: 1px solid rgba(255, 255, 255, 0.09); color: #fff;">
             <span class="inno-num">01</span>
-            <h4 style="color: #fff; font-size: 20px; margin-bottom: 8px;">Brilliance in Material</h4>
-            <p style="color: var(--steel);">Sourcing and formulating premium synthetic polymers, GRS-certified recycled
-              filaments, and traceable organic cottons with uncompromising yarn integrity.</p>
+            <h4 style="color: #fff; font-size: 20px; margin-bottom: 8px;">Our Vision</h4>
+            <p style="color: var(--steel);">To shape the future of textiles at the intersection of technology, sustainability and creativity.</p>
           </div>
           <div class="inno-card"
             style="background: #252732; border: 1px solid rgba(255, 255, 255, 0.09); color: #fff;">
             <span class="inno-num">02</span>
-            <h4 style="color: #fff; font-size: 20px; margin-bottom: 8px;">Brilliance in Making</h4>
-            <p style="color: var(--steel);">Operating European high-speed circular knitters, automated dye kitchens, and
-              precision stenters under strict 4-point accredited QA standards.</p>
+            <h4 style="color: #fff; font-size: 20px; margin-bottom: 8px;">Our Mission</h4>
+            <p style="color: var(--steel);">To engineer fabrics responsibly for global performance brands, advancing material innovation through research, traceability, emerging technologies and creative collaboration.</p>
           </div>
           <div class="inno-card"
             style="background: #252732; border: 1px solid rgba(255, 255, 255, 0.09); color: #fff;">
             <span class="inno-num">03</span>
-            <h4 style="color: #fff; font-size: 20px; margin-bottom: 8px;">Brilliance in Scale &amp; Synergy</h4>
-            <p style="color: var(--steel);">Connecting 100+ TPD fabric capacity directly with Classic Fashion's 30,000+
-              garment workforce to provide complete end-to-end supply chain mastery.</p>
-          </div>
-          <div class="inno-card"
-            style="background: #252732; border: 1px solid rgba(255, 255, 255, 0.09); color: #fff;">
-            <span class="inno-num">04</span>
-            <h4 style="color: #fff; font-size: 20px; margin-bottom: 8px;">Brilliance in Responsibility</h4>
-            <p style="color: var(--steel);">Recycling 85% of mill process water, enforcing 100% ZDHC Level 3 green
-              chemistry, generating 4.2 MW solar energy, and maintaining zero waste to landfill.</p>
+            <h4 style="color: #fff; font-size: 20px; margin-bottom: 8px;">Our Purpose</h4>
+            <p style="color: var(--steel);">To strengthen the material foundation of better apparel and support the human potential that makes it possible.</p>
           </div>
         </div>
 
@@ -246,134 +208,126 @@
     <section class="section dark" id="values" style="background: #0E0E10; padding-top: 90px; padding-bottom: 90px;">
       <div class="container" style="max-width: 1400px; margin: 0 auto;">
         <div class="reveal">
-          <p class="eyebrow">OPERATING PRINCIPLES</p>
+          <p class="eyebrow">CORE VALUES</p>
           <h2 style="font-size: clamp(24px, 2.6vw, 36px); margin-top: 10px; line-height: 1.2; color: #FFFFFF;">
-            OUR CORE VALUES
+            THE PRINCIPLES THAT SHAPE EVERY DECISION
           </h2>
           <p style="font-size: 15px; color: #A1A1AA; margin-top: 12px; max-width: 650px; line-height: 1.6;">
-            The engineering discipline and manufacturing standards that guide daily operations at BIA.
+            The engineering discipline, accountability, and people-first principles that guide every decision at BIA.
           </p>
         </div>
 
         <div class="values-grid reveal">
           <div class="value-card">
             <span class="value-num">01</span>
-            <h3>Think Beyond Fabric</h3>
-            <p>We don't simply manufacture yards of cloth; we engineer how garments will feel, stretch, breathe, drape,
-              and perform under extreme athletic demands.</p>
+            <h3>Innovation with intention</h3>
+            <p>We begin with a question worth answering.</p>
           </div>
           <div class="value-card">
             <span class="value-num">02</span>
-            <h3>Engineer with Purpose</h3>
-            <p>Every knit loop, yarn cross-section, and chemical finishing agent is chosen with intent — eliminating
-              unnecessary processing and optimizing performance.</p>
+            <h3>Quality with discipline</h3>
+            <p>We consider the details from the first brief to the final specification.</p>
           </div>
           <div class="value-card">
             <span class="value-num">03</span>
-            <h3>Precision Matters</h3>
-            <p>From single-micron yarn tension calibration on European knitters to spectrophotometer color matching,
-              millimeter perfection is our non-negotiable standard.</p>
+            <h3>Responsibility by design</h3>
+            <p>We bring material, resource and social considerations into our decisions.</p>
           </div>
           <div class="value-card">
             <span class="value-num">04</span>
-            <h3>Move as One</h3>
-            <p>Seamless vertical alignment between yarn spinning, circular knitting, dyehouse chemistry, and Classic
-              Fashion's garment lines creates unprecedented agility.</p>
+            <h3>Integrity in partnership</h3>
+            <p>We value honest conversations and clear accountability.</p>
           </div>
           <div class="value-card">
             <span class="value-num">05</span>
-            <h3>Make Responsibility Real</h3>
-            <p>Prove, don't proclaim. We verify our environmental leadership with third-party audited data, closed-loop
-              water treatment, and clean solar power.</p>
+            <h3>People first</h3>
+            <p>We believe knowledge, dignity and growth give manufacturing its strength.</p>
           </div>
           <div class="value-card">
             <span class="value-num">06</span>
-            <h3>Never Stop Improving</h3>
-            <p>Our textile R&amp;D lab continuously incubates next-generation cooling, wicking, zero-elastane mechanical
-              stretch, and bio-polymer blends.</p>
+            <h3>Better together</h3>
+            <p>We bring different perspectives to the same challenge.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= SECTION 04: LEADERSHIP ================= -->
+    <!-- ================= SECTION 04: LEADERSHIP VOICES ================= -->
     <section class="section dark leadership" id="leadership">
       <div class="leadership-inner">
         <div class="leadership-head reveal">
-          <p class="eyebrow">FOUNDER &amp; EXECUTIVE LEADERSHIP</p>
-          <h2>ARCHITECTS OF INDUSTRIAL SCALE.<br />POWERED BY PURPOSE.</h2>
+          <p class="eyebrow">LEADERSHIP VOICES</p>
+          <h2>THE VISION BEHIND THE BRILLIANCE.</h2>
           <p class="leadership-lede">
-            Meet the executive leadership shaping BIA's future — uniting over three decades of textile manufacturing
-            mastery, cutting-edge automation, and relentless global expansion.
+            Rooted in Jordan, guided by leadership uniting textile innovation, operational discipline, and Classic Fashion integration.
           </p>
         </div>
 
-        <!-- 3 Executive Leadership Cards -->
+        <!-- 3 Executive Perspective Cards -->
         <div class="leaders-grid reveal">
-          <!-- Leader 1: Founder -->
+          <!-- Perspective 1: Direction & Purpose -->
           <div class="leader-card">
             <div class="leader-img-wrap">
               <img src="{{ url_for('static', filename='assets/leader-founder.jpg') }}"
-                alt="Sanath Kumar · Founder &amp; Chairman" class="leader-img" />
-              <div class="leader-role-badge">FOUNDER &amp; CHAIRMAN</div>
+                alt="BIA Executive Direction" class="leader-img" />
+              <div class="leader-role-badge">VISION &amp; DIRECTION</div>
             </div>
             <div class="leader-body">
-              <h3 class="leader-name">Sanath Kumar</h3>
-              <span class="leader-designation">Managing Director &amp; Chairman · Classic Fashion &amp; BIA</span>
+              <h3 class="leader-name">Strengthening Potential</h3>
+              <span class="leader-designation">Technology · Sustainability · Creativity</span>
               <p class="leader-story">
-                "We founded BIA to eliminate compromise in regional technical textiles — combining European precision knitting, low-liquor dyeing, and deep vertical integration with Classic Fashion to deliver unmatched industrial agility."
+                "Brilliance is not created in isolation. Our role is to bring fabric development, research, and innovation closer to the challenges of the apparel industry."
               </p>
               <div class="leader-meta">
-                <span class="leader-pill">30+ Yrs Industry Leadership</span>
-                <span class="leader-pill">100+ TPD Vision</span>
+                <span class="leader-pill">Strategic Leadership</span>
+                <span class="leader-pill">Jordan Hub</span>
               </div>
             </div>
           </div>
 
-          <!-- Leader 2: Co-Founder -->
+          <!-- Perspective 2: BIA x Classic Partnership -->
           <div class="leader-card">
             <div class="leader-img-wrap">
               <img src="{{ url_for('static', filename='assets/leader-cofounder.jpg') }}"
-                alt="Co-Founder &amp; Executive Director" class="leader-img" />
-              <div class="leader-role-badge">CO-FOUNDER &amp; EXECUTIVE DIRECTOR</div>
+                alt="BIA and Classic Fashion Collaboration" class="leader-img" />
+              <div class="leader-role-badge">INTEGRATED PERSPECTIVE</div>
             </div>
             <div class="leader-body">
-              <h3 class="leader-name">V. Ramakrishnan</h3>
-              <span class="leader-designation">Executive Director · Global Strategy &amp; Growth</span>
+              <h3 class="leader-name">Two Strengths Connected</h3>
+              <span class="leader-designation">BIA × Classic Fashion Sister Concerns</span>
               <p class="leader-story">
-                "True supply chain resilience begins at the yarn level. We connect BIA’s advanced fabric lab directly with premier global athletic labels, building long-term engineering hubs for Western trade corridors."
+                "Material decisions can be considered in the context of the finished garment long before the first stitch — turning concept into execution."
               </p>
               <div class="leader-meta">
-                <span class="leader-pill">Global Strategic Partnerships</span>
-                <span class="leader-pill">Worldwide Market Hub</span>
+                <span class="leader-pill">Global Brand Focus</span>
+                <span class="leader-pill">Fibre to Garment</span>
               </div>
             </div>
           </div>
 
-          <!-- Leader 3: COO -->
+          <!-- Perspective 3: Discipline & Craft -->
           <div class="leader-card">
             <div class="leader-img-wrap">
-              <img src="{{ url_for('static', filename='assets/leader-coo.jpg') }}" alt="Chief Operating Officer"
+              <img src="{{ url_for('static', filename='assets/leader-coo.jpg') }}" alt="Mill Operations Leadership"
                 class="leader-img" />
-              <div class="leader-role-badge">CHIEF OPERATING OFFICER</div>
+              <div class="leader-role-badge">MILL &amp; R&amp;D DISCIPLINE</div>
             </div>
             <div class="leader-body">
-              <h3 class="leader-name">Marcus Chen</h3>
-              <span class="leader-designation">Chief Operating Officer · Mill Operations &amp; Technology</span>
+              <h3 class="leader-name">Confidence From Evidence</h3>
+              <span class="leader-designation">Knitting · Dyeing · Testing Lab</span>
               <p class="leader-story">
-                "From automated tension calibration to zero-discharge low-liquor dyeing cycles, our daily focus is operational perfection — running a smart mill where every metre of fabric meets accredited international standards."
+                "Every choice of fibre, structure, finish, and testing is guided by the brief — delivering measurable quality and accountability."
               </p>
               <div class="leader-meta">
-                <span class="leader-pill">Automated Mill Operations</span>
-                <span class="leader-pill">Accredited 4-Point Lab</span>
+                <span class="leader-pill">Precision Manufacturing</span>
+                <span class="leader-pill">People First</span>
               </div>
             </div>
           </div>
         </div>
 
         
-        <!-- ================= SUB-SECTION: PERFORMANCE DATA ================= -->
-
+        {# HIDDEN: SUB-SECTION: PERFORMANCE DATA
         <div id="proven-production" class="reveal"
           style="margin-top: 70px; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">
 
@@ -478,6 +432,7 @@
           </div>
 
         </div>
+        #}
       </div>
     </section>
   </main>
@@ -490,29 +445,25 @@
           <img src="{{ url_for('static', filename='assets/bia_logo_dark.png') }}" alt="BIA Textiles"
             class="footer-logo-img" />
         </a>
-        <p>BRILLIANCE, WOVEN IN.</p>
+        <p>BIA. BOLSTERING BRILLIANCE.</p>
       </div>
             <div class="footer-cols">
 
         <div class="footer-col">
-          <span>DISCOVER</span>
-          <a href="/story">Our Story</a>
-          <a href="/quality">Quality</a>
-          <a href="/certifications">Certifications</a>
+          <span>ABOUT US</span>
+          <a href="/story">About Us</a>
         </div>
 
         <div class="footer-col">
-          <span>CREATE</span>
+          <span>WHAT WE DO</span>
+          <a href="/innovation">Innovation &amp; BIA &times; Classic</a>
+        </div>
+
+        <div class="footer-col">
+          <span>PEOPLE</span>
+          <a href="/people">People &amp; Culture</a>
           <a href="/fabrics">Fabric &amp; Technologies</a>
-          <a href="/innovation">Innovation</a>
-          <a href="/ecosystem">BIA &times; Classic</a>
-        </div>
-
-        <div class="footer-col">
-          <span>IMPACT</span>
-          <a href="/responsibility">Responsibility</a>
-          <a href="/people">People</a>
-          <a href="/people#careers">Careers</a>
+          <a href="/certifications">Certifications</a>
         </div>
 
         <div class="footer-col">
@@ -544,7 +495,7 @@
     </div>
   </footer>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261114_chapters_modal_v19"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261228_hero_blue_black_v46"></script>
 
   <!-- ================= CHAPTER DETAILS MODAL ================= -->
   <div class="chapter-modal-backdrop" id="chapterModalBackdrop" aria-hidden="true">
@@ -582,62 +533,62 @@
         {
           num: "01",
           badge: "CHAPTER 01",
-          title: "The Idea",
+          title: "Strength Behind Brilliance",
           paragraphs: [
-            "For decades, global fashion and athletic brands accepted a fundamental vulnerability: the geographic disconnect between where technical fabrics are knit and where garments are cut and sewn. Relying on fragmented international supply chains meant multi-week shipping delays, high inventory risks, and lost seasonal agility.",
-            "<strong>BIA was created to rewrite this equation.</strong> We envisioned an advanced, sovereign fabric manufacturing ecosystem in the Middle East capable of producing world-class technical knits at industrial scale, right at the doorstep of Europe and North America."
+            "At the finish line, the world sees the performance. In a garment, it feels the comfort, confidence, and freedom to move.",
+            "<strong>Brilliance begins much earlier</strong> — a fibre chosen with intent, a structure engineered for purpose, and makers who notice what others miss."
           ],
-          takeawayTag: "CORE GENESIS",
-          takeawayTitle: "Sovereignty & Speed",
-          takeawayDesc: "Eliminating thousands of supply chain miles by placing high-precision fabric engineering directly inside the Western trade corridor."
+          takeawayTag: "FOUNDATION",
+          takeawayTitle: "Beginning Before the Stitch",
+          takeawayDesc: "Every effortless garment rests on material decisions, research, and laboratory discipline."
         },
         {
           num: "02",
           badge: "CHAPTER 02",
-          title: "The Opportunity",
+          title: "A Name With Force",
           paragraphs: [
-            "Major apparel brands were routinely forced into compromise: choose Asian mills for technical capability but endure 45+ day transit times, or source regionally and sacrifice consistency in moisture management, 4-way stretch elasticity, and batch-to-batch color repeatability.",
-            "BIA bridges this critical gap. Located in the King Hussein Bin Talal Development Area in Al Mafraq, Jordan, BIA couples <strong>zero-compromise European machinery standards</strong> with Jordan’s unique geopolitical advantage: the <strong>United States–Jordan Free Trade Agreement (0% import tariffs)</strong> and rapid 14-day transatlantic container shipping."
+            "BIA takes its inspiration from energy, strength, power, and force — the qualities that make movement possible.",
+            "They reflect more than athletic performance: they reflect determination to explore, resilience to refine, and the drive to improve every knit."
           ],
-          takeawayTag: "STRATEGIC ARBITRAGE",
-          takeawayTitle: "0% Tariff + 14-Day Delivery",
-          takeawayDesc: "Duty-free entry into the United States with full compliance, complete ESG transparency, and unmatched speed to market."
+          takeawayTag: "IDENTITY",
+          takeawayTitle: "Energy, Strength, Power, Force",
+          takeawayDesc: "Built to serve how the world moves from our home in Al Mafraq, Jordan."
         },
         {
           num: "03",
           badge: "CHAPTER 03",
-          title: "The Mill",
+          title: "A Promise With Purpose",
           paragraphs: [
-            "BIA is not an assembly of legacy equipment; it is a purpose-engineered, data-connected smart mill designed for <strong>100+ metric tonnes daily output</strong>. We bring together world-leading German and Italian circular knitting frames operating at 35 RPM with electronic stop-motion needle monitoring, ensuring zero dropped stitches across millions of meters.",
-            "Our automated dye kitchen utilizes computerized dispensing and low-liquor ratio vessels (1:3.5) coupled with 8-chamber stenter finishing frames and an in-house accredited 4-point physical testing laboratory. Technology and master textile craftsmanship operate in total sync."
+            "To bolster is to support, reinforce, and strengthen. Brilliance is the potential to excel.",
+            "Our role is to apply our manufacturing strength to the brilliance of a designer’s vision, a brand’s ambition, and the people who make it possible."
           ],
-          takeawayTag: "MANUFACTURING MUSCLE",
-          takeawayTitle: "100+ Tonnes Daily",
-          takeawayDesc: "High-speed circular knitting, robotic dye dispensing, continuous stenter finishing, and real-time electronic QA."
+          takeawayTag: "BOLSTERING BRILLIANCE",
+          takeawayTitle: "Strengthening Every Partner",
+          takeawayDesc: "BIA. Bolstering Brilliance — reinforcing potential from concept to execution."
         },
         {
           num: "04",
           badge: "CHAPTER 04",
-          title: "The Ecosystem",
+          title: "The Connected Advantage",
           paragraphs: [
-            "BIA operates in deep synergy with <strong>Classic Fashion Apparel Industry</strong> — the Middle East’s largest apparel manufacturer producing over 500,000 garments daily for premier global athletic and lifestyle labels.",
-            "This integrated pipeline creates a single, uninterrupted thread: from raw yarn selection, knitting, dyeing, and chemical finishing at BIA, directly into automated cutting, sewing, and finished garment delivery at Classic Fashion. Brands gain a single accountable manufacturing partner from raw molecule to retail hanger."
+            "BIA brings material development and technical knitting expertise; Classic Fashion brings world-scale garment manufacturing.",
+            "As sister organizations in Jordan, material decisions are shaped alongside the final garment long before the first stitch."
           ],
-          takeawayTag: "VERTICAL POWER",
-          takeawayTitle: "Fabric to Fashion",
-          takeawayDesc: "Seamless handoff into 30,000+ skilled garment workers, automated cutting suites, and direct global distribution."
+          takeawayTag: "BIA × CLASSIC",
+          takeawayTitle: "Two Strengths. One Ambition.",
+          takeawayDesc: "Connecting textile R&D and apparel execution across Western and global trade corridors."
         },
         {
           num: "05",
           badge: "CHAPTER 05",
-          title: "The Future",
+          title: "The Force Ahead",
           paragraphs: [
-            "The next era of textiles will be defined by materials that do more while taking less. Through our <strong>BIA Next R&amp;D incubator</strong>, we are pioneering mono-material circular constructions, elastane-free mechanical stretch, bio-synthetics, and 100% closed-loop industrial water recovery.",
-            "Our goal is clear: to establish BIA as the world's benchmark for high-speed, responsible textile engineering — proving that industrial scale and environmental stewardship are mutually reinforcing realities."
+            "We engineer responsible performance textiles by advancing research, digital traceability, and emerging technologies.",
+            "Our mission connects innovation, quality, and human potential so what we strengthen today shapes tomorrow."
           ],
-          takeawayTag: "BIA NEXT R&D",
-          takeawayTitle: "Closed-Loop Stewardship",
-          takeawayDesc: "Pioneering mono-material circular constructions, bio-synthetics, and zero-compromise environmental stewardship at industrial scale."
+          takeawayTag: "OUR MISSION",
+          takeawayTitle: "What We Strengthen Shapes Tomorrow",
+          takeawayDesc: "Technology, sustainability, and creativity intersecting across every fabric roll."
         }
       ];
 

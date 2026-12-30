@@ -203,6 +203,101 @@
     });
   }
 
+  /* ---------------- 3B. RESPONSIVE ANIMATED HERO VIDEO ---------------- */
+  (function () {
+    var box = document.getElementById('heroMediaBox');
+    var v = document.getElementById('biaHeroVideo');
+    var btn = document.getElementById('biaHeroToggle');
+    if (!box || !v) return;
+
+    var base = v.getAttribute('data-base') || '/static/assets/hero-responsive/';
+    var ver = v.getAttribute('data-ver') || '';
+    var timer = null;
+    var userPaused = false;
+
+    function selectSource() {
+      if (navigator.connection && navigator.connection.saveData) {
+        v.pause();
+        v.classList.remove('is-ready');
+        if (btn) btn.hidden = true;
+        v.removeAttribute('src');
+        v.load();
+        return;
+      }
+
+      var target = (box.clientWidth || window.innerWidth || 1920) * Math.min(window.devicePixelRatio || 1, 2);
+      var sizes = [960, 1920, 2560, 3840];
+      var chosen = 3840;
+      for (var i = 0; i < sizes.length; i++) {
+        if (sizes[i] >= target) { chosen = sizes[i]; break; }
+      }
+      var nextSrc = base + 'BIA-' + chosen + '.mp4' + ver;
+      if (v.getAttribute('data-active-src') === nextSrc) return;
+
+      v.setAttribute('data-active-src', nextSrc);
+      v.classList.remove('is-ready');
+      v.src = nextSrc;
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+
+      if (!userPaused) {
+        v.play().catch(function () {
+          if (v.paused && btn) {
+            btn.hidden = false;
+            btn.textContent = '▶';
+            btn.setAttribute('aria-label', 'Play animation');
+          }
+        });
+      }
+    }
+
+    function syncButton() {
+      if (!btn) return;
+      btn.textContent = v.paused ? '▶' : 'Ⅱ';
+      btn.setAttribute('aria-label', v.paused ? 'Play animation' : 'Pause animation');
+    }
+
+    v.addEventListener('playing', function () {
+      v.classList.add('is-ready');
+      if (btn) { btn.hidden = false; syncButton(); }
+    });
+    v.addEventListener('canplay', function () {
+      if (!userPaused && v.paused) v.play().catch(function () {});
+    });
+    v.addEventListener('pause', syncButton);
+    v.addEventListener('play', syncButton);
+
+    // Explicit repeat fallback alongside native loop attribute
+    v.addEventListener('ended', function () {
+      if (!userPaused) {
+        v.currentTime = 0;
+        v.play().catch(function () {});
+      }
+    });
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        userPaused = !v.paused;
+        if (userPaused) v.pause();
+        else v.play().catch(function () {});
+      });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !userPaused && v.getAttribute('data-active-src')) {
+        v.play().catch(function () {});
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      clearTimeout(timer);
+      timer = setTimeout(selectSource, 250);
+    });
+
+    selectSource();
+  })();
+
   /* ---------------- 4. BRAND FILM & CHAPTER SYNC ---------------- */
   var filmVideo = document.getElementById('biaFilmVideo');
   var filmWrapper = document.getElementById('filmVideoWrapper');
@@ -342,6 +437,13 @@
       });
     }
 
+    // Explicit repeat fallback for facility brand film
+    filmVideo.loop = true;
+    filmVideo.addEventListener('ended', function () {
+      filmVideo.currentTime = 0;
+      filmVideo.play().catch(function () {});
+    });
+
     // Auto play when scrolled into view, pause when out of view
     var filmObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -362,10 +464,11 @@
   }
 
   /* ---------------- 5. NAV SCROLL SPY ---------------- */
-  var navLinks = document.querySelectorAll('.nav-links a');
+  var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
   var sections = document.querySelectorAll('section[id], header[id]');
   
   function updateNavSpy() {
+    if (!navLinks.length) return;
     var scrollPos = window.scrollY + 140;
     sections.forEach(function (sec) {
       var top = sec.offsetTop;
@@ -696,42 +799,14 @@
     fabric: {
       tag: 'PATHWAY 01 · SWATCH & DISCOVERY',
       title: 'Request Fabric Swatches & Lab Hangers',
-      name: 'I need a fabric',
+      name: 'Fabric Swatches',
       btn: 'Request Fabric Swatches',
       refPrefix: 'BIA-FAB'
     },
-    development: {
-      tag: 'PATHWAY 02 · CUSTOM ENGINEERING',
-      title: 'Submit Technical Development Brief',
-      name: 'I have a development brief',
-      btn: 'Submit Technical Brief',
-      refPrefix: 'BIA-DEV'
-    },
-    capacity: {
-      tag: 'PATHWAY 03 · SCALE & PRODUCTION TONNAGE',
-      title: 'Reserve Mill Production Capacity',
-      name: 'I need production capacity',
-      btn: 'Request Capacity Allocation',
-      refPrefix: 'BIA-CAP'
-    },
-    mill_visit: {
-      tag: 'PATHWAY 04 · AL MAFRAQ MILL DELEGATION TOUR',
-      title: 'Schedule a Guided Factory Tour in Al Mafraq',
-      name: 'I want to visit BIA',
-      btn: 'Book Mill Tour Delegation',
-      refPrefix: 'BIA-VIS'
-    },
-    supplier: {
-      tag: 'PATHWAY 05 · SUPPLY CHAIN PARTNERSHIP',
-      title: 'Submit Raw Material / Supplier Profile',
-      name: 'I want to become a supplier',
-      btn: 'Submit Supplier Profile',
-      refPrefix: 'BIA-SUP'
-    },
     careers: {
-      tag: 'PATHWAY 06 · CAREERS & CULTURE',
+      tag: 'PATHWAY 02 · CAREERS & CULTURE',
       title: 'Apply to Join the BIA Textiles Team',
-      name: 'I\'m looking for a career',
+      name: 'Apply to Join the BIA Textiles Team',
       btn: 'Submit Career Application',
       refPrefix: 'BIA-CAR'
     }
@@ -1197,7 +1272,7 @@
       tag: 'MATERIAL SCIENCE · FLUID DYNAMICS',
       title: 'What Actually Makes a Fabric Quick-Dry?',
       readTime: '5 MIN READ',
-      img: '/static/assets/fabric_product_01.jpg',
+      img: '/static/assets/corporate/corp-showroom-swatches.jpg',
       body: '<p class="article-lead">Contrary to common belief, quick-dry performance is not achieved by applying a chemical coating. Topical finishes wash out after 10 to 15 home launderings. True, permanent quick-dry performance is a triumph of polymer physics and cross-sectional micro-capillary engineering.</p>' +
             '<h4>1. Capillary Action & Micro-Groove Geometry</h4>' +
             '<p>Standard synthetic filaments are extruded in smooth cylindrical cross-sections. When liquid sweat hits them, it gathers in bulky droplet reservoirs between yarns. At BIA, our quick-dry filaments are engineered with cloverleaf, trilobal, and multi-channel cross-sections. These longitudinal micro-grooves generate rapid capillary pressure, pulling sweat along the filament axis and spreading it across a 300% wider surface area in under 1.2 seconds.</p>' +
@@ -1211,7 +1286,7 @@
       tag: 'KNIT ENGINEERING · ELASTICITY & HYSTERESIS',
       title: 'The Science Behind Stretch & Recovery',
       readTime: '5 MIN READ',
-      img: '/static/assets/fabric_product_03.jpg',
+      img: '/static/assets/corporate/corp-showroom-polos.jpg',
       body: '<p class="article-lead">In activewear sourcing, brands often assume that higher elastane percentage automatically means better performance. In reality, improper elastane management leads to bagging, high hysteresis power loss, and premature garment sagging.</p>' +
             '<h4>1. Understanding Hysteresis & Power Loss</h4>' +
             '<p>Hysteresis represents the energy lost when an elastic material stretches and returns to rest. Low-quality stretch fabrics exhibit high hysteresis: the fabric stretches easily but returns sluggishly, creating knee bagging and loose waistbands after a workout. BIA engineers elastane core-spinning and plating tension to keep hysteresis below 8%, ensuring instantaneous snap-back.</p>' +
@@ -1225,7 +1300,7 @@
       tag: 'COLOR CHEMISTRY · SPECTROMETRY & ACCREDITATION',
       title: 'Inside the BIA Colour Lab: Zero Shade Variation',
       readTime: '4 MIN READ',
-      img: '/static/assets/hero-option-lab.png',
+      img: '/static/assets/corporate/corp-gallery-drapes.jpg',
       body: '<p class="article-lead">Color in high-performance synthetic textiles is not an aesthetic afterthought—it is a precise chemical and optical discipline. Inside BIA’s climate-controlled colorimetry lab, shade consistency is maintained to microscopic tolerances.</p>' +
             '<h4>1. Spectral Tolerances Below ΔE < 0.5</h4>' +
             '<p>Using Datacolor 1000 computerized spectrophotometers, our dye chemists measure reflectance curves from 360nm to 700nm. We hold bulk production to strict tolerances of Delta-E (CMC 2:1) &lt; 0.5 across D65 Daylight, TL84 Store Lighting, CWF Fluorescent, and Illuminant A.</p>' +
@@ -1239,7 +1314,7 @@
       tag: 'MATERIAL SCIENCE · FABRIC ARCHITECTURE',
       title: 'Why GSM Doesn\'t Tell the Whole Fabric Story',
       readTime: '4 MIN READ',
-      img: '/static/assets/fabric_product_04.jpg',
+      img: '/static/assets/corporate/corp-showroom-lounge.jpg',
       body: '<p class="article-lead">Grams per Square Meter (GSM) is the universal metric in fabric sourcing, yet relying solely on GSM is like evaluating a car purely by its curb weight. Two 180 GSM jerseys can look identical on paper but feel and perform like completely different animals.</p>' +
             '<h4>1. Gauge Density vs. Yarn Bulk</h4>' +
             '<p>A 180 GSM single jersey knitted on a coarse 20-gauge machine uses heavy, low-twist yarns in loose loops. It feels spongy, catches wind, snags easily, and loses shape after 5 washes. Knitted on a 32-gauge ultra-fine European circular frame, that exact same 180 GSM is transformed into a dense, squat-proof, wind-resistant, silky second skin.</p>' +
@@ -1253,7 +1328,7 @@
       tag: 'MANUFACTURING · VALUE CHAIN ARCHITECTURE',
       title: 'From Yarn to Performance: The Unbroken Journey',
       readTime: '6 MIN READ',
-      img: '/static/assets/hero-sample-yarn-warping.jpg',
+      img: '/static/assets/corporate/corp-gallery-corridor.jpg',
       body: '<p class="article-lead">High-performance athletic apparel is forged through a synchronized series of micro-decisions across spinning, warping, knitting, low-liquor dyeing, and finishing. At BIA, this entire value chain is integrated under one roof in Al Mafraq, Jordan.</p>' +
             '<h4>1. Precision Warping & Positive Yarn Feeding</h4>' +
             '<p>The journey begins with electronic creeling, where yarn cones are fed under active tension sensors calibrated to ±0.5 cN. Constant yarn delivery ensures that loop length remains identical across all 120+ knitting feeds, eliminating fabric spirality.</p>' +
@@ -1267,7 +1342,7 @@
       tag: 'CIRCULARITY · POLYMER SCIENCE',
       title: 'Can Performance and Sustainability Coexist?',
       readTime: '5 MIN READ',
-      img: '/static/assets/fabric_product_05.jpg',
+      img: '/static/assets/corporate/corp-campus-trees.jpg',
       body: '<p class="article-lead">For years, sourcing directors faced a difficult compromise: choose virgin synthetic fibers for maximum tensile strength and wicking velocity, or choose recycled fibers and accept lower durability. At BIA, empirical testing proves this compromise is obsolete.</p>' +
             '<h4>1. Molecular Purity of GRS rPET Filaments</h4>' +
             '<p>Modern solid-state polymerization (SSP) processes purify post-consumer PET bottles down to intrinsic viscosity levels identical to virgin polymer chips. Our GRS-certified recycled polyester achieves tensile tenacity of 4.8 cN/dtex—matching virgin athletic benchmarks.</p>' +
@@ -1281,7 +1356,7 @@
       tag: 'HUMAN MASTERY · MILL CULTURE',
       title: 'Meet the Engineer Behind the Fabric: Tariq on Precision at 35 RPM',
       readTime: '4 MIN READ',
-      img: '/static/assets/hero-sample-roller-precision.jpg',
+      img: '/static/assets/corporate/corp-studio-redchair.jpg',
       body: '<p class="article-lead">Machines provide speed, but human craftsmanship provides possibility. Meet Tariq, Production &amp; Automation Engineer at BIA, whose daily mission is synchronizing European circular knitting frames to zero-defect tolerances in Al Mafraq, Jordan.</p>' +
             '<h4>1. The Feel of Micron-Level Tension</h4>' +
             '<p>“When you walk into Hall 01 with 120 circular knitters running, you don’t just watch the dials—you listen to the hum of the machines,” says Tariq. “A slight change in plant ambient humidity alters yarn friction. Our electronic positive feeders make continuous micro-adjustments, but an engineer’s eye is what guarantees perfection.”</p>' +
@@ -1295,7 +1370,7 @@
       tag: 'FUTURE CONCEPTS · BIA NEXT R&D',
       title: '5 Textile Innovations We\'re Watching at BIA Next',
       readTime: '6 MIN READ',
-      img: '/static/assets/fabric_product_02.jpg',
+      img: '/static/assets/corporate/corp-showroom-hoodies.jpg',
       body: '<p class="article-lead">The future of technical apparel will be defined by materials that dynamically adapt to the wearer\'s physiology while leaving zero trace on the planet. Here are five breakthrough innovations currently under active R&amp;D at BIA Next.</p>' +
             '<h4>1. Phase-Change Microcapsule Thermoregulation</h4>' +
             '<p>Bio-based phase change materials (PCMs) embedded directly into synthetic polymers absorb latent body heat when skin temperature rises during intense cardio, and release stored warmth as the athlete cools down.</p>' +
@@ -1399,6 +1474,34 @@
     });
   }
   /* ---------------- 10. NAVBAR CATEGORY DROPDOWNS ---------------- */
+  // Highlight active route (top-level links like HOME/CONNECT or dropdown child + parent trigger)
+  (function markActiveNavRoute() {
+    var currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.nav-links > a').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.indexOf('http') === 0 || href.indexOf('#') === 0) return;
+      var linkPath = href.split('#')[0].replace(/\/+$/, '') || '/';
+      if (linkPath === currentPath) {
+        a.classList.add('active');
+      } else {
+        a.classList.remove('active');
+      }
+    });
+    document.querySelectorAll('.nav-dropdown a').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.indexOf('http') === 0) return;
+      var linkPath = href.split('#')[0].replace(/\/+$/, '') || '/';
+      if (linkPath === currentPath && (!href.includes('#') || window.location.hash === '#' + href.split('#')[1])) {
+        a.classList.add('active');
+        var item = a.closest('.nav-item');
+        if (item) {
+          var parent = item.querySelector('.nav-parent');
+          if (parent) parent.classList.add('active');
+        }
+      }
+    });
+  })();
+
   // Support both .nav-parent triggers and legacy .nav-item.has-dropdown
   document.querySelectorAll('.nav-parent').forEach(function (trigger) {
     trigger.addEventListener('click', function (e) {
@@ -1665,11 +1768,11 @@
   var modalReplayBtn = document.getElementById('modalReplayBtn');
 
   var makerBgMap = {
-    rania: 'url("/static/assets/hero-option-lab.png")',
-    ahmed: 'url("/static/assets/hero-circular-knit.jpg")',
-    tariq: 'url("/static/assets/hero-sample-roller-precision.jpg")',
-    sahar: 'url("/static/assets/ecosystem-wall-04-roller-precision.jpg")',
-    yousef: 'url("/static/assets/hero-sample-yarn-warping.jpg")'
+    rania: 'url("/static/assets/corporate/corp-showroom-swatches.jpg")',
+    ahmed: 'url("/static/assets/corporate/corp-hq-facade.jpg")',
+    tariq: 'url("/static/assets/corporate/corp-studio-redchair.jpg")',
+    sahar: 'url("/static/assets/corporate/corp-gallery-drapes.jpg")',
+    yousef: 'url("/static/assets/corporate/corp-merchandising.jpg")'
   };
 
   var videoTimer = null;
@@ -2011,6 +2114,14 @@
   var navLinksMenu = document.querySelector('.nav-links');
   var mainNav = document.getElementById('mainNav');
 
+  if (mainNav && mainNav.classList.contains('nav-home-transparent')) {
+    function syncHomeNavScroll() {
+      mainNav.classList.toggle('is-scrolled', window.scrollY > 36);
+    }
+    window.addEventListener('scroll', syncHomeNavScroll, { passive: true });
+    syncHomeNavScroll();
+  }
+
   if (navToggle && navLinksMenu) {
     // 1. Remove any legacy backdrop elements from DOM
     var oldBackdrops = document.querySelectorAll('.nav-mobile-backdrop');
@@ -2079,6 +2190,511 @@
       if (e.key === 'Escape' && navLinksMenu.classList.contains('nav-mobile-open')) {
         closeMobileDrawer();
       }
+    });
+  }
+
+  // --- SHAHI STICKY LEFT RAIL SECTION SCROLLSPY ---
+  var railLinks = document.querySelectorAll('.shahi-rail-link[data-rail-target]');
+  if (railLinks.length && 'IntersectionObserver' in window) {
+    var railSections = [];
+    railLinks.forEach(function (link) {
+      var id = link.getAttribute('data-rail-target');
+      var el = document.getElementById(id);
+      if (el) railSections.push({ id: id, el: el, link: link });
+    });
+
+    if (railSections.length) {
+      var railObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var activeId = entry.target.id;
+            railLinks.forEach(function (l) {
+              if (l.getAttribute('data-rail-target') === activeId) {
+                l.classList.add('active');
+              } else {
+                l.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -55% 0px' });
+
+      railSections.forEach(function (item) {
+        railObserver.observe(item.el);
+      });
+    }
+  }
+
+  // --- PEOPLE PAGE · INTERACTIVE LIFE AT BIA STAGE ---
+  var lifeExplorer = document.getElementById('lifeExplorer');
+  if (lifeExplorer) {
+    var lifePillars = [
+      {
+        id: 'learning',
+        badge: '01 · WELCOME & ORIENTATION',
+        kpi: 'Day One',
+        kpiLbl: 'Welcoming, Supporting & Orienting People',
+        title: 'A place to begin',
+        img: '/static/assets/corporate/corp-merchandising.jpg',
+        alt: 'BIA Textiles People & Workspace',
+        desc: 'A new job is also the start of a new chapter. The experience of belonging begins long before the first shift — welcoming, supporting, and orienting people in their roles.',
+        highlights: [
+          ['Guided Orientation', 'Structured welcome into each mill department'],
+          ['Shared Purpose', 'Connecting every individual to the finished fabric'],
+          ['Supportive Start', 'Helping newcomers build confidence early']
+        ]
+      },
+      {
+        id: 'women',
+        badge: '02 · SHARED PURPOSE',
+        kpi: 'Together',
+        kpiLbl: 'Different Perspectives & Experiences',
+        title: 'Belonging',
+        img: '/static/assets/corporate/corp-reception-lobby.jpg',
+        alt: 'BIA Textiles Corporate Lobby',
+        desc: 'Different languages, cultures, experiences, skills and dreams meet in the work we do. Every person brings something different — and every contribution gives the whole greater strength.',
+        highlights: [
+          ['Inclusive Culture', 'Making room for different perspectives'],
+          ['Mutual Respect', 'Working across departments as one team'],
+          ['The Fabric of Us', 'Brilliance of individuals made stronger together']
+        ]
+      },
+      {
+        id: 'safety',
+        badge: '03 · EVERYDAY WELLBEING',
+        kpi: 'Care First',
+        kpiLbl: 'Safety, Respect & Dignity at Work',
+        title: 'Care beyond the factory floor',
+        img: '/static/assets/corporate/corp-dining-hall.jpg',
+        alt: 'Employee Dining & Wellbeing Space at BIA',
+        desc: 'We recognise that everyday needs matter. We aim to make support for safety, respect, and wellbeing visible in the working and community spaces people rely on.',
+        highlights: [
+          ['Dignity & Care', 'Safety and respect in everyday working life'],
+          ['Workplace Support', 'Attention to working and community environments'],
+          ['People First', 'Knowledge and wellbeing strengthen manufacturing']
+        ]
+      },
+      {
+        id: 'growth',
+        badge: '04 · SHARED SKILLS',
+        kpi: 'Learning',
+        kpiLbl: 'Sharing Experience to Take the Next Step',
+        title: 'Growing through knowledge',
+        img: '/static/assets/corporate/corp-boardroom.jpg',
+        alt: 'Learning & Collaboration at BIA',
+        desc: 'Skills and confidence strengthen when experience is shared. Opportunities to learn, ask questions, and develop capabilities give people room to take the next step.',
+        highlights: [
+          ['Knowledge Sharing', 'Teammates teaching and learning on the floor'],
+          ['Practical Curiosity', 'Turning questions into better processes'],
+          ['Skill Development', 'Room to grow across technical and craft roles']
+        ]
+      },
+      {
+        id: 'celebrating',
+        badge: '05 · SHARED PRIDE',
+        kpi: 'Culture',
+        kpiLbl: 'Milestones, Teams & Shared Experiences',
+        title: 'Celebrating who we are',
+        img: '/static/assets/corporate/corp-bia-emblem.jpg',
+        alt: 'BIA Textiles Emblem Hall',
+        desc: 'Different cultures, personal milestones, recognition and team experiences all contribute to a shared sense of belonging across our Jordan home.',
+        highlights: [
+          ['Many Voices', 'The Maker, The Innovator & The Perfectionist'],
+          ['Team Milestones', 'Celebrating shared dedication and pride'],
+          ['Human Potential', 'Supporting aspirations inside and outside work']
+        ]
+      },
+      {
+        id: 'community',
+        badge: '06 · COLLECTIVE EFFORT',
+        kpi: 'Pride',
+        kpiLbl: 'Appreciating Care Behind Every Result',
+        title: 'Recognition',
+        img: '/static/assets/corporate/corp-campus-garden.jpg',
+        alt: 'BIA Campus Grounds in Al Mafraq',
+        desc: 'Brilliance is not defined by designation — it lives in the curiosity of an engineer, precision of a technician, and dedication of every maker behind collective results.',
+        highlights: [
+          ['Individual Care', 'Noticing the attention to detail behind each roll'],
+          ['Team Collaboration', 'Different strengths solving challenges together'],
+          ['Lasting Impact', 'What we strengthen today shapes tomorrow']
+        ]
+      }
+    ];
+
+    var currentLifeIdx = 0;
+    var lifeTabs = lifeExplorer.querySelectorAll('.life-chapter-tab');
+    var lifeImg = document.getElementById('lifeStageImg');
+    var lifeBadgeText = document.getElementById('lifeStageBadgeText');
+    var lifeBadge = document.getElementById('lifeStageBadge');
+    var lifeKpi = document.getElementById('lifeStageKpi');
+    var lifeKpiLbl = document.getElementById('lifeStageKpiLbl');
+    var lifeTitle = document.getElementById('lifeStageTitle');
+    var lifeDesc = document.getElementById('lifeStageDesc');
+    var lifeHighlights = document.getElementById('lifeStageHighlights');
+    var lifePrevBtn = document.getElementById('lifePrevBtn');
+    var lifeNextBtn = document.getElementById('lifeNextBtn');
+    var lifeThreadFill = document.getElementById('lifeThreadFill');
+    var lifeSegs = document.querySelectorAll('#lifeStageSegments .life-seg');
+    var lifeStageCard = document.getElementById('lifeFeatureStage');
+    var lifeTimer = null;
+
+    function resetLifeTimer() {
+      if (lifeTimer) clearInterval(lifeTimer);
+      lifeTimer = setInterval(function () {
+        if (lifeStageCard && lifeStageCard.matches(':hover')) return;
+        renderLifePillar(currentLifeIdx + 1, true);
+      }, 6500);
+    }
+
+    function renderLifePillar(index, fromTimer) {
+      currentLifeIdx = (index + lifePillars.length) % lifePillars.length;
+      var data = lifePillars[currentLifeIdx];
+
+      lifeTabs.forEach(function (tab, idx) {
+        var active = idx === currentLifeIdx;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      if (lifeThreadFill) {
+        lifeThreadFill.style.height = Math.round(((currentLifeIdx + 1) / lifePillars.length) * 100) + '%';
+      }
+
+      if (lifeSegs.length) {
+        lifeSegs.forEach(function (seg, idx) {
+          seg.classList.remove('is-active', 'is-done');
+          void seg.offsetWidth; // restart CSS fill animation cleanly
+          if (idx < currentLifeIdx) seg.classList.add('is-done');
+          if (idx === currentLifeIdx) seg.classList.add('is-active');
+        });
+      }
+
+      if (lifeImg) {
+        lifeImg.style.opacity = '0.35';
+        setTimeout(function () {
+          lifeImg.src = data.img;
+          lifeImg.alt = data.alt;
+          lifeImg.style.opacity = '1';
+        }, 120);
+      }
+      if (lifeBadgeText) {
+        lifeBadgeText.textContent = data.badge;
+      } else if (lifeBadge) {
+        lifeBadge.textContent = data.badge;
+      }
+      if (lifeKpi) lifeKpi.textContent = data.kpi;
+      if (lifeKpiLbl) lifeKpiLbl.textContent = data.kpiLbl;
+      if (lifeTitle) lifeTitle.textContent = data.title;
+      if (lifeDesc) lifeDesc.innerHTML = data.desc;
+      if (lifeHighlights) {
+        lifeHighlights.innerHTML = data.highlights.map(function (h) {
+          return '<div class="life-hl-item"><strong>' + h[0] + '</strong><span>' + h[1] + '</span></div>';
+        }).join('');
+      }
+      if (!fromTimer) resetLifeTimer();
+    }
+
+    lifeTabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () { renderLifePillar(idx); });
+    });
+
+    lifeSegs.forEach(function (seg, idx) {
+      seg.addEventListener('click', function () { renderLifePillar(idx); });
+    });
+
+    if (lifePrevBtn) {
+      lifePrevBtn.addEventListener('click', function () { renderLifePillar(currentLifeIdx - 1); });
+    }
+    if (lifeNextBtn) {
+      lifeNextBtn.addEventListener('click', function () { renderLifePillar(currentLifeIdx + 1); });
+    }
+
+    if (lifeStageCard) {
+      lifeStageCard.addEventListener('mousemove', function (e) {
+        if (window.innerWidth <= 1024) return;
+        var rect = lifeStageCard.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        lifeStageCard.style.transform = 'perspective(1200px) rotateY(' + (x * 3.5).toFixed(2) + 'deg) rotateX(' + (-y * 2.5).toFixed(2) + 'deg)';
+      });
+      lifeStageCard.addEventListener('mouseleave', function () {
+        lifeStageCard.style.transform = '';
+      });
+    }
+
+    // Sync top quicknav links (#learning, #women, #safety, #community) with interactive stage
+    document.querySelectorAll('.subpage-quicknav a[href^="#"]').forEach(function (qLink) {
+      qLink.addEventListener('click', function () {
+        var targetId = (qLink.getAttribute('href') || '').replace('#', '');
+        var matchIdx = lifePillars.findIndex(function (p) { return p.id === targetId; });
+        if (matchIdx !== -1) {
+          renderLifePillar(matchIdx);
+        }
+      });
+    });
+
+    if (window.location.hash) {
+      var hashId = window.location.hash.replace('#', '');
+      var hashIdx = lifePillars.findIndex(function (p) { return p.id === hashId; });
+      if (hashIdx !== -1) {
+        renderLifePillar(hashIdx);
+      }
+    }
+    resetLifeTimer();
+  }
+
+  // --- PEOPLE PAGE · EXPANDING ACCORDION PHOTO RIBBON ---
+  var ribbonPanels = document.querySelectorAll('#lifeAccordionRibbon .ribbon-panel');
+  if (ribbonPanels.length) {
+    function expandPanel(target) {
+      ribbonPanels.forEach(function (p) {
+        p.classList.toggle('is-expanded', p === target);
+      });
+    }
+    ribbonPanels.forEach(function (panel) {
+      panel.addEventListener('mouseenter', function () { expandPanel(panel); });
+      panel.addEventListener('click', function () { expandPanel(panel); });
+      panel.addEventListener('focus', function () { expandPanel(panel); });
+    });
+  }
+
+  // --- PEOPLE PAGE · 7-PILLAR STEWARDSHIP TABS ---
+  var pillarTabBar = document.getElementById('pillarTabBar');
+  var pillarPanelsWrap = document.getElementById('pillarPanelsWrap');
+  if (pillarTabBar && pillarPanelsWrap) {
+    var pillarBtns = pillarTabBar.querySelectorAll('.pillar-tab-btn');
+    var pillarPanels = pillarPanelsWrap.querySelectorAll('.pillar-panel');
+
+    function activatePillar(target) {
+      pillarBtns.forEach(function (btn) {
+        var isMatch = btn.getAttribute('data-pillar-target') === target;
+        btn.classList.toggle('is-active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+
+      if (target === 'all') {
+        pillarPanelsWrap.classList.add('show-all');
+        pillarPanels.forEach(function (panel) {
+          panel.classList.add('is-active');
+        });
+      } else {
+        pillarPanelsWrap.classList.remove('show-all');
+        pillarPanels.forEach(function (panel) {
+          panel.classList.toggle('is-active', panel.getAttribute('data-pillar') === target);
+        });
+      }
+    }
+
+    pillarBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activatePillar(btn.getAttribute('data-pillar-target'));
+      });
+    });
+
+    // Support direct hash navigation to any specific pillar (e.g. /people#water)
+    function syncPillarFromHash() {
+      var hash = (window.location.hash || '').replace('#', '');
+      if (!hash) return;
+      var matched = Array.prototype.some.call(pillarPanels, function (panel) {
+        return panel.getAttribute('data-pillar') === hash;
+      });
+      if (matched) {
+        activatePillar(hash);
+      }
+    }
+    syncPillarFromHash();
+    window.addEventListener('hashchange', syncPillarFromHash);
+  }
+
+  // --- PEOPLE PAGE · AUDITED DATA TELEMETRY CONSOLE ---
+  var metricsHub = document.getElementById('metricsTelemetryHub');
+  if (metricsHub) {
+    var metricTiles = metricsHub.querySelectorAll('.metric-tile');
+    var metricSegs = metricsHub.querySelectorAll('.ms-seg');
+    var mabNodes = metricsHub.querySelectorAll('.mab-node');
+    var msCounter = document.getElementById('msCounter');
+    var msGaugeCircle = document.getElementById('msGaugeCircle');
+    var msVal = document.getElementById('msVal');
+    var msGaugeTag = document.getElementById('msGaugeTag');
+    var msSource = document.getElementById('msSource');
+    var msTitle = document.getElementById('msTitle');
+    var msSub = document.getElementById('msSub');
+    var msDesc = document.getElementById('msDesc');
+    var msPrevBtn = document.getElementById('msPrevBtn');
+    var msNextBtn = document.getElementById('msNextBtn');
+
+    var GAUGE_CIRC = 364.42;
+    var activeMetricIdx = 0;
+    var metricTimer = null;
+
+    function renderMetric(idx) {
+      if (!metricTiles.length) return;
+      activeMetricIdx = ((idx % metricTiles.length) + metricTiles.length) % metricTiles.length;
+      var tile = metricTiles[activeMetricIdx];
+      var numStr = (activeMetricIdx + 1 < 10 ? '0' : '') + (activeMetricIdx + 1);
+      var pct = parseFloat(tile.getAttribute('data-gauge-pct') || '100');
+      var sub = tile.getAttribute('data-sub') || '';
+
+      metricTiles.forEach(function (t, i) {
+        var isCur = i === activeMetricIdx;
+        t.classList.toggle('is-active', isCur);
+        t.setAttribute('aria-selected', isCur ? 'true' : 'false');
+      });
+      metricSegs.forEach(function (s, i) {
+        s.classList.toggle('is-active', i === activeMetricIdx);
+      });
+      mabNodes.forEach(function (n) {
+        var target = parseInt(n.getAttribute('data-metric-index') || '-1', 10);
+        n.classList.toggle('is-active', target === activeMetricIdx);
+      });
+
+      if (msCounter) msCounter.textContent = numStr + ' / 0' + metricTiles.length + ' · ' + sub;
+      if (msVal) msVal.textContent = tile.getAttribute('data-val') || '';
+      if (msGaugeTag) msGaugeTag.textContent = tile.getAttribute('data-gauge-tag') || '';
+      if (msSource) msSource.textContent = tile.getAttribute('data-source') || '';
+      if (msTitle) msTitle.textContent = tile.getAttribute('data-title') || '';
+      if (msSub) msSub.textContent = sub;
+      if (msDesc) msDesc.textContent = tile.getAttribute('data-desc') || '';
+      if (msGaugeCircle) {
+        var offset = GAUGE_CIRC * (1 - Math.max(0, Math.min(100, pct)) / 100);
+        msGaugeCircle.style.strokeDashoffset = offset.toFixed(2);
+      }
+    }
+
+    function resetMetricTimer() {
+      if (metricTimer) clearInterval(metricTimer);
+      metricTimer = setInterval(function () {
+        renderMetric(activeMetricIdx + 1);
+      }, 5200);
+    }
+
+    metricTiles.forEach(function (tile, idx) {
+      tile.addEventListener('click', function () {
+        renderMetric(idx);
+        resetMetricTimer();
+      });
+    });
+
+    metricSegs.forEach(function (seg) {
+      seg.addEventListener('click', function () {
+        renderMetric(parseInt(seg.getAttribute('data-metric-index') || '0', 10));
+        resetMetricTimer();
+      });
+    });
+
+    mabNodes.forEach(function (node) {
+      node.addEventListener('click', function () {
+        renderMetric(parseInt(node.getAttribute('data-metric-index') || '0', 10));
+        resetMetricTimer();
+      });
+    });
+
+    if (msPrevBtn) {
+      msPrevBtn.addEventListener('click', function () {
+        renderMetric(activeMetricIdx - 1);
+        resetMetricTimer();
+      });
+    }
+    if (msNextBtn) {
+      msNextBtn.addEventListener('click', function () {
+        renderMetric(activeMetricIdx + 1);
+        resetMetricTimer();
+      });
+    }
+
+    metricsHub.addEventListener('mouseenter', function () {
+      if (metricTimer) clearInterval(metricTimer);
+    });
+    metricsHub.addEventListener('mouseleave', resetMetricTimer);
+
+    renderMetric(0);
+    resetMetricTimer();
+  }
+
+  // --- INNOVATION PAGE · EDITORIAL VISUAL STUDIO DECK ---
+  var innovGrid = document.getElementById('innovBentoGrid');
+  if (innovGrid) {
+    var innovRows = innovGrid.querySelectorAll('.innov-index-row');
+    var isdCode = document.getElementById('isdCode');
+    var isdHeadline = document.getElementById('isdHeadline');
+    var isdDetail = document.getElementById('isdDetail');
+    var isdPills = document.getElementById('isdPills');
+    var isdImage = document.getElementById('isdImage');
+    var isdGhostNum = document.getElementById('isdGhostNum');
+    var isdMetricChip = document.getElementById('isdMetricChip');
+
+    function selectInnovRow(row) {
+      if (!row) return;
+      innovRows.forEach(function (r) {
+        var cur = r === row;
+        r.classList.toggle('is-active', cur);
+        r.setAttribute('aria-selected', cur ? 'true' : 'false');
+      });
+      if (isdCode) isdCode.textContent = row.getAttribute('data-code') || '';
+      if (isdHeadline) isdHeadline.textContent = row.getAttribute('data-headline') || '';
+      if (isdDetail) isdDetail.textContent = row.getAttribute('data-detail') || '';
+      if (isdGhostNum) isdGhostNum.textContent = row.getAttribute('data-num') || '01';
+      if (isdMetricChip) isdMetricChip.textContent = row.getAttribute('data-stat') || '';
+      if (isdImage) {
+        var nextImg = row.getAttribute('data-img');
+        if (nextImg && isdImage.getAttribute('src') !== nextImg) {
+          isdImage.style.opacity = '0.35';
+          setTimeout(function () {
+            isdImage.setAttribute('src', nextImg);
+            isdImage.style.opacity = '1';
+          }, 120);
+        }
+      }
+      if (isdPills) {
+        var raw = (row.getAttribute('data-pills') || '').split('|').filter(Boolean);
+        isdPills.innerHTML = raw.map(function (p) {
+          return '<span class="isd-pill">' + p + '</span>';
+        }).join('');
+      }
+    }
+
+    innovRows.forEach(function (row) {
+      row.addEventListener('click', function () { selectInnovRow(row); });
+      row.addEventListener('mouseenter', function () { selectInnovRow(row); });
+    });
+
+    // Sync top quicknav 01..08 anchor clicks & URL hashes to studio stage
+    var qLinks = document.querySelectorAll('.subpage-quicknav a[href^="#"]');
+    qLinks.forEach(function (lnk) {
+      lnk.addEventListener('click', function () {
+        var tid = (lnk.getAttribute('href') || '').replace('#', '');
+        var targetRow = document.getElementById(tid);
+        if (targetRow && targetRow.classList.contains('innov-index-row')) {
+          selectInnovRow(targetRow);
+        }
+      });
+    });
+
+    if (window.location.hash) {
+      var hashRow = document.getElementById(window.location.hash.replace('#', ''));
+      if (hashRow && hashRow.classList.contains('innov-index-row')) {
+        selectInnovRow(hashRow);
+      }
+    }
+  }
+
+  // --- CERTIFICATIONS ARCHITECTURAL LEDGER FILTER ---
+  var certFilterBtns = document.querySelectorAll('.cert-filter-btn');
+  var certChapters = document.querySelectorAll('.cert-chapter[data-cert-pillar]');
+  if (certFilterBtns.length && certChapters.length) {
+    certFilterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-cert-filter') || 'all';
+        certFilterBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        certChapters.forEach(function (ch) {
+          var show = target === 'all' || ch.getAttribute('data-cert-pillar') === target;
+          ch.classList.toggle('is-hidden', !show);
+        });
+      });
     });
   }
 
